@@ -1,0 +1,79 @@
+
+/* ---------- Hero: dust field (js/sol-dust.js) ---------- */
+.sol-hero .hero-inner{position:relative}
+.sol-hero{position:relative}
+.sol-dust{position:absolute;top:var(--nav-h,4.5rem);bottom:0;left:0;right:0;z-index:0;pointer-events:none;overflow:hidden}
+@media (min-width:1200px){.sol-dust{left:calc(50% - var(--frame) / 2);right:calc(50% - var(--frame) / 2)}}
+.sol-dust canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+/* hero wash (as in the reference): a horizontal tint across the palette, whitened from the top centre */
+.sol-dust{background:linear-gradient(90deg,color-mix(in srgb,var(--g1,#FF9A2E) 10%,#fff),color-mix(in srgb,var(--g1,#FF9A2E) 4%,#fff),color-mix(in srgb,var(--g3,#2F98FF) 4%,#fff),color-mix(in srgb,var(--g3,#2F98FF) 12%,#fff))}
+.sol-dust::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(100% 150% at 50% 0,#fff 40%,transparent 80%)}
+.sol-dust{isolation:isolate}
+.sol-dust.is-fallback{background:radial-gradient(60% 50% at 75% 80%,color-mix(in srgb,var(--svc) 10%,transparent),transparent 70%)}
+.sol-hero .hero-content{position:relative;z-index:1}
+.sol-tags{position:absolute;inset:0}
+/* highlight raised by a grain: ringed point + pill (spinner → check) */
+.sol-tag{position:absolute;left:0;top:0;will-change:transform}
+.sol-tag-pt{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--c-paper);box-shadow:0 0 0 1.75px var(--c,var(--svc)),0 0 0 8px color-mix(in srgb,var(--c,var(--svc)) 18%,transparent);transform:scale(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sol-tag-chip{position:absolute;left:-.5rem;top:-.8125rem;display:flex;align-items:center;gap:.375rem;padding:.25rem .5rem .25rem .375rem;border-radius:var(--r-pill,999px);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line),0 4px 12px -8px rgba(4,3,45,.3);white-space:nowrap;transform-origin:.5rem 50%;transform:translateY(7px) scale(.85);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s cubic-bezier(.2,.8,.2,1)}
+.sol-tag-chip .t-caption{color:var(--c-slate)}
+.sol-tag-chip .t-body-s{color:var(--c-ink);line-height:1.2}
+.sol-tag-st{position:relative;flex:none;width:.5rem;height:.5rem}
+.sol-spin{position:absolute;inset:0;border-radius:50%;border:1px solid var(--c-line-2);border-top-color:var(--c-ink);animation:solSpin 1s linear infinite;transition:opacity .1s}
+.sol-tag-st svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.4);transition:opacity .15s,transform .19s cubic-bezier(.34,1.56,.64,1)}
+.sol-tag-st svg circle{fill:var(--c-green-dark,#087D59)}
+.sol-tag-st svg path{fill:none;stroke:var(--c-paper);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.sol-tag.is-done .sol-spin{opacity:0}
+.sol-tag.is-done .sol-tag-st svg{opacity:1;transform:none}
+.sol-tag.is-in .sol-tag-pt{transform:scale(1)}
+.sol-tag.is-in .sol-tag-chip{transform:none;opacity:1}
+.sol-tag.is-out .sol-tag-chip{transform:scale(.96);opacity:0;transition:transform .25s ease-out,opacity .25s ease-out}
+.sol-tag.is-out .sol-tag-pt{transform:scale(0);transition:transform .25s ease-out}
+@media (max-width:1079px){.sol-tags{display:none}}
+@keyframes solSpin{to{transform:rotate(360deg)}}
+@media (max-width:991px){.sol-hero .hero-inner{padding-bottom:20rem}}
+@media (prefers-reduced-motion:reduce){.sol-tag,.sol-tag *{transition:none}}
+
+/* ---------- Link / static cards ---------- */
+a.sol-link{text-decoration:none;color:inherit}
+.sol-static{cursor:default}
+
+/* ---------- Split (connected apps / AI) ---------- */
+
+.sol-app.ms-glass.ms-mini{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:min(100%,26rem);margin:0}
+.sol-app .ms-mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.75rem}
+.sol-av{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:var(--r-button);background:var(--c-surface);font:500 .6875rem/1 var(--font-mono);color:var(--c-slate)}
+.sol-app-t{display:flex;flex-direction:column;min-width:0}
+.sol-app-t b{font-weight:500;color:var(--c-ink)}
+.sol-app-t span{font-size:.75rem;color:var(--c-slate)}
+
+@keyframes solWire{from{top:-1rem}to{top:3rem}}
+
+/* B · Lifecycle: the five areas sit on one rail, a light runs along it and each stage lights up as it passes */
+
+@keyframes dirRail{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+
+@keyframes dirNode{0%,4%{box-shadow:inset 0 0 0 1.5px var(--c-line-2)}10%,22%{box-shadow:inset 0 0 0 1.5px var(--svc),0 0 0 .375rem color-mix(in srgb,var(--svc) 16%,transparent)}32%,100%{box-shadow:inset 0 0 0 1.5px var(--c-line-2)}}
+
+/* Hero wash (14 Dec): the text sits on clean white. Colour lives only along the bottom edge, and a larger glow of the last palette colour on the right */
+.sol-dust{background:radial-gradient(58% 85% at 100% 78%,color-mix(in srgb,var(--g3,#A050E6) 17%,transparent),color-mix(in srgb,var(--g3,#A050E6) 6%,transparent) 45%,transparent 72%),#fff}
+.sol-dust::before{background:linear-gradient(90deg,color-mix(in srgb,var(--g1,#FF9A2E) 16%,transparent),color-mix(in srgb,var(--g2,#F44B86) 10%,transparent) 50%,color-mix(in srgb,var(--g3,#A050E6) 14%,transparent));
+  -webkit-mask:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 12%,transparent 34%);mask:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 12%,transparent 34%)}
+.sol-dust::before{-webkit-mask:linear-gradient(to top,#000 0,rgba(0,0,0,.5) 9%,transparent 24%);mask:linear-gradient(to top,#000 0,rgba(0,0,0,.5) 9%,transparent 24%)}
+/* 14 Dec: hero copy sits a little higher, with more air above the logo row (matches the Services pages' rhythm) */
+@media (min-width:992px){.sol-hero .hero-inner{padding-bottom:var(--s-16)}}
+/* 14 Dec: the dust field and its wash run the full width of the screen, not just the content frame */
+@media (min-width:1200px){.sol-dust{left:0;right:0}}
+
+/* ======================= Hero tags · review options (14 Dec) ======================= */
+
+.sol-tag-chip{translate:var(--dx,0px) 0}
+.sol-tag-ico,.sol-tag-time,.sol-tag-bar,.sol-tag-lead{display:none}
+.sol-tag-tx{display:contents}
+/* B · Glass: frosted two-line card, the homepage glass language */
+.sol-tags[data-v="b"] .sol-tag-chip{top:-1.375rem;left:.75rem;gap:.5rem;padding:.4375rem .75rem .4375rem .5rem;border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(4,3,45,.06),0 .75rem 1.75rem -1rem rgba(4,3,45,.35)}
+.sol-tags[data-v="b"] .sol-tag-tx{display:grid;gap:.0625rem}
+.sol-tags[data-v="b"] .sol-tag-chip .t-caption{color:color-mix(in srgb,var(--c) 70%,var(--c-ink))}
+.sol-tags[data-v="b"] .sol-tag-st{width:.875rem;height:.875rem}
+.sol-tags[data-v="b"] .sol-tag-pt{box-shadow:0 0 0 1.75px var(--c),0 0 0 10px color-mix(in srgb,var(--c) 14%,transparent),0 0 18px 6px color-mix(in srgb,var(--c) 22%,transparent)}
+

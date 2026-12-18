@@ -1,0 +1,384 @@
+/* v2 Contact (14 Dec). Part 1: Our offices — rules carried over from the v1 page (contact.css / components.css), then v2 overrides. */
+@media (prefers-reduced-motion:reduce){.ct2-chips *{transition:none !important}}
+/* 15 Dec: Copy / Open chat keep their look, but are taller (2rem) so they are easy to hit */
+.ct2-copy,.ct2-wa{display:inline-flex;align-items:center;box-sizing:border-box;height:2rem;padding-block:0;line-height:1}
+.ct2-copy{padding-inline:.875rem}
+.ct2-wa{padding-inline:.625rem .875rem}
+
+.ct-off{display: grid; grid-template-columns: minmax(0, 22.5rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s-4) var(--s-8); align-items: start;}
+.ct-off .ct-loc{display: contents;}
+.ct-loc .ct-loc-menu{grid-column: 2; grid-row: 1; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-1); padding: var(--s-1h); border-radius: var(--r-xl); background: var(--c-paper); box-shadow: var(--bd);}
+.ct-loc .ct-loc-tab, .ct-loc .ct-loc-tab.w--current{position: relative; z-index: 1; display: grid; gap: .125rem; padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; transition: color var(--dur-base), background var(--dur-fast);}
+.ct-loc .ct-loc-tab:not(.w--current):hover{background: #f4f4fa;}
+.ct-loc .ct-loc-tab:focus{outline: 0;}
+.ct-loc .ct-loc-tab:focus-visible{outline: 2px solid var(--c-violet); outline-offset: 2px;}
+.ct-loc-tab-row{display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);}
+.ct-loc .ct-loc-tab b{font-weight: var(--fw-medium); font-size: var(--fs-body-l); letter-spacing: var(--ls-snug); white-space: nowrap;}
+.ct-loc .ct-loc-tab time{font: 500 .8125rem "DM Mono", monospace; color: var(--slate); transition: color var(--dur-base);}
+.ct-loc .ct-loc-tab.w--current{color: var(--c-paper);}
+.ct-loc .ct-loc-tab.w--current time{color: var(--c-navy-mute);}
+.ct-loc-tab-dot{width: .4375rem; height: .4375rem; border-radius: var(--r-circle); background: var(--line-2); flex: none;}
+.ct-loc-tab.is-open .ct-loc-tab-dot{background: #14B87A; box-shadow: 0 0 0 .1875rem rgba(20,184,122,.2);}
+.ct-loc-pill{position: absolute; z-index: 0; top: 0; left: 0; width: 0; height: 0; border-radius: var(--r-lg); background: var(--midnight); box-shadow: 0 .75rem 1.5rem -1rem rgba(2,1,32,.6); transition: transform var(--dur-slow) var(--ease), width var(--dur-slow) var(--ease), height var(--dur-slow);}
+.ct-loc:not(.is-ready) .ct-loc-pill{transition: none;}
+.ct-loc .ct-loc-content{grid-column: 1; grid-row: 1 / span 2;}
+.ct-loc-pane.w--tab-active > *{animation: ctLocIn var(--dur-slow) var(--ease) both;}
+.ct-loc-pane.w--tab-active > :nth-child(2){animation-delay: .06s;}
+.ct-loc-pane.w--tab-active > :nth-child(3){animation-delay: .12s;}
+.ct-city{position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 16 / 10.5; padding: var(--s-6); border-radius: var(--r-2xl); background: var(--c-ink); color: var(--c-paper);}
+.ct-city::after{content: ""; position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(circle at 1px 1px, var(--c-white-16) 1px, transparent 1.4px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 70%); mask-image: linear-gradient(200deg, #000, transparent 70%);}
+.ct-city-glow{position: absolute; z-index: -1; right: -8rem; top: -9rem; width: 22rem; height: 22rem; border-radius: var(--r-circle); background: conic-gradient(from 200deg, var(--c-orange), var(--c-magenta), var(--c-blue), var(--c-orange)); filter: blur(70px); opacity: .45;}
+.ct-city-top{display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);}
+.ct-city-region{font: 500 .6875rem "DM Mono", monospace; letter-spacing: var(--ls-label); text-transform: uppercase; color: #ff5cb9;}
+.ct-city-status{display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-1h) var(--s-3); border-radius: var(--r-pill); font-size: var(--fs-small); color: #cfcde6; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); white-space: nowrap;}
+.ct-city-status::before{content: ""; width: .4375rem; height: .4375rem; border-radius: var(--r-circle); background: #8d8ab8;}
+.ct-city-status.is-open{color: #7ff0c3;}
+.ct-city-status.is-open::before{background: #14B87A; animation: ctPulse 2s ease-in-out infinite;}
+@keyframes ctPulse{ 0%, 100% { box-shadow: 0 0 0 .1875rem rgba(20,184,122,.3); } 50% { box-shadow: 0 0 0 .4375rem rgba(20,184,122,0); } }
+.ct-city-bottom{display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4);}
+.ct-city-name{margin: 0; font-size: var(--fs-h1); font-weight: var(--fw-light); line-height: var(--lh-none); letter-spacing: var(--ls-display); color: var(--c-paper);}
+
+.ct-loc-meta{margin: var(--s-6) 0 0;}
+.ct-loc-meta > div{display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line);}
+.ct-loc-meta > div:last-child{border-bottom: 1px solid var(--line);}
+.ct-loc-meta dt{padding-top: .1875rem; font: 500 .6875rem "DM Mono", monospace; letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--slate);}
+.ct-loc-meta dd{margin: 0; font-size: var(--fs-body); color: var(--ink);}
+.ct-loc-meta a{color: var(--ink); text-decoration: none;}
+.ct-loc-meta a:hover{text-decoration: underline; text-underline-offset: .18em;}
+
+.ct-map{grid-column: 2; grid-row: 2; position: relative; overflow: hidden; isolation: isolate; height: 100%; min-height: 34rem; border-radius: var(--r-2xl); background: radial-gradient(120% 90% at 50% 40%, #fbfbfe, #f0f0f8); box-shadow: var(--bd);}
+.ct-map::after{content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 1.5rem .25rem rgba(240,240,248,.9), inset 0 0 0 1px var(--line);}
+.ct-map-svg{position: absolute; inset: 0; width: 100%; height: 100%; display: block;}
+.ct-map-land{fill: none; stroke: #c9c6e0; stroke-width: .62; stroke-linecap: round;}
+.ct-map-arc{fill: none; stroke: url(#ctArcGrad); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; opacity: .9; animation: ctArc 1.4s linear infinite;}
+.ct-map-pins{position: absolute; inset: 0; z-index: 1;}
+.ct-pin{all: unset; position: absolute; left: 0; top: 0; cursor: pointer; transform: translate(-50%, -50%);}
+.ct-pin-dot{display: block; width: .625rem; height: .625rem; border-radius: var(--r-circle); background: var(--midnight); box-shadow: 0 0 0 .1875rem var(--c-paper), 0 .25rem .75rem rgba(2,1,32,.3); transition: transform var(--dur-base);}
+.ct-pin:hover .ct-pin-dot{transform: scale(1.3);}
+.ct-pin-label{position: absolute; left: 50%; bottom: calc(100% + .625rem); transform: translateX(-50%); white-space: nowrap; padding: var(--s-1h) var(--s-2h); border-radius: var(--r-md); font: 500 .75rem "DM Mono", monospace; letter-spacing: var(--ls-label); color: var(--ink); background: var(--c-paper); box-shadow: inset 0 0 0 1px var(--line), 0 .5rem 1rem -.5rem rgba(2,1,32,.25); transition: opacity var(--dur-base);}
+.ct-pin.is-active{z-index: 2; cursor: default;}
+.ct-pin.is-active .ct-pin-dot{width: 1rem; height: 1rem; background: linear-gradient(135deg, var(--c-orange), var(--c-magenta) 53%, var(--c-blue)); box-shadow: 0 0 0 .25rem var(--c-paper), 0 .5rem 1.25rem rgba(239,0,145,.45);}
+.ct-pin.is-active::before, .ct-pin.is-active::after{content: ""; position: absolute; left: 50%; top: 50%; width: 1rem; height: 1rem; margin: -.5rem 0 0 -.5rem; border-radius: var(--r-circle); border: 1.5px solid var(--c-magenta); animation: ctRing 2.4s var(--ease) infinite; pointer-events: none;}
+.ct-pin.is-active::after{animation-delay: 1.2s;}
+.ct-pin.is-active .ct-pin-label{bottom: calc(100% + .875rem); padding: var(--s-2) var(--s-4); font-size: var(--fs-small); color: var(--c-paper); background: var(--midnight); box-shadow: 0 .75rem 1.5rem -.75rem rgba(2,1,32,.6);}
+.ct-pin.is-active .ct-pin-label b{font-family: var(--font-sans); font-weight: var(--fw-medium); letter-spacing: 0; margin-right: var(--s-2);}
+.ct-pin.is-active .ct-pin-label span{color: var(--c-navy-mute);}
+.ct-map-hud{position: absolute; z-index: 2; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); pointer-events: none;}
+
+.ct-map-btn{pointer-events: auto; border: 0; cursor: pointer; padding: var(--s-2h) var(--s-4); border-radius: var(--r-pill); font: 500 .875rem "DM Sans", sans-serif; color: var(--ink); background: var(--c-paper); box-shadow: inset 0 0 0 1px var(--line-2), 0 .5rem 1rem -.75rem rgba(2,1,32,.3); transition: background var(--dur-fast), color var(--dur-fast);}
+.ct-map-btn:hover{background: var(--midnight); color: var(--c-paper); box-shadow: none;}
+.ct-map-btn:focus-visible{outline: 2px solid var(--c-violet); outline-offset: 2px;}
+@media screen and (max-width: 991px){.ct-off{grid-template-columns: 1fr; grid-template-rows: none;}
+.ct-loc .ct-loc-menu, .ct-loc .ct-loc-content, .ct-map{grid-column: 1; grid-row: auto;}
+.ct-map{order: 1; min-height: 24rem; height: 24rem;}
+.ct-loc .ct-loc-content{order: 2;}
+.ct-loc-pane{display: none;}
+.ct-loc-pane.w--tab-active{display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s-8); align-items: start;}
+.ct-loc-pane .ct-loc-meta{margin-top: 0;}
+}
+@media screen and (max-width: 767px){.ct-loc .ct-loc-menu{grid-template-columns: 1fr 1fr;}
+.ct-loc .ct-loc-tab, .ct-loc .ct-loc-tab.w--current{padding: var(--s-3) var(--s-4);}
+.ct-map{min-height: 18rem; height: 18rem; border-radius: var(--r-xl);}
+.ct-loc-pane.w--tab-active{display: block;}
+.ct-loc-pane .ct-loc-meta{margin-top: var(--s-5);}
+.ct-loc-meta > div{grid-template-columns: 7.5rem minmax(0, 1fr);}
+}
+@media (prefers-reduced-motion: reduce){.ct-loc-pane.w--tab-active > *, .ct-map-arc, .ct-pin.is-active::before, .ct-pin.is-active::after, .ct-city-status.is-open::before{animation: none;}
+.ct-loc-pill{transition: none;}}
+.ct-map-btn{margin-left: auto;}
+.ct-media{grid-column: 2; grid-row: 2; position: relative; overflow: hidden; isolation: isolate; min-height: 34rem; height: 100%; border-radius: var(--r-2xl); background: #f0f0f8;}
+.ct-media .ct-map{position: absolute; inset: 0; min-height: 0; height: auto; grid-column: auto; grid-row: auto; cursor: grab; touch-action: pan-y; user-select: none; transition: opacity var(--dur-slow) var(--ease), transform var(--dur-reveal) var(--ease);}
+.ct-media .ct-map.is-dragging{cursor: grabbing;}
+.ct-media .ct-map.is-dragging .ct-pin{pointer-events: none;}
+.ct-view-switch{position: absolute; z-index: 5; top: 1rem; left: 1rem; display: inline-flex; padding: var(--s-1); border-radius: var(--r-pill); background: rgba(255,255,255,.78); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass); box-shadow: inset 0 0 0 1px rgba(2,1,32,.07), 0 .75rem 1.5rem -1rem rgba(2,1,32,.35); transition: background var(--dur-slow);}
+.ct-view-switch button{position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--s-2); border: 0; cursor: pointer; padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); background: none; font: 500 .8125rem "DM Sans", sans-serif; color: var(--ink-2); transition: color var(--dur-base);}
+.ct-view-switch button svg{width: .875rem; height: .875rem;}
+.ct-view-switch button.is-active{color: var(--c-paper);}
+.ct-view-switch button:focus-visible{outline: 2px solid var(--c-violet); outline-offset: 2px;}
+.ct-view-pill{position: absolute; z-index: 0; top: .25rem; bottom: .25rem; left: 0; width: 0; border-radius: var(--r-pill); background: var(--midnight); transition: transform var(--dur-slow) var(--ease), width var(--dur-slow) var(--ease);}
+.ct-media[data-view="photo"] .ct-view-switch{background: var(--c-ink-45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);}
+.ct-media[data-view="photo"] .ct-view-switch button:not(.is-active){color: #e4e2f5;}
+.ct-media[data-view="photo"] .ct-view-pill{background: var(--c-paper);}
+.ct-media[data-view="photo"] .ct-view-switch button.is-active{color: var(--ink);}
+.ct-map-tools{display: flex; align-items: center; gap: var(--s-2); pointer-events: auto;}
+.ct-zoom{display: inline-flex; border-radius: var(--r-pill); background: var(--c-paper); box-shadow: inset 0 0 0 1px var(--line-2), 0 .5rem 1rem -.75rem rgba(2,1,32,.3);}
+.ct-zoom-btn{width: 2.375rem; height: 2.375rem; border: 0; cursor: pointer; background: none; font: 400 1.125rem/1 "DM Sans", sans-serif; color: var(--ink); border-radius: var(--r-pill); transition: background var(--dur-fast);}
+.ct-zoom-btn:hover{background: #f1f0f8;}
+.ct-zoom-btn + .ct-zoom-btn{box-shadow: inset 1px 0 0 var(--line); border-radius: 0 var(--r-pill) var(--r-pill) 0;}
+.ct-zoom-btn:first-child{border-radius: var(--r-pill) 0 0 var(--r-pill);}
+.ct-zoom-btn:focus-visible{outline: 2px solid var(--c-violet); outline-offset: 2px;}
+.ct-photos{position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transform: scale(1.03); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-reveal) var(--ease);}
+.ct-media[data-view="photo"] .ct-photos{opacity: 1; transform: none; pointer-events: auto;}
+.ct-media[data-view="photo"] .ct-map{opacity: 0; transform: scale(.98); pointer-events: none;}
+.ct-photo{position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity var(--dur-slow);}
+.ct-photo.is-active{opacity: 1;}
+.ct-photo img{width: 100%; height: 100%; object-fit: cover; display: block;}
+.ct-photo::after{content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(2,1,32,.35), transparent 30%, transparent 60%, rgba(2,1,32,.55));}
+.ct-photo-ph{position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-2); padding: var(--s-8); color: var(--c-paper); background: radial-gradient(70% 90% at 85% 10%, rgba(239,0,145,.55), transparent 60%), radial-gradient(60% 80% at 10% 100%, rgba(0,148,255,.45), transparent 60%), radial-gradient(50% 60% at 40% 40%, rgba(255,149,0,.25), transparent 70%), var(--c-navy);}
+.ct-photo-ph::before{content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, var(--c-white-16) 1px, transparent 1.4px); background-size: 14px 14px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 75%); mask-image: linear-gradient(200deg, #000, transparent 75%);}
+.ct-photo-ph span{position: relative; z-index: 1; font: 500 .6875rem "DM Mono", monospace; letter-spacing: var(--ls-label); text-transform: uppercase; color: #ff9fd6;}
+.ct-photo-ph b{position: relative; z-index: 1; font-size: var(--fs-h1); font-weight: var(--fw-light); line-height: var(--lh-none); letter-spacing: var(--ls-display);}
+@media screen and (max-width: 991px){.ct-media{grid-column: 1; grid-row: auto; order: 1; min-height: 24rem; height: 24rem;}}
+@media screen and (max-width: 767px){.ct-media{min-height: 18rem; height: 18rem; border-radius: var(--r-xl);}
+.ct-map-hud .ct-map-btn{padding: var(--s-2h) var(--s-4); font-size: var(--fs-small);}
+.ct-view-switch button{padding: var(--s-2) var(--s-3);}}
+.ct-loc-sec{border-top: 1px solid var(--line);}
+
+.ct-view-switch{padding: var(--s-1h); background: rgba(244,243,250,.9);}
+.ct-view-switch button{padding: var(--s-2h) var(--s-5); font: var(--fw-regular) var(--fs-body)/1.2 var(--font-sans); color: var(--c-slate);}
+.ct-view-switch button.is-active{color: var(--c-ink); font-weight: var(--fw-medium);}
+.ct-view-pill{top: .375rem; bottom: .375rem; background: var(--c-paper); box-shadow: 0 1px 3px rgba(4,3,45,.1), inset 0 0 0 1px var(--c-ink-8);}
+@media (max-width: 767px){.ct-view-switch button{padding: var(--s-2) var(--s-4);}}
+@keyframes ctLocIn{ from { opacity: 0; transform: translateY(.75rem); } to { opacity: 1; transform: none; } }
+@keyframes ctArc{ to { stroke-dashoffset: -16; } }
+@keyframes ctRing{ from { transform: scale(1); opacity: .7; } to { transform: scale(5); opacity: 0; } }
+
+/* ---------- Part 2: v2 overrides for Our offices ---------- */
+.ct2-off-sec .ct-off{margin-top:0}
+/* office tabs = the standard switcher: surface track, white chip that slides, ink text */
+.ct-loc-menu{background:var(--c-surface)!important;box-shadow:inset 0 0 0 1px var(--c-line)!important;border:0!important;border-radius:var(--r-button)!important;padding:.25rem!important}
+.ct-loc-pill{background:var(--c-paper)!important;box-shadow:0 0 0 1px var(--c-line),0 .25rem .75rem -.5rem rgba(4,3,45,.25)!important;border-radius:calc(var(--r-button) - 2px)!important}
+.ct-loc-tab,.ct-loc-tab.w--current{color:var(--c-slate)!important;background:transparent!important;border-radius:calc(var(--r-button) - 2px)!important}
+.ct-loc-tab.w--current,.ct-loc-tab:hover{color:var(--c-ink)!important}
+.ct-loc-tab.w--current time,.ct-loc-tab time{color:var(--c-muted)!important}
+.ct-loc-tab b{font-weight:var(--fw-regular,400)}
+/* Map / Photo = standard switcher, no icons, no dark chip */
+.ct-media .ct-view-switch.dmy-switch{position:absolute;gap:.25rem;padding:.25rem;border-radius:var(--r-button);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.ct-media .ct-view-switch.dmy-switch .ct-view-pill{top:.25rem;bottom:.25rem;height:auto;border-radius:calc(var(--r-button) - 2px);background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 .25rem .75rem -.5rem rgba(4,3,45,.25)}
+.ct-media .ct-view-switch.dmy-switch button{all:unset;position:relative;z-index:1;cursor:pointer;padding:.4rem .75rem;font-size:.875rem;color:var(--c-slate);transition:color var(--dur-base)}
+.ct-media .ct-view-switch.dmy-switch button.is-active{color:var(--c-ink);background:transparent;box-shadow:none}
+.ct-media .ct-view-switch.dmy-switch .dmy-switch-ind{display:none}
+
+/* ---------- Part 3: hero with the form ---------- */
+.ct2-hero{padding-bottom:var(--s-16)}
+.ct2-hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--s-16);align-items:start}
+.ct2-intro .ut-title{margin:var(--s-6) 0 var(--s-5)}
+
+@keyframes dotBreatheG{0%,100%{box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-green) 18%,transparent)}50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--c-green) 0%,transparent)}}
+.ct2-lines-h{margin:var(--s-12) 0 var(--s-2);color:var(--c-muted)}
+
+.ct2-line-v{font-size:var(--fs-body-l);color:var(--c-ink);text-decoration:none;transition:color var(--dur-base)}
+.ct2-line-v:hover{color:var(--c-blue-dark)}
+.ct2-copy{all:unset;cursor:pointer;padding:.25rem .625rem;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-slate);transition:color var(--dur-base),box-shadow var(--dur-base)}
+.ct2-copy:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ct2-copy:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.ct2-copy.is-copied{color:var(--c-green-dark)}
+
+/* form card */
+.ct2-card{position:relative;padding:var(--s-8);border-radius:var(--r-xl);background:var(--c-paper);box-shadow:var(--sh-md)}
+.ct2-form{display:grid;gap:var(--s-6)}
+.ct2-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5) var(--s-4)}
+.ct2-field{display:grid;gap:.5rem;min-width:0}
+.ct2-lab{color:var(--c-slate)}
+.ct2-opt{margin-left:.5rem;color:var(--c-muted)}
+.ct2-field input:not([type=hidden]),.ct2-field textarea{box-sizing:border-box;width:100%;min-width:0;padding:.8125rem 1rem;border:0;border-radius:var(--r-button);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);font:inherit;font-size:1rem;color:var(--c-ink);outline:0;transition:box-shadow var(--dur-base),background var(--dur-base)}
+.ct2-field textarea{resize:vertical;min-height:8.5rem;line-height:1.5}
+.ct2-field input::placeholder,.ct2-field textarea::placeholder{color:var(--c-muted)}
+.ct2-field input:hover,.ct2-field textarea:hover{box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ct2-field input:focus,.ct2-field textarea:focus{background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-blue),var(--sh-hover)}
+.ct2-err{display:none;color:var(--c-red)}
+.ct2-field.is-invalid .ct2-err{display:block}
+.ct2-field.is-invalid input,.ct2-field.is-invalid textarea{box-shadow:inset 0 0 0 1px var(--c-red)}
+
+.ct2-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;padding-top:var(--s-2)}
+.ct2-consent{display:inline-flex;align-items:center;gap:.625rem;cursor:pointer;color:var(--c-slate)}
+.ct2-consent input{position:absolute;opacity:0;pointer-events:none}
+.ct2-box{display:grid;place-items:center;width:1.125rem;height:1.125rem;border-radius:.3125rem;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2);color:var(--c-paper);transition:background var(--dur-fast),box-shadow var(--dur-fast)}
+.ct2-box svg{width:.75rem;height:.75rem}
+.ct2-consent input:checked + .ct2-box{background:var(--c-ink);box-shadow:none}
+.ct2-consent input:focus-visible + .ct2-box{outline:2px solid var(--c-blue);outline-offset:2px}
+.ct2-consent.is-invalid .ct2-box{box-shadow:inset 0 0 0 1px var(--c-red)}
+.ct2-submit[disabled]{opacity:.6;pointer-events:none}
+.ct2-done{display:grid;justify-items:start;gap:var(--s-4);padding:var(--s-8) 0;outline:0}
+.ct2-done[hidden]{display:none}
+.ct2-done h2{margin:0}.ct2-done p{margin:0;color:var(--c-slate);max-width:32rem}
+.ct2-done-ic{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--c-green-tint);color:var(--c-green-dark)}
+.ct2-done-ic svg{width:1.25rem;height:1.25rem}
+.ct2-done .button{margin-top:var(--s-2)}
+.ct2-card.is-done .ct2-form{display:none}
+
+@media (max-width:991px){
+  .ct2-hero-grid{grid-template-columns:1fr;gap:var(--s-10)}
+  .ct2-lines-h{margin-top:var(--s-8)}
+}
+@media (max-width:640px){
+  .ct2-card{padding:var(--s-5)}
+  .ct2-grid{grid-template-columns:1fr}
+  
+  
+  
+  .ct2-foot{flex-direction:column;align-items:stretch}
+}
+
+/* 14 Dec (comment): topics are multi-select chips — grey rectangles; a selected chip turns white with a blue edge
+   and a check appears; "Not sure yet" is exclusive */
+.ct2-topics-f{margin:0;padding:0;border:0;min-width:0}
+.ct2-topics-f legend{padding:0;margin-bottom:.5rem}
+.ct2-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.ct2-chip{position:relative;display:inline-flex;align-items:center;gap:0;padding:.5625rem .875rem;border-radius:var(--r-button);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.875rem;color:var(--c-slate);cursor:pointer;user-select:none;transition:background var(--dur-base),box-shadow var(--dur-base),color var(--dur-base),gap var(--dur-base) var(--ease)}
+.ct2-chip input{position:absolute;opacity:0;pointer-events:none}
+.ct2-chip:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ct2-chip-ic{display:grid;place-items:center;width:0;height:1rem;border-radius:50%;background:var(--c-blue);color:var(--c-paper);overflow:hidden;transform:scale(.4);opacity:0;transition:width var(--dur-base) var(--ease),transform var(--dur-base) var(--ease),opacity var(--dur-base)}
+.ct2-chip-ic svg{width:.625rem;height:.625rem;flex:none}
+.ct2-chip:has(input:checked){gap:.5rem;background:var(--c-paper);color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-blue),0 .25rem .75rem -.5rem rgba(4,3,45,.25)}
+.ct2-chip:has(input:checked) .ct2-chip-ic{width:1rem;transform:none;opacity:1}
+.ct2-chip:has(input:focus-visible){outline:2px solid var(--c-blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ct2-chip,.ct2-chip-ic{transition:none}}
+.ct2-chip{margin:0;font-weight:var(--fw-regular,400)}
+
+/* 14 Dec (comment): direct lines — no coloured dots; the label sits above the value; tighter rows.
+   Email and phone copy; WhatsApp opens the chat (small pill with the WhatsApp glyph). */
+
+.ct2-line-txt{display:grid;gap:.125rem;min-width:0}
+.ct2-line-lab{color:var(--c-muted)}
+.ct2-line-v{font-size:var(--fs-body-l);line-height:1.4}
+.ct2-lines-h{margin-bottom:var(--s-3)}
+.ct2-wa{display:inline-flex;align-items:center;gap:.375rem;padding:.25rem .625rem .25rem .5rem;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.75rem;color:var(--c-slate);text-decoration:none;transition:color var(--dur-base),box-shadow var(--dur-base)}
+.ct2-wa svg{width:1rem;height:1rem}
+.ct2-wa:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ct2-wa:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+
+.ct2-copy{font-size:.75rem;line-height:1rem;padding:.25rem .625rem;font-family:inherit;letter-spacing:0;text-transform:none}
+.ct2-wa{padding:.1875rem .625rem .1875rem .5rem;line-height:1rem}.ct2-wa svg{width:.875rem;height:.875rem}
+
+/* 14 Dec (comment): direct lines — option B · Cards chosen: narrow block, each line on its own card */
+.ct2-direct{max-width:25rem}
+.ct2-direct .ct2-lines-h{margin-top:var(--s-10)}
+
+.ct2-cards{display:grid}
+/* B · Cards: each line on its own surface card with a quiet icon in a light circle */
+.ct2-cards{list-style:none;margin:0;padding:0;gap:var(--s-3)}
+.ct2-dc{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:center;gap:var(--s-4);padding:var(--s-4);border-radius:var(--r-lg);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.ct2-dc-ic{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-slate)}
+.ct2-dc-ic svg{width:1.125rem;height:1.125rem}
+.ct2-dc .ct2-line-v{font-size:var(--fs-body)}
+@media (max-width:991px){.ct2-direct{max-width:none}}
+.ct2-wa,.ct2-copy{white-space:nowrap}
+
+/* 14 Dec (comment): more air around "Or reach us directly"; the form card uses the brand card shadow
+   (hairline + long soft drop, as the engagement card and solution UI cards) and the card radius --r-lg */
+.ct2-direct .ct2-lines-h{margin-top:var(--s-16);margin-bottom:var(--s-5)}
+.ct2-card{border-radius:var(--r-lg);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line),0 1.5rem 3rem -2rem rgba(4,3,45,.3)}
+
+/* 14 Dec (comment): Our offices radii follow the style guide — cards and the map panel --r-lg,
+   controls (zoom) the button radius, map labels --r-sm; status chip stays a pill like other tags */
+.ct-city,.ct-media,.ct-map,.ct-photos,.ct-photo,.ct-photo-ph{border-radius:var(--r-lg)!important}
+.ct-pin-label{border-radius:var(--r-sm)!important}
+.ct-zoom{border-radius:var(--r-button)!important}
+.ct-zoom-btn{border-radius:calc(var(--r-button) - 2px)!important}
+.ct-map-btn{border-radius:var(--r-button)!important}
+/* 14 Dec (comment): city name in the office card uses H2 from the style guide (was the 60px display size) */
+.ct-city-name{font-size:var(--fs-h2)!important;font-weight:300!important;line-height:1.2!important;letter-spacing:-.02em!important}
+
+/* ---------- Topic chips: check animation options (15 Dec, review). The old one animated the circle's width, so it
+   looked squashed mid-way; in all three the circle stays a perfect circle. ---------- */
+.ct2-chip-ic{width:0;height:1rem;border-radius:0;background:none;transform:none;opacity:1;overflow:visible;display:block;flex:none}
+.ct2-chip-c{display:grid;place-items:center;width:1rem;height:1rem;border-radius:50%;background:var(--c-blue);color:var(--c-paper)}
+.ct2-chip-c svg{width:.625rem;height:.625rem}
+.ct2-chip-c path{stroke-dasharray:1;stroke-dashoffset:0}
+.ct2-chip:has(input:checked) .ct2-chip-ic{width:1rem;transform:none;opacity:1}
+.ct2-chips .ct2-chip,.ct2-chips .ct2-chip-ic{transition:gap .28s cubic-bezier(.22,.8,.24,1),width .28s cubic-bezier(.22,.8,.24,1),background .2s,box-shadow .2s,color .2s}
+/* A · Pop (chosen 15 Dec): on select the room opens and the circle pops in with a small overshoot;
+   on deselect the circle is gone almost at once (scale + fade in .1s, no lingering dot), then the room closes */
+.ct2-chips .ct2-chip-c{transform:scale(0);opacity:0;transition:transform .1s cubic-bezier(.4,0,1,1),opacity .08s linear}
+.ct2-chips .ct2-chip:has(input:checked) .ct2-chip-c{transform:scale(1);opacity:1;transition:transform .32s cubic-bezier(.34,1.56,.64,1) .06s,opacity .1s linear .06s}
+.ct2-chips .ct2-chip,.ct2-chips .ct2-chip-ic{transition:gap .18s cubic-bezier(.4,0,.2,1) .06s,width .18s cubic-bezier(.4,0,.2,1) .06s,background .2s,box-shadow .2s,color .2s}
+.ct2-chips .ct2-chip:has(input:checked),.ct2-chips .ct2-chip:has(input:checked) .ct2-chip-ic{transition:gap .28s cubic-bezier(.22,.8,.24,1),width .28s cubic-bezier(.22,.8,.24,1),background .2s,box-shadow .2s,color .2s}
+@media (prefers-reduced-motion:reduce){.ct2-chips *{transition:none !important}}
+.ct2-dc .ct2-copy,.ct2-dc .ct2-wa{display:inline-flex;align-items:center;box-sizing:border-box;height:2rem;padding-block:0;line-height:1}
+.ct2-dc .ct2-copy{padding-inline:.875rem}
+.ct2-dc .ct2-wa{padding-inline:.875rem}
+/* 15 Dec (user rule): focused fields and selected chips get an ink outline, not blue */
+.ct2-field input:focus,.ct2-field textarea:focus{box-shadow:inset 0 0 0 1px var(--c-ink),var(--sh-hover)}
+.ct2-chip:has(input:checked){box-shadow:inset 0 0 0 1px var(--c-ink),0 .25rem .75rem -.5rem rgba(4,3,45,.25)}
+.ct2-chip-c{background:var(--c-ink)}
+
+/* ==========================================================================
+   15 Dec (comment): mobile-first pass for the whole Contact page.
+   Phones are treated as the primary layout: one thumb-reachable action per row,
+   44px+ tap targets, information before decoration, tighter vertical rhythm.
+   Desktop rules above are untouched; everything here applies at ≤767px.
+   ========================================================================== */
+@media (max-width:767px){
+  /* page rhythm: sections 64px instead of 96px on this page */
+  body:has(.ct2-hero) .section{padding-block:var(--s-16)}
+  .ct2-hero{padding-top:var(--s-24,6rem);padding-bottom:var(--s-12)}
+  .ct2-hero-grid{gap:var(--s-6)}
+  .ct2-intro .ut-title{margin:var(--s-4) 0 var(--s-3)}
+
+    /* 15 Dec (comment): tiles go below the form, under a small "Or reach us directly" heading */
+  .ct2-hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .ct2-intro{display:contents}
+  .ct2-card{order:1;margin-top:var(--s-6)}
+  .ct2-direct{order:2;margin-top:var(--s-10)}
+  .ct2-direct .ct2-lines-h{margin:0 0 var(--s-3);color:var(--c-muted)}
+  .ct2-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2)}
+  .ct2-dc{position:relative;grid-template-columns:1fr;justify-items:center;gap:var(--s-2);padding:var(--s-4) var(--s-2) var(--s-3);text-align:center;transition:box-shadow var(--dur-base),background var(--dur-base)}
+  .ct2-dc:active{background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+  .ct2-dc-ic{width:2.75rem;height:2.75rem;color:var(--c-ink)}
+  .ct2-dc-ic svg{width:1.25rem;height:1.25rem}
+  .ct2-dc .ct2-line-txt{justify-items:center}
+  .ct2-dc .ct2-line-lab{color:var(--c-ink)}
+  .ct2-dc .ct2-line-v{font-size:0;line-height:0;position:static}
+  .ct2-dc .ct2-line-v::after{content:"";position:absolute;inset:0;border-radius:inherit}
+  .ct2-dc .ct2-line-v:focus-visible{outline:0}
+  .ct2-dc:has(.ct2-line-v:focus-visible){outline:2px solid var(--c-blue);outline-offset:2px}
+  .ct2-dc .ct2-copy,.ct2-dc .ct2-wa{display:none}
+
+  /* form: full-bleed feel, roomier fields, labels that read in one line */
+  .ct2-card{padding:var(--s-5) var(--s-4);border-radius:var(--r-lg)}
+  .ct2-form{gap:var(--s-5)}
+  .ct2-grid{grid-template-columns:1fr;gap:var(--s-4)}
+  .ct2-field input:not([type=hidden]){min-height:3rem}
+  .ct2-field textarea{min-height:7.5rem}
+  .ct2-topics-f .ct2-opt{display:block;margin:.25rem 0 0;text-transform:none;letter-spacing:0;font-family:var(--font-sans);font-size:.8125rem}
+  .ct2-chips{gap:.5rem}
+  .ct2-chip{min-height:2.75rem;padding:.5rem .875rem;font-size:.9375rem}
+  .ct2-foot{gap:var(--s-4);padding-top:0}
+  .ct2-consent{align-items:flex-start;padding:.25rem 0;min-height:2.75rem}
+  .ct2-consent .ct2-box{flex:none;margin-top:.125rem}
+  .ct2-submit{width:100%;min-height:3.25rem;justify-content:center}
+  .ct2-done{padding:var(--s-4) 0}
+  .ct2-done .button{width:100%;justify-content:center}
+
+  /* offices: tabs → the office (card + details) → map. Info first, map as context below. */
+  .ct-off{gap:var(--s-3)}
+  .ct-loc .ct-loc-menu{order:0}
+  .ct-loc .ct-loc-content{order:1}
+  .ct-media{order:2;height:16rem;min-height:16rem;margin-top:var(--s-3)}
+  .ct-loc .ct-loc-tab,.ct-loc .ct-loc-tab.w--current{padding:var(--s-3) var(--s-4);min-height:3.25rem}
+  .ct-city{aspect-ratio:auto;min-height:9.5rem;padding:var(--s-5)}
+  .ct-city-glow{right:-10rem;top:-11rem}
+  .ct-loc-pane .ct-loc-meta{margin-top:var(--s-3)}
+  .ct-loc-meta > div{grid-template-columns:8.25rem minmax(0,1fr);gap:var(--s-3);padding:.875rem 0}
+  .ct-loc-meta a{display:inline-block;padding-block:.25rem;margin-block:-.25rem}
+  /* map: only the active office is labelled so labels never overlap; 44px zoom buttons */
+  .ct-pin:not(.is-active) .ct-pin-label{display:none}
+  .ct-pin:not(.is-active)::after{content:"";position:absolute;left:50%;top:50%;width:2.75rem;height:2.75rem;transform:translate(-50%,-50%)}
+  .ct-zoom-btn{width:2.75rem;height:2.75rem}
+  .ct-map-hud{left:.75rem;right:.75rem;bottom:.75rem}
+  .ct-media .ct-view-switch.dmy-switch{top:.75rem;left:.75rem}
+  .ct-media .ct-view-switch.dmy-switch button{padding:.5rem .875rem}
+  .ct-photo-ph{padding:var(--s-5)}
+  .ct-photo-ph b{font-size:var(--fs-h2)}
+
+  /* FAQ: heading block then list, less gap between them */
+  body:has(.ct2-hero) .ms-faq-grid{gap:var(--s-8)}
+
+  /* footer on this page: Services + Corporate side by side, long lists full width */
+  body:has(.ct2-hero) .footer{padding-top:var(--s-12)}
+  body:has(.ct2-hero) .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-10) var(--s-6)}
+  body:has(.ct2-hero) .footer-grid > .footer-brand{grid-column:1 / -1;order:0}
+  body:has(.ct2-hero) .footer-grid > .footer-column:nth-child(2){order:1}
+  body:has(.ct2-hero) .footer-grid > .footer-column:nth-child(4){order:2}
+  body:has(.ct2-hero) .footer-grid > .footer-column:nth-child(3){order:3;grid-column:1 / -1}
+  body:has(.ct2-hero) .footer-grid > .footer-column:nth-child(5){order:4;grid-column:1 / -1}
+  body:has(.ct2-hero) .footer-link{display:inline-block;padding-block:.25rem}
+  body:has(.ct2-hero) .footer-socials .footer-social-link{width:2.75rem;height:2.75rem}
+  body:has(.ct2-hero) .footer-socials{gap:var(--s-2)}
+}
+@media (max-width:359px){
+  .ct2-dc{padding-inline:var(--s-1)}
+  .ct2-dc .ct2-line-lab{font-size:.625rem}
+  .ct-loc-meta > div{grid-template-columns:1fr;gap:.125rem}
+}

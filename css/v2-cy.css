@@ -1,0 +1,95 @@
+/* v2 Cybersecurity page — built on the Managed Services page (v2-ms.css); only the service colour and the
+   page-specific blocks differ. Service colour: violet. */
+body .kicker,body .kicker.kicker-on-dark,.ms-hero-kicker{color:var(--c-violet);--mark:var(--c-violet)}
+body .kicker .kicker-dot,.ms-hero-kicker .kicker-dot{background:var(--c-violet)}
+.ms-hero-panel{background:#F1EDFF}
+.ms-bars i{background:color-mix(in srgb,var(--c-violet) 26%,transparent)}
+.ms-bars i.is-now{background:var(--c-violet)}
+.msm-eyebrow{color:var(--c-violet)}
+@keyframes cyPulse{50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--c-violet) 0%,transparent)}}
+
+/* Services: eight capabilities as one-surface cards, 4 per row (popup + silk hover + pointer depth from the DNA) */
+.cy-svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5)}
+.cy-svc{display:flex;flex-direction:column;min-height:22rem;padding:var(--s-6) var(--s-6) var(--s-6)}
+.cy-svc .ms-svc-top{margin-bottom:var(--s-6)}
+.cy-svc .ms-tag .text-label{white-space:normal}
+.cy-svc h3.t-h4{margin:0;max-width:none;font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em;color:var(--c-ink)}
+.cy-svc .ms-svc-sum{margin-top:var(--s-3);max-width:none}
+
+.cy-svc .ms-svc-silk{height:55%}
+@media (max-width:1199px){.cy-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.cy-svc-grid{grid-template-columns:1fr}.cy-svc{min-height:0}}
+
+/* Why: four items in one row, lines out to the page guides */
+@media (min-width:992px){
+  .ms-why-grid.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ms-why-grid.is-4 .ms-why-item{padding:var(--s-8) var(--s-6) var(--s-10);border-left:1px solid var(--c-line)}
+  .ms-why-grid.is-4 .ms-why-item:first-child{padding-left:var(--cpad);border-left:0}
+  .ms-why-grid.is-4 .ms-why-item:last-child{padding-right:var(--cpad)}
+}
+.cy-svc h3.t-h4,.cy-svc .ms-svc-sum{text-wrap:pretty}
+
+/* Security coverage: the engagement-models layout (auto-play stages left, content right) */
+.cy-coverage .ms-eng-list li::before{background:var(--c-violet)}
+
+/* Under the hero: the homepage trust strip (wireframe stats) — same markup, spacing and lines as the homepage;
+   the hero keeps the homepage first-screen height (100svh) with the strip at its foot */
+.cy-hero .hero-content{padding-bottom:var(--s-8)}
+.cy-trust-stats.trust-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Service cards: light UI previews instead of 3D icons (comment 13 Dec) — one small white panel per card,
+   same component as the Managed Services cards (pointer depth, small tilt, scroll parallax) */
+.cy-svc .cy-vis.ms-vis-svc{height:7.75rem;margin:auto 0 0;padding-top:var(--s-6)}
+.cy-svc .cy-vis .ms-mini{left:-.25rem;right:auto;top:auto;bottom:0;width:calc(100% + .5rem);padding:.75rem .875rem}
+.cy-svc .cy-vis .ms-mrow{padding:.4375rem 0}
+.cy-svc .cy-vis .ms-mrow b{font-size:.875rem}
+.cy-prog{flex:1;height:.375rem;margin:0 .5rem 0 .25rem;border-radius:999px;background:var(--c-line);overflow:hidden}
+.cy-prog i{display:block;height:100%;border-radius:inherit;background:var(--c-violet)}
+.cy-svc .cy-vis .ms-mrow:has(.cy-prog) b{flex:none}
+.cy-svc .ms-svc-sum{margin-bottom:var(--s-6)}
+.cy-svc .cy-vis.ms-vis-svc{height:7.5rem;margin-top:auto;padding-top:0}
+
+/* Security platforms: "Frameworks & standards we support" line under the grid (wireframe) — label + tags,
+   lines guide to guide like the grid above */
+.cy-fw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);align-items:center;margin-inline:calc(-1 * var(--cpad,0px));border-bottom:1px solid var(--c-line)}
+.cy-fw-label{padding:var(--s-6) var(--s-6) var(--s-6) var(--cpad,2.25rem);color:var(--c-slate);align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--c-line)}
+.cy-fw-list.ms-eng-list{padding:var(--s-5) var(--cpad,2.25rem) var(--s-5) var(--s-6)}
+.cy-fw-list.ms-eng-list li::before{background:var(--c-violet)}
+@media (max-width:767px){.cy-fw{grid-template-columns:1fr;margin-inline:0}.cy-fw-label{border-right:0;padding:var(--s-5) 0 0}.cy-fw-list.ms-eng-list{padding:var(--s-4) 0 var(--s-5)}}
+
+/* 13 Dec: trust strip sits flush on the bottom edge of the first screen (no padding below), like the logo grids */
+.cy-hero .trust{padding-bottom:0}
+
+/* ======================= Security coverage stages · card options (14 Dec, comment) =======================
+   Same frame as the approved engagement models (dot field + one card per stage, equal margins, small button). */
+
+.ms-eng[data-v="h2-cy"] .eng-card.cy-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"track track" "prac prac" "what serv" "btn btn";align-content:start}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-blocks,.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-pair{display:contents}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-pair > div{display:block;order:0;padding:0;border:0;margin:0}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-pair > div:first-child{grid-area:what;padding:var(--s-6) var(--s-4) 0 var(--s-6)}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-pair > div:last-child{grid-area:prac;display:grid;justify-items:start;gap:var(--s-3);padding:var(--s-6);background:var(--c-paper);border-bottom:1px solid var(--c-line)}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-blocks > div:last-child{grid-area:serv;display:block;padding:var(--s-6) var(--s-6) 0 var(--s-4);border:0;margin:0}
+.ms-eng[data-v="h2-cy"] .cy-card .t-caption{display:block;margin:0 0 var(--s-3);color:var(--c-slate)}
+.ms-eng[data-v="h2-cy"] .cy-card p{font-size:.875rem;line-height:1.5;margin:0;color:var(--c-ink)}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-list{display:flex;flex-wrap:wrap;gap:.375rem}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-list li{font-size:.8125rem}
+.ms-eng[data-v="h2-cy"] .cy-card > .button{grid-area:btn;justify-self:start;margin:var(--s-6)}
+
+/* stage tracker */
+.cy-track{grid-area:track;display:flex;justify-content:space-between;position:relative;padding:var(--s-5) var(--s-6);border-bottom:1px solid var(--c-line);background:var(--c-paper)}
+.cy-track::before{content:"";position:absolute;left:calc(var(--s-6) + .3rem);right:calc(var(--s-6) + .3rem);top:calc(var(--s-5) + .3rem);height:1px;background:var(--c-line-2)}
+.cy-track span{position:relative;display:grid;justify-items:center;gap:.5rem;font:500 .625rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
+.cy-track span:first-child{justify-items:start}.cy-track span:last-child{justify-items:end}
+.cy-track i{width:.625rem;height:.625rem;border-radius:50%;background:var(--c-paper);box-shadow:inset 0 0 0 1.5px var(--c-line-2)}
+.cy-track .is-done i{background:var(--svc,#7A4DFF);box-shadow:none}
+.cy-track .is-on{color:var(--c-ink)}
+.cy-track .is-on i{background:var(--c-paper);box-shadow:inset 0 0 0 2.5px var(--svc,#7A4DFF),0 0 0 .3125rem color-mix(in srgb,var(--svc,#7A4DFF) 18%,transparent)}
+
+/* 14 Dec: option A fixed; "In practice" mock replaced by plain outcomes; the button sits bottom-left in every card */
+.ms-eng[data-v="h2-cy"] .eng-card.cy-card{grid-template-areas:"track track" "prac prac" "what serv" "btn btn";grid-template-rows:auto auto auto 1fr}
+.ms-eng[data-v="h2-cy"] .cy-card .ms-eng-pair > div.cy-get{grid-area:prac;display:block;padding:var(--s-6);background:var(--c-paper);border-bottom:1px solid var(--c-line)}
+.cy-get ul{list-style:none;margin:0;padding:0;display:grid;gap:.625rem}
+.cy-get li{display:flex;align-items:center;gap:.75rem;font-size:1rem;line-height:1.4;color:var(--c-ink)}
+.cy-get .esb-chk{width:1.5rem;height:1.5rem;background:color-mix(in srgb,var(--svc,#7A4DFF) 14%,#fff);color:var(--svc-dark,#5B33D6)}
+.cy-get .esb-chk svg{width:.875rem;height:.875rem}
+.ms-eng[data-v="h2-cy"] .cy-card > .button{align-self:end}

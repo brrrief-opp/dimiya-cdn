@@ -1,0 +1,155 @@
+/* Testimonials — three layouts (14 Dec). Card parts follow the Figma card set; tokens from the Style Guide only. */
+.cases-section .tsx{display:none}
+.cases-section[data-tsx="a"] .tsx{display:block}
+.cases-section[data-tsx="a"] .cases-slider{display:none}
+.tsx [data-v-pane]{display:none}
+.cases-section[data-tsx="a"] [data-v-pane="a"]{display:block}
+
+/* shared card parts */
+
+.tsx-qi{width:2rem;height:1.5rem;fill:var(--c-line-2)}
+.tsx-metric{display:inline-flex;align-items:baseline;gap:.375rem;padding:.375rem .75rem;border-radius:var(--r-pill);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.8125rem;color:var(--c-slate);white-space:nowrap}
+.tsx-metric b{font-weight:var(--fw-medium);font-size:1rem;color:var(--c-ink)}
+.tsx-metric.is-big{flex-direction:column;align-items:flex-start;gap:.125rem;padding:0;background:none;box-shadow:none;white-space:normal}
+.tsx-metric.is-big b{font-size:var(--fs-h2);font-weight:300;line-height:1;letter-spacing:-.02em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tsx-metric.is-big span{font-size:var(--fs-small);color:var(--c-slate)}
+
+.tsx-author{display:flex;align-items:center;gap:.875rem;min-width:0}
+.tsx-author > div{display:grid;gap:.125rem;min-width:0}
+.tsx-author b{font-weight:var(--fw-regular,400);font-size:1rem;color:var(--c-ink)}
+.tsx-author .t-body-s{line-height:1.3;color:var(--c-slate)}
+.tsx-av{position:relative;flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.tsx-av > img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.tsx-av > img.is-logo{width:60%;height:auto;border-radius:0;object-fit:contain}
+.tsx-av .t-caption{color:var(--c-slate)}
+
+.tsx-badge{display:inline-flex;align-items:center;gap:.25rem;justify-self:start;margin-top:.375rem;padding:.1875rem .5rem;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.625rem;color:var(--c-slate)}
+.tsx-badge i{width:.3125rem;height:.3125rem;border-radius:50%;background:var(--c-magenta)}
+.tsx-badge i + i{margin:0 .25rem 0 -.125rem;background:var(--c-ink)}
+.tsx-badge.is-tech i + i,.tsx-badge.is-talent i:first-child{display:none}
+.tsx-badge.is-talent i + i{margin-left:0}
+.tsx-video{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;cursor:pointer;background:var(--c-surface)}
+.tsx-video img{width:100%;height:100%;object-fit:cover;transition:transform var(--dur-slow) var(--ease)}
+.tsx-video:hover img{transform:scale(1.04)}
+.tsx-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:3.5rem;height:3.5rem;margin:-1.75rem 0 0 -1.75rem;border-radius:50%;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);transition:transform var(--dur-base) var(--ease)}
+.tsx-play svg{width:1.125rem;height:1.125rem;margin-left:.125rem;fill:#fff}
+.tsx-video:hover .tsx-play{transform:scale(1.08)}
+.tsx-vlabel{position:absolute;left:.875rem;top:.875rem;display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .75rem;border-radius:var(--r-pill);background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);color:var(--c-ink)}
+.tsx-vlabel i{width:.375rem;height:.375rem;border-radius:50%;background:var(--c-magenta)}
+.tsx-video:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px}
+
+/* ---------- A · Client rail ---------- */
+.tsA{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);position:relative}
+@media (min-width:1200px){.tsA{margin:0 calc(-1 * var(--cpad));padding:0 var(--cpad)}}
+.tsA-rail{list-style:none;margin:0;padding:0;border-right:1px solid var(--c-line)}
+.tsA-rail li + li{border-top:1px solid var(--c-line)}
+.tsA-row{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:5.5rem minmax(0,1fr);align-items:center;gap:var(--s-4);width:100%;padding:var(--s-5) var(--s-6) var(--s-5) 0;cursor:pointer;color:var(--c-slate);transition:background var(--dur-base)}
+.tsA-row:hover{color:var(--c-ink)}
+.tsA-row:focus-visible{outline:2px solid var(--c-blue);outline-offset:-2px}
+.tsA-mark{display:grid;place-items:center;width:5.5rem;height:3rem;border-radius:var(--r-button);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);filter:grayscale(1);opacity:.75;transition:filter var(--dur-base),opacity var(--dur-base),background var(--dur-base)}
+.tsA-mark img{width:72%;height:1.5rem;object-fit:contain}
+.tsA-mark .t-caption{color:var(--c-slate)}
+.tsA-row-t{display:grid;gap:.25rem;min-width:0}
+.tsA-row-t b{font-weight:var(--fw-regular,400);font-size:1rem;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsA-row-t .t-caption{color:var(--c-muted)}
+.tsA-row.is-on{color:var(--c-ink)}
+.tsA-row.is-on .tsA-mark{filter:none;opacity:1;background:var(--c-paper)}
+.tsA-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;opacity:0}
+.tsA-row.is-on .tsA-prog{opacity:1}
+.tsA-prog i{display:block;height:100%;background:var(--grad-brand);transform-origin:0 50%;transform:scaleX(0);animation:tsProg 8s linear forwards}
+.tsA.is-manual .tsA-prog i,.tsA-row:not(.is-on) .tsA-prog i{animation:none;transform:scaleX(1)}
+[data-v-pane="a"].is-paused .tsA-prog i{animation-play-state:paused}
+[data-v-pane="a"].is-manual .tsA-prog i{animation:none;transform:scaleX(1)}
+@keyframes tsProg{to{transform:scaleX(1)}}
+@media (min-width:1200px){.tsA-row.is-on::before{content:"";position:absolute;left:calc(-1 * var(--cpad) - .5px);top:0;bottom:0;width:2px;background:var(--c-magenta)}}
+.tsA-stage{padding:var(--s-10) 0 var(--s-10) var(--s-12);min-height:30rem;display:grid}
+.tsA-card{display:grid;grid-template-columns:1fr;gap:var(--s-10);align-items:start}
+.tsA-card.has-video{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+
+.tsA-quote{margin:var(--s-4) 0 var(--s-10);padding:0;border:0;font-size:1.5rem;font-weight:300;line-height:1.45;letter-spacing:-.01em;color:var(--c-ink);max-width:40rem}
+
+.tsA-media .tsx-video{aspect-ratio:4/5}
+@media (max-width:991px){.tsA{grid-template-columns:1fr}.tsA-rail{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--c-line)}.tsA-rail li + li{border-top:0}.tsA-row{width:max-content;padding:var(--s-4) var(--s-5) var(--s-4) 0}.tsA-stage{padding:var(--s-8) 0;min-height:0}.tsA-card.has-video{grid-template-columns:1fr}.tsA-media{order:-1}.tsA-media .tsx-video{aspect-ratio:16/10}}
+
+/* ---------- A · final tweaks (14 Dec): no guide bar, inset progress line, author pinned bottom-left ---------- */
+.tsA-row.is-on::before{display:none!important}
+.tsA-prog{left:0;right:var(--s-6)}
+.tsA-stage{display:block}
+.tsA-card{height:100%;align-items:stretch}
+.tsA-text{display:flex;flex-direction:column;height:100%}
+.tsA-text .tsx-qi{margin-bottom:var(--s-2)}
+.tsA-text .tsA-quote{margin:var(--s-4) 0 var(--s-10)}
+.tsA-text .tsx-metric.is-big{margin-top:auto;margin-bottom:var(--s-8)}
+.tsA-text .tsx-author{padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.tsA-media{align-self:stretch}
+.tsA-media .tsx-video{height:100%;aspect-ratio:auto;min-height:24rem}
+@media (max-width:991px){.tsA-prog{right:var(--s-5)}.tsA-media .tsx-video{min-height:0;aspect-ratio:16/10}}
+/* 14 Dec: row dividers in the client list stop short of both vertical lines (same inset as the progress line);
+   quotes without a video use the H2 style (Light, --fs-h2) to fill the stage */
+.tsA-rail li + li{border-top:0}
+.tsA-rail li{position:relative}
+.tsA-rail li + li::before{content:"";position:absolute;top:0;left:0;right:var(--s-6);height:1px;background:var(--c-line)}
+.tsA-card:not(.has-video) .tsA-quote{font-size:var(--fs-h2);line-height:1.2;letter-spacing:-.02em;max-width:none}
+@media (max-width:991px){.tsA-rail li + li::before{display:none}}
+.tsA-card:not(.has-video) .tsA-quote{font-size:2rem;line-height:1.3;letter-spacing:-.015em}
+.tsA-prog{z-index:2;height:2px;bottom:-1px}
+/* 14 Dec: outcome row — the gradient outcome left, "Read the case study" text button right, on one line;
+   fully anonymous client — a lock glyph replaces logo and photo, the name line says it is withheld */
+.tsA-out{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-6);flex-wrap:wrap;margin-top:auto;margin-bottom:var(--s-8)}
+.tsA-text .tsA-out .tsx-metric.is-big{margin:0}
+.tsx-av.is-anon{background:var(--c-surface);color:var(--c-muted)}
+.tsx-av.is-anon svg{width:1.25rem;height:1.25rem}
+.tsA-mark.is-anon{color:var(--c-muted)}
+.tsA-mark.is-anon svg{width:1.25rem;height:1.25rem}
+@media (max-width:640px){.tsA-card:not(.has-video) .tsA-quote{font-size:1.5rem;line-height:1.4}}
+/* 14 Dec: up to two outcomes side by side, split by a divider line */
+.tsA-ms{display:flex;align-items:flex-end;gap:var(--s-8)}
+.tsA-ms .tsx-metric + .tsx-metric{position:relative;padding-left:var(--s-8)}
+.tsA-ms .tsx-metric + .tsx-metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--c-line)}
+@media (max-width:479px){.tsA-ms{gap:var(--s-5)}.tsA-ms .tsx-metric + .tsx-metric{padding-left:var(--s-5)}}
+
+/* ---------- Mobile + tablet slider (15 Dec comments): ≤991px the client rail is replaced by a swipeable slider.
+   One slide fills the width (no peek); pagination = the standard cases-controls. ---------- */
+.tsM{display:none}
+@media (max-width:991px){
+  .tsx .tsA{display:none}
+  .tsM{display:block;--tsm-pad:1.25rem}
+  /* the track bleeds to the screen edges and leaves room for the card shadow, so it is never clipped */
+  .tsM-track{display:flex;align-items:flex-start;gap:var(--s-4);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--tsm-pad);margin:-.75rem calc(-1 * var(--tsm-pad)) -2.5rem;padding:.75rem var(--tsm-pad) 2.5rem;box-sizing:content-box;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;outline:0;transition:height .35s cubic-bezier(.22,.8,.24,1)}
+  .tsM-track::-webkit-scrollbar{display:none}
+  .tsM-track:focus-visible{outline:2px solid var(--c-blue);outline-offset:-2px}
+  .tsM-card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:var(--s-5);margin:0;padding:var(--s-5);box-sizing:border-box;border-radius:var(--r-lg);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line),0 1.25rem 2.5rem -2rem rgba(4,3,45,.3)}
+  .tsM-body{display:flex;flex-direction:column;gap:var(--s-5);min-width:0}
+  .tsM-head{display:flex;align-items:center;gap:.75rem;min-width:0}
+  .tsM-mark{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:var(--r-md,.625rem);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-slate)}
+  .tsM-mark img{width:72%;height:auto;max-height:60%;object-fit:contain}
+  .tsM-mark svg{width:1.25rem;height:1.25rem}
+  .tsM-co{display:grid;gap:.125rem;min-width:0}
+  .tsM-co b{font-weight:var(--fw-regular,400);font-size:1rem;line-height:1.3;color:var(--c-ink)}
+  .tsM-co .t-caption{color:var(--c-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tsM-card .tsx-video.tsM-video{aspect-ratio:16/9;border-radius:calc(var(--r-lg) - .25rem)}
+  .tsM-quote{margin:0;padding:0;border:0;font-size:1.125rem;font-weight:300;line-height:1.5;letter-spacing:-.01em;color:var(--c-ink)}
+  .tsM-card:not(.has-video) .tsM-quote{font-size:1.25rem;line-height:1.45}
+  .tsM-ms{display:flex;gap:var(--s-5)}
+  .tsM-ms .tsx-metric.is-big b{font-size:1.75rem}
+  .tsM-ms .tsx-metric + .tsx-metric{position:relative;padding-left:var(--s-5)}
+  .tsM-ms .tsx-metric + .tsx-metric::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--c-line)}
+  .tsM-case{align-self:flex-start;margin-top:calc(-1 * var(--s-2))}
+  .tsM-card .tsx-author{padding-top:var(--s-4);border-top:1px solid var(--c-line)}
+  .tsM-card .tsx-av{width:2.75rem;height:2.75rem}
+  .tsM .tsM-controls{margin-top:var(--s-6)}
+  .tsM .cases-dots button{cursor:pointer}
+  .tsM .cases-dots{position:relative}
+  .tsM .cases-dots button{position:relative}
+  .tsM .cases-dots button::after{content:"";position:absolute;inset:-1rem -.25rem}
+  .tsM .cases-arrow:active:not(.is-disabled){background:var(--c-surface)}
+}
+/* tablet: video beside the text, the slide reads like the desktop stage */
+@media (min-width:768px) and (max-width:991px){
+  .tsM{--tsm-pad:1.875rem}
+  .tsM-card{padding:var(--s-6)}
+  .tsM-card.has-video{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s-6);align-items:start}
+  .tsM-card.has-video .tsx-video.tsM-video{aspect-ratio:4/5}
+  .tsM-quote,.tsM-card:not(.has-video) .tsM-quote{font-size:1.375rem;line-height:1.45}
+}
+@media (max-width:991px) and (prefers-reduced-motion:reduce){.tsM-track{transition:none}}

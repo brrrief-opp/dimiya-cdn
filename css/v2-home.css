@@ -1,0 +1,937 @@
+/* DIMIYA Tech — Project v2, homepage (11 Dec 2026)
+   Colour changes taken from Figma: Website-internal → "Exploration" → frame "Gray" (69:30705),
+   compared node by node with frame "Original" (69:28326).
+   Loaded on index.html only, so other pages keep the v1 look until they are reviewed. */
+
+:root{
+  /* Ink is a touch bluer: #04032d → #04032D (nav links, hero, buttons, stats, headings) */
+  --c-ink:#04032D;
+  /* Hairlines are a touch lighter: #EBEBF2 → #EBEBF2 (card borders, trust dividers, nav border) */
+  --c-line:#EBEBF2;
+  /* New: flat off-white card surface replaces white and white→surface gradients */
+  --c-card:#FBFCFE;
+  /* New: muted second sentence inside two-tone headings */
+  --c-heading-mute:#5F5D7C;
+  --c-ink-4:rgba(4,3,45,.04);--c-ink-8:rgba(4,3,45,.08);--c-ink-16:rgba(4,3,45,.16);--c-ink-45:rgba(4,3,45,.45);--c-ink-70:rgba(4,3,45,.7);
+}
+
+/* Hero — heading in ink (was #0C0B33) and larger: 67.5 → 76.4px at 1920 */
+h1{color:var(--c-ink)}
+.hero h1{font-size:clamp(2.5rem,4.6vw,4.25rem)}
+
+/* Two-tone section headings (services, solutions): the lead becomes the muted second half of the H2 */
+.v2-head-mute{display:block;color:var(--c-heading-mute)}
+
+/* Cards — flat #FBFCFE, 1px #EBEBF2 border, no resting shadow */
+.services-card{background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.services-card-arrow{border-color:var(--c-line)}
+.text-size-25.text-weight-medium.services-card-title{font-weight:var(--fw-regular)}
+.cases-card{background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.cases-arrow{box-shadow:inset 0 0 0 1px var(--c-line)}
+.cases-metric{background:var(--c-paper)}
+.cases-quote-icon,.cases-quote-icon path{fill:var(--c-line-2)}
+.insights-card{background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+
+/* Enterprise Solutions — dark navy → light (#FBFCFE), ink text, no grid pattern or glow */
+.solutions-section{background:var(--c-card);color:var(--c-ink)}
+.solutions-section::before,.solutions-section::after,.solutions-ambient{display:none}
+.solutions-heading{color:var(--c-ink)}
+.solutions-section .button-white{background:var(--c-paper);color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line)}
+.solutions-section .button-outline-light{color:var(--c-ink);border-color:var(--c-line-2);background:transparent}
+.solutions-section .button-outline-light:hover{border-color:var(--c-slate-2)}
+.solutions-group{color:var(--c-slate-2)}
+.solutions-row{color:var(--c-ink);border-bottom-color:var(--c-line)}
+.solutions-row-heading{color:var(--c-ink)}
+.text-size-16-5.text-color-navy-mute.solutions-row-text{color:var(--c-slate-2)}
+.solutions-list:hover .solutions-row:not(.is-highlighted) .solutions-row-heading{color:var(--c-slate)}
+
+/* Diagram — not in the Figma frame (it was white-on-dark and disappeared on the light background).
+   Kept here in a light version so the right column isn't empty; easy to remove if not wanted. */
+.solutions-diagram{background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line)}
+.solutions-diagram-svg .solutions-diagram-box{filter:drop-shadow(0 .5rem 1rem rgba(4,3,45,.08))}
+.solutions-diagram-svg .solutions-diagram-box rect{fill:var(--c-paper);stroke:var(--c-line-2)}
+.solutions-diagram-svg .solutions-diagram-box text{fill:var(--c-ink)}
+.solutions-diagram-svg .solutions-diagram-box.is-highlighted rect{fill:url(#dgGrad);stroke:transparent}
+.solutions-diagram-svg .solutions-diagram-box.is-highlighted text{fill:var(--c-paper)}
+.solutions-diagram-svg path.solutions-diagram-wire{stroke:var(--c-line-2)}
+.solutions-diagram-svg path.solutions-diagram-wire.is-highlighted{stroke:var(--c-ink)}
+.solutions-diagram-svg .solutions-diagram-joint,.solutions-diagram-svg .solutions-diagram-joint.is-highlighted{fill:var(--c-ink);filter:none}
+.solutions-diagram-svg circle[fill="#fff"]{fill:var(--c-magenta)}
+.solutions-diagram-svg rect[fill="none"]{stroke:var(--c-line-2)}
+.solutions-diagram-svg rect[fill="#fff"]{stroke:var(--c-line-2);stroke-width:1}
+
+/* Client logos — 30% lower (comment 11 Dec): 2.75rem → 1.925rem */
+.logos-image{height:1.925rem}
+@media (max-width:991px){.logos-image{height:1.575rem}}
+
+/* Company snapshot — number→label gap halved (1rem → .5rem); equal top/bottom space, lower row (comment 11 Dec) */
+.trust-stat{padding-top:var(--s-5);padding-bottom:var(--s-5)}
+.trust-stat-count,.trust-stat-value{margin-top:0}
+.text-size-15-5.text-color-slate.trust-stat-label{margin-top:var(--s-2)}
+
+/* First screen — proportional scaling (comment 11 Dec).
+   Goal: hero + stats + logos always fit the first screen with air, on any desktop size.
+   1) On desktop the root size follows the smaller of width and height, so on short screens (MacBooks,
+      1366×768) the whole page scales down a little instead of the first screen getting crowded.
+      1920×1080 is unchanged (18px). Floor 14px keeps body text readable.
+   2) The hero content is centred in the space left above stats + logos, so spare height becomes
+      even air above and below the heading block instead of a fixed top padding. */
+@media (min-width:992px){
+  html{font-size:clamp(14px,min(calc(10px + .4167vw),1.8vh),20px)}
+  .hero-inner{align-items:center;padding-block:calc(var(--nav-h) + var(--s-6)) var(--s-8)}
+}
+
+/* Side margins kept in proportion (11 Dec): side margins are 60% of the earlier proportional ones
+   (75% frame, min 1100px, max 96rem) — about 7.5% air each side, on every desktop width.
+   The page guides sit on the frame edges at every desktop width, and full-bleed lines run out to them. */
+@media (min-width:992px){
+  :root{--frame:min(100%,calc(40vw + .6 * clamp(1100px,75vw,96rem)));--cpad:2.25rem;--fx:var(--cpad)}
+  .container{max-width:var(--frame);padding-left:var(--cpad);padding-right:var(--cpad)}
+}
+@media (min-width:1200px){
+  .page-guides{display:block}
+  .page-guides::before{left:calc(50% - var(--frame) / 2)}
+  .page-guides::after{left:calc(50% + var(--frame) / 2 - 1px)}
+}
+
+/* Section tags (11 Dec): the main tag of each section is marked on the left page guide — a 2px bar
+   (1px thicker than the guide) in the tag's colour, level with the tag — instead of the pulsing dot.
+   Dots inside sections (card labels, groups, statuses) are unchanged. Content sits 25% closer to the
+   guides (container padding 3rem → 2.25rem, set above). Below 1200px, where no guides are drawn, the dots stay. */
+@media (min-width:1200px){
+  .kicker,.hero-ticker{position:relative;--mark:var(--c-magenta)}
+  .hero-ticker{--mark:var(--c-orange)}
+  .kicker > .kicker-dot,.hero-ticker > .hero-ticker-dot{display:none}
+  .kicker::before,.hero-ticker::before{content:"";position:absolute;top:50%;left:calc(-1 * var(--cpad) - .5px);width:2px;height:1.375rem;transform:translateY(-50%);background:var(--mark);border-radius:1px;pointer-events:none}
+  .hero-ticker-slot{left:0}
+    
+}
+
+/* Inner tags (comment 11 Dec): a little more space between dot and text (.625rem → .8125rem),
+   and a smaller translucent halo around the dot (ring and its pulse ~40% smaller). */
+.services-card-label,.solutions-group{gap:.8125rem}
+.services-card-dot{box-shadow:0 0 0 .15rem color-mix(in srgb,var(--dot) 15%,transparent)}
+.services-card:hover .services-card-dot{animation-name:dotBreatheV2}
+@keyframes dotBreatheV2{0%,100%{box-shadow:0 0 0 .15rem color-mix(in srgb,var(--dot) 15%,transparent)}50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--dot) 0%,transparent)}}
+.solutions-group-dot{box-shadow:0 0 0 .15rem color-mix(in srgb,var(--blue) 18%,transparent)}
+.solutions-group-dot.solutions-group-dot-crm{box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-orange) 18%,transparent)}
+.global-region.is-active .global-region-dot,.global-region:hover .global-region-dot{box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--rc) 18%,transparent)}
+
+/* Solutions list hover (comment 11 Dec) — same language as Why DIMIYA: no text shift, no left bar;
+   the row's bottom line fills with the brand gradient. Arrow = the Services card arrow: diagonal at rest,
+   turns horizontal on hover. The highlighted row (synced with the diagram) uses the same state. */
+.solutions-row,.solutions-row.is-highlighted{padding-left:0}
+.solutions-row::before{top:auto;bottom:-1px;left:0;right:0;width:auto;height:.125rem;border-radius:var(--r-xs);background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-slow) var(--ease)}
+.solutions-row:hover::before,.solutions-row.is-highlighted::before{transform:none}
+.solutions-row-arrow{width:.75rem;height:.75rem;opacity:.45;stroke-width:1.5;transform:none;color:var(--c-ink);transition:opacity var(--dur-base),transform var(--dur-base) var(--ease)}
+.solutions-row:hover .solutions-row-arrow,.solutions-row.is-highlighted .solutions-row-arrow{opacity:1;color:var(--c-ink);transform:rotate(45deg)}
+
+/* Tag system unified (comment 11 Dec)
+   Main section tag: DM Mono, fs-small, 500, .08em, uppercase, magenta-dark text; guide marker magenta.
+   Inner tag (card labels, list groups, logo-row label): DM Mono, fs-caption, 500, .08em, uppercase, slate. */
+.kicker,.kicker.kicker-on-dark{color:var(--c-magenta-dark)}
+.services-card-label,.solutions-group,.text-size-14.text-color-slate.logos-label{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:var(--fw-medium);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--c-slate)}
+.solutions-group .text-label,.services-card-heading{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.hero-ticker-slot{letter-spacing:var(--ls-label)}
+
+/* Proof of Results — text-led case card (comment 11 Dec). Same card, no video: the client's words carry it.
+   Industry tag + metric on top, a large quote mark, the quote set large (h4, light) and centred in the card,
+   author at the bottom. Video cards are unchanged; both kinds sit side by side in the slider. */
+.cases-card-text{padding:var(--s-8) var(--s-4) var(--s-8)}
+.cases-card-text .cases-quote{display:flex;flex-direction:column;justify-content:center;gap:var(--s-6);font-size:var(--fs-h4);line-height:var(--lh-snug);letter-spacing:var(--ls-snug);font-weight:var(--fw-light);color:var(--c-ink)}
+.cases-card-text .cases-quote-icon{width:2.75rem;height:2.0625rem}
+.cases-card-text .cases-quote-icon,.cases-card-text .cases-quote-icon path{fill:var(--c-line-2)}
+.cases-tag{display:inline-flex;align-items:center;gap:.8125rem;font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:var(--fw-medium);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--c-slate);white-space:nowrap}
+.cases-tag-dot{width:.4375rem;height:.4375rem;border-radius:50%;background:var(--grad-brand);box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-magenta) 15%,transparent)}
+
+/* Global regions (comment 11 Dec) — brand hover: no top rule, no text shift; the region's bottom line
+   fills with the brand gradient on hover and while the region is active (same as Why DIMIYA / Solutions). */
+.global-regions{border-top:0}
+.global-region,.global-region:hover,.global-region.is-active{padding-left:0;position:relative}
+.global-region::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:.125rem;border-radius:var(--r-xs);background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-slow) var(--ease);pointer-events:none}
+.global-region:hover::after,.global-region.is-active::after{transform:none}
+
+/* Proof of Results — fixed card proportions (comment 11 Dec): cards keep one width (36rem ≈ 648px at 1920)
+   instead of half the container, so video and text stay in proportion on any screen. Wider screens show
+   more cards, with the next one peeking in at the edge as a cue to scroll. */
+@media (min-width:992px){.cases-track{grid-auto-columns:36rem}}
+
+/* Services section: background dot grid removed (comment 11 Dec) */
+.services-background::before{content:none;display:none}
+
+/* Section heads — one rule for every section (comment 11 Dec): the heading block takes the full content
+   width between the guides (as in Services), minus a button where a section has one. Heading type eases down
+   a touch only where the row is short (MacBooks), measured on the full row so every section gets the same size. */
+.section-head-content,.solutions-head{max-width:none}
+.section-head .text-heading-h2,.solutions-heading{max-width:none}
+@media (min-width:992px){
+  .section-head,.solutions-head{container-type:inline-size}
+  .section-head .text-heading-h2,.solutions-heading{font-size:min(var(--fs-h2),calc(100cqi / 33.5))}
+}
+
+/* Insights cards — author line (11 Dec): brand mark avatar, team name, then date · read time */
+.insights-card-author{display:flex;align-items:center;gap:var(--s-3);margin-top:auto;padding-top:var(--s-5)}
+.insights-card-avatar{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line)}
+.insights-card-avatar svg{width:1.625rem;height:auto}
+.insights-card-author-text{display:flex;flex-direction:column;gap:.125rem;min-width:0}
+.insights-card-author-name{font-size:var(--fs-body);font-weight:var(--fw-medium);color:var(--c-ink);line-height:1.3}
+.insights-card-author .insights-card-meta{margin:0;padding:0;gap:var(--s-2)}
+.insights-card-author .insights-card-meta-text{font-size:var(--fs-small);color:var(--c-slate)}
+.insights-card-image + .insights-card-heading{margin-top:var(--s-5)}
+/* author line: tighter name→date, photo avatars */
+.insights-card-author-text{gap:0}
+.insights-card-author-name{line-height:1.25}
+.insights-card-author .insights-card-meta-text{line-height:1.35}
+.insights-card-avatar{overflow:hidden}
+.insights-card-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+/* Insights card titles match Services card titles: Regular, same tracking and leading */
+.insights-card-heading{font-weight:var(--fw-regular);letter-spacing:-.02em;line-height:1.2}
+/* Insights: room for up to 3 lines of excerpt, and more air before the author line */
+.text-size-16-5.text-color-slate.insights-card-text{min-height:3lh}
+.insights-card-author{padding-top:var(--s-8)}
+/* No hairline where Insights (white) meets the contact area (surface) — the colour change is the divider */
+.page-end{border-top:0}
+/* Global regions heading: two deliberate rows on desktop; list sits close under the heading */
+#global .global-heading{text-wrap:wrap}
+#global .section-head{margin-bottom:var(--s-10)}
+#global .global-grid{align-items:start}
+@media (max-width:767px){.br-desk{display:none}}
+/* Video case cards use the same category tag as text cards (top row); quote mark moves into the quote */
+.cases-card:not(.cases-card-text) .cases-quote-icon{display:block;margin-bottom:var(--s-3)}
+/* Quote mark: one size for every case card (text and video) */
+.cases-card .cases-quote-icon,.cases-card-text .cases-quote-icon{width:2.25rem;height:1.6875rem}
+/* Case cards: metric sits on the same row as the quote mark (comment 12 Dec) */
+.cases-quote-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}
+.cases-card .cases-quote-row .cases-quote-icon{margin:0;flex:none;display:block}
+.cases-quote-row .cases-metric{margin:0;font-size:var(--fs-small);font-weight:var(--fw-regular);line-height:normal;letter-spacing:0}
+.cases-card:not(.cases-card-text) .cases-quote-row{margin-bottom:var(--s-6)}
+/* Video case cards: category label sits top-left on the video (comment 12 Dec) */
+.cases-media .cases-media-label{top:.875rem;bottom:auto;left:.875rem}
+/* Brand gradient, softer and smoother (comment 12 Dec): more stops, gentler hues, oklab interpolation.
+   Overrides the token, so every element using --grad-brand / --grad picks it up; SVG gradients match. */
+:root{--grad-brand:linear-gradient(90deg in oklab,#FF9A2E 0%,#F44B86 30%,#D945B5 55%,#8463F5 78%,#2F98FF 100%)}
+/* Mega menu + nav bubble use the page's neutral grey, not the old lavender #F6F7FA/#F6F7FA (comment 12 Dec):
+   the same treatment as the page's cards — --c-card fill with a 1px --c-line inset. */
+.nav-bubble,.nav.is-scrolled .nav-bubble,.mm-card:hover,.mm-link:hover,.mm-card.is-current,.mm-row.is-on,.mm-ic,.mm-feat,.mm-adv,.mm-pv{background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.mm-link{background:transparent;box-shadow:none}
+.mm-link:hover,.mm-link:focus-visible{background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+
+/* H2: one size everywhere. Section heads fit their width (cqi); Advisor + CTA use the same fitted size. */
+@media (min-width:992px){
+  :root{--h2-fit:min(var(--fs-h2),calc((min(100vw,40vw + .6 * clamp(1100px,75vw,96rem)) - 2 * var(--cpad)) / 33.5))}
+  .cta-heading{font-size:var(--h2-fit)}
+}
+/* H4: list rows (Solutions, Why DIMIYA, regions) — 1.25rem / 400 / 1.35 / -.01em */
+.solutions-row-heading,.global-region-heading{font-size:var(--fs-title);font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em}
+/* Body M: service card descriptions at 1.5 */
+.services-card p.text-size-16-5.text-color-slate{line-height:1.5}
+/* Team illustration UI: Body M, not 18px */
+.services-team-caption,.services-team-caption *,.services-team-plus{font-size:var(--fs-body);font-weight:var(--fw-regular,400)}
+.services-team-caption .text-weight-medium{font-weight:var(--fw-medium,500)}
+/* Caption (Mono 12 / 500 / .08em): initials, list numbers, status label */
+.services-team-avatar,.services-team-status .text-label{font-family:var(--font-mono);font-size:var(--fs-caption);font-weight:var(--fw-medium,500);letter-spacing:var(--ls-label);line-height:1.5}
+.services-team-status .text-label{text-transform:uppercase}
+/* Label: hero ticker on the same 1.2 as other main tags; Caption at 1.5 for "Trusted worldwide" */
+.hero-ticker,.hero-ticker *{line-height:1.2}
+.text-size-14.text-color-slate.logos-label{line-height:1.5}
+/* Metric pill in testimonials: Body M + Body S at 1.5 */
+.cases-metric,.cases-metric span{line-height:1.5}
+/* Insights author: "tight" variant, lh 1.3 for both lines */
+.insights-card-author-name,.insights-card-meta-text{line-height:1.3}
+/* Semantic type classes (style guide names). Zero specificity, so component rules can still refine colour/spacing. */
+:where(.t-display){font-family:var(--font-sans);font-size:clamp(2.5rem,4.6vw,4.25rem);font-weight:300;line-height:1.1;letter-spacing:-.02em}
+:where(.t-h2){font-family:var(--font-sans);font-size:var(--fs-h2);font-weight:300;line-height:1.2;letter-spacing:-.02em}
+:where(.t-stat){font-family:var(--font-sans);font-size:var(--fs-h2);font-weight:300;line-height:1;letter-spacing:-.03em}
+:where(.t-h3){font-family:var(--font-sans);font-size:1.5rem;font-weight:400;line-height:1.25;letter-spacing:-.02em}
+:where(.t-quote-l){font-family:var(--font-sans);font-size:1.5rem;font-weight:300;line-height:1.3;letter-spacing:-.01em}
+:where(.t-h4){font-family:var(--font-sans);font-size:1.25rem;font-weight:400;line-height:1.35;letter-spacing:-.01em}
+:where(.t-body-xl){font-family:var(--font-sans);font-size:1.25rem;font-weight:400;line-height:1.5}
+:where(.t-quote){font-family:var(--font-sans);font-size:1.25rem;font-weight:300;line-height:1.5;letter-spacing:-.01em}
+:where(.t-body-l){font-family:var(--font-sans);font-size:1.125rem;font-weight:400;line-height:1.5}
+:where(.t-body-m){font-family:var(--font-sans);font-size:1rem;font-weight:400;line-height:1.5}
+:where(.t-body-s){font-family:var(--font-sans);font-size:.875rem;font-weight:400;line-height:1.5}
+:where(.t-label){font-family:var(--font-mono);font-size:.875rem;font-weight:500;line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
+:where(.t-caption){font-family:var(--font-mono);font-size:.75rem;font-weight:500;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+/* Wider side margins on large screens only (12 Dec): +25% at 1920 and up, easing in from ~1700px.
+   Below that the frame is unchanged. Margin M = 9.375vw (1.25 × the 7.5vw large-screen margin), minus a ramp under 1920. */
+@media (min-width:1600px){
+  :root{
+    --m-lg:calc(13.40625vw - max(0px, 1920px - 100vw) * .32);
+    --frame:min(100%, calc(40vw + .6 * clamp(1100px,75vw,96rem)), calc(100vw - 2 * var(--m-lg)));
+    --h2-fit:min(var(--fs-h2),calc((min(100vw, 40vw + .6 * clamp(1100px,75vw,96rem), 100vw - 2 * var(--m-lg)) - 2 * var(--cpad)) / 33.5));
+  }
+}
+/* Managed Services silk background — approved values from the gradient editor (12 Dec) */
+.services-managed-silk{filter:saturate(107%) brightness(103%) hue-rotate(9deg)}
+
+/* Mega menu · Services preview (comment 12 Dec): the visual sits on the right in the free space, never over the text,
+   and may be cut by the pane edge. Each visual is a simplified copy of that service's card visual on the homepage. */
+.mm-pv{position:relative;overflow:hidden;min-height:17rem}
+.mm-pv > :not(.mm-pv-vis){position:relative;z-index:1;max-width:54%}
+.mm-pv > b{max-width:54%}
+.mm-pv-vis{position:absolute;z-index:0;top:0;right:0;bottom:0;width:42%;height:auto;margin:0;padding:0;border-radius:0;background:none;box-shadow:none;display:block;overflow:visible;pointer-events:none}
+/* Menu previews v3 (14 Dec): every visual is one group, centred in the right-hand column of the pane.
+   Managed Services / Technology Resourcing = light UI card + overlapping chip; Cybersecurity / DIMIYA Cloud =
+   DIMIYA 3D coin (same renderer as the page icons) + chip; AI Services = the homepage particle swirl + bubbles. */
+.mmv2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.mmv2-grp{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end}
+.mmv2-chip{position:relative;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .65rem;border-radius:.625rem;background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 .5rem 1.25rem -.5rem rgba(4,3,45,.18);font:500 .75rem/1.2 var(--font-sans);color:var(--c-ink);white-space:nowrap}
+.mmv2-dot{width:.4375rem;height:.4375rem;border-radius:50%;background:var(--c-green);box-shadow:0 0 0 .15rem var(--c-green-tint)}
+.mmv2-dot.is-or{background:var(--c-orange);box-shadow:0 0 0 .15rem var(--c-orange-tint)}
+/* card + chip: the chip overlaps the card's lower-left corner */
+.mmv2-card{width:13.5rem;padding:.5rem .6rem;border-radius:.75rem;background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 1rem 2rem -1rem rgba(4,3,45,.22);display:grid;gap:.15rem}
+.mmv2-grp > .mmv2-card + .mmv2-chip{align-self:flex-start;margin:-.875rem 0 0 -1rem}
+.mmv2-task{display:grid;grid-template-columns:1.5rem 1fr 1rem;align-items:center;gap:.5rem;padding:.35rem .1rem;font:400 .8125rem/1.2 var(--font-sans);color:var(--c-ink);border-bottom:1px solid var(--c-line)}
+.mmv2-task:last-child{border-bottom:0}
+.mmv2-task i{width:1.5rem;height:1.5rem;border-radius:.4rem;display:grid;place-items:center;background:var(--c-green-tint);color:var(--c-green-dark)}
+.mmv2-task i svg{width:.85rem;height:.85rem}
+.mmv2-task em{width:1rem;height:1rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-line-2);display:grid;place-items:center;color:var(--c-green-dark)}
+.mmv2-task em.is-ok{background:var(--c-green-tint);box-shadow:none}
+.mmv2-task em.is-run{box-shadow:inset 0 0 0 1.5px var(--c-line-2);border-top:1.5px solid var(--c-green);animation:mmv2Spin 1s linear infinite;box-sizing:border-box}
+.mmv2-task em svg{width:.6rem;height:.6rem}
+@keyframes mmv2Spin{to{transform:rotate(360deg)}}
+/* MS silk: a soft band that runs off the pane's right edge and fades out to the left — no cut end */
+.mmv2-silk{position:absolute;left:-20%;right:-40%;top:50%;height:5rem;transform:translateY(-10%) rotate(-12deg);background:linear-gradient(90deg,#5FD3A8,#6FD6E0 45%,#6CB8FF);opacity:.42;filter:blur(18px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+/* 3D objects reused from the homepage cards (layered glass shield, isometric cloud stack), scaled down */
+.mmv2-3d{--cx:0;--cy:0}
+.mmv2-3d .mmv2-grp{align-items:center}
+.mmv2-obj{position:relative;width:12rem;height:12rem;display:grid;place-items:center}
+.mmv2-cy .services-cyber-object{margin:0;transform:perspective(50rem) scale(.74)}
+.mmv2-cl .services-cloud-stage{position:absolute;inset:0;transform:translate(-.75rem,-.5rem) scale(.68)}
+.mmv2-cy .mmv2-chip{margin-top:.75rem}
+.mmv2-cl .mmv2-chip{margin-top:-1rem}
+/* AI: swirl behind two bubbles */
+.mmv2-ai .mm-swirl{position:absolute;left:-12%;right:-20%;top:8%;bottom:8%;width:132%;height:84%}
+.mmv2-ai .mmv2-grp{align-items:flex-start;gap:.75rem}
+.mmv2-bub{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .8rem;border-radius:.75rem;background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 .75rem 1.5rem -.75rem rgba(4,3,45,.2);font:400 .8125rem/1.2 var(--font-sans);color:var(--c-ink);white-space:nowrap}
+.mmv2-bub i{display:grid;width:1rem;height:1rem;color:var(--c-violet)}
+.mmv2-bub i svg{width:100%;height:100%}
+.mmv2-bub.is-ans{margin-left:2rem}
+.mmv2-bub.is-ans i{color:var(--c-magenta)}
+.mm-pv.is-on .mmv2-bub.is-ans{animation:mmv2Ans 4.5s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes mmv2Ans{0%,18%{opacity:0;transform:translateY(.375rem)}28%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* Technology Resourcing: a vertical team card */
+.mmv2-head{display:flex;align-items:center;justify-content:space-between;padding:.25rem .1rem .45rem;border-bottom:1px solid var(--c-line);font:500 .8125rem/1.2 var(--font-sans);color:var(--c-ink)}
+.mmv2-head em{font:500 .625rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--c-orange-dark)}
+.mmv2-mem{display:grid;grid-template-columns:2rem 1fr;align-items:center;gap:.6rem;padding:.45rem .1rem;border-bottom:1px solid var(--c-line)}
+.mmv2-mem:last-child{border-bottom:0}
+.mmv2-mem i{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font:500 .625rem/1 var(--font-mono);letter-spacing:.04em;font-style:normal;background:var(--c-surface);color:var(--c-slate)}
+.mmv2-mem i.is-new{background:var(--c-orange);color:#fff}
+.mmv2-mem > span{display:flex;flex-direction:column;gap:.1rem}
+.mmv2-mem b{font:500 .8125rem/1.2 var(--font-sans);color:var(--c-ink)}
+.mmv2-mem small{font:400 .6875rem/1.2 var(--font-sans);color:var(--c-slate)}
+/* Solutions feature: the swirl, cropped by the card's right edge */
+.mm-feat .mm-feat-swirl{position:absolute;z-index:-1;top:50%;right:-7rem;width:22rem;height:16rem;transform:translateY(-50%);pointer-events:none}
+@media (max-width:1199px){.mm-feat .mm-feat-swirl{right:-9rem;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.mm-pv.is-on .mmv2-bub.is-ans{animation:none}.mmv2-task em.is-run{animation:none}}
+
+/* Mega menu · Services list (comment 12 Dec): icon boxes replaced by the service dots from the homepage cards.
+   Grey at rest, the service colour on hover / focus (the row that drives the preview). */
+.mm-svc .mm-row{grid-template-columns:.5rem minmax(0,1fr) 1rem;gap:var(--s-4)}
+.mm-svc .mm-row[data-k="0"]{--dot:var(--c-green)}
+.mm-svc .mm-row[data-k="1"]{--dot:var(--c-violet)}
+.mm-svc .mm-row[data-k="2"]{--dot:var(--c-magenta)}
+.mm-svc .mm-row[data-k="3"]{--dot:var(--c-blue)}
+.mm-svc .mm-row[data-k="4"]{--dot:var(--c-orange)}
+.mm-svc .mm-row .mm-ic,.mm-svc .mm-row.is-on .mm-ic{align-self:start;margin-top:.5rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--c-line-2);box-shadow:0 0 0 .2rem transparent;color:transparent;transition:background-color var(--dur-fast) ease,box-shadow var(--dur-base) var(--ease)}
+.mm-svc .mm-row .mm-ic svg{display:none}
+.mm-svc .mm-row:hover .mm-ic,.mm-svc .mm-row:focus-visible .mm-ic,.mm-svc .mm-row.is-on:hover .mm-ic{background:var(--dot);box-shadow:0 0 0 .2rem color-mix(in srgb,var(--dot) 18%,transparent)}
+
+/* Mega menu · Solutions (comment 12 Dec): column tags carry the same coloured dot as on the homepage
+   (CRM & Customer Experience = orange, ERP, Data & Digital Platforms = blue). */
+.mm-cols > div > .mm-eyebrow{display:flex;align-items:center;gap:.8125rem}
+.mm-cols > div > .mm-eyebrow::before{content:"";flex:none;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--dot,var(--c-blue));box-shadow:0 0 0 .15rem color-mix(in srgb,var(--dot,var(--c-blue)) 18%,transparent);animation:dotBreatheV2 1.8s ease-in-out infinite}
+.mm-cols > div:nth-child(1) > .mm-eyebrow{--dot:var(--c-orange)}
+.mm-cols > div:nth-child(2) > .mm-eyebrow{--dot:var(--c-blue)}
+@media (prefers-reduced-motion:reduce){.mm-cols > div > .mm-eyebrow::before{animation:none}}
+
+/* Mega menu · Solutions (comment 12 Dec): same height as the Services panel; the extra room goes
+   between the links (more air per row) and between the two groups. */
+.mm-sol{min-height:22.875rem}
+.mm-sol .mm-cols{gap:var(--s-8)}
+.mm-sol .mm-cols > div{gap:.125rem}
+.mm-sol .mm-cols > div > .mm-eyebrow{margin-bottom:var(--s-2)}
+
+/* Buttons take the nav-bubble radius (comment 13 Dec): --r-button = --r-md (10px).
+   Applies to every button size and style, copy buttons and slider arrows. */
+:root{--r-button:var(--r-sm)} /* 13 Dec (later): buttons and menu fields 6px */
+.button,.footer-copy-button,.ms-ob-btn{border-radius:var(--r-button)}
+/* Button labels in Regular (comment 13 Dec) */
+.button.button,.button.button .text-label,.footer-copy-button{font-weight:var(--fw-regular,400)}
+
+/* Menu radii follow the buttons (13 Dec): nav hover bubble, menu triggers and every field/row/panel inside the mega menu
+   use --r-button (6px). The dropdown frame itself keeps --r-xl. */
+.nav-bubble,.mm-trigger,.mm-row,.mm-link,.mm-pv,.mm-card,.mm-feat,.mm-adv{border-radius:var(--r-button)}
+
+/* Proof of Results — three cards per screen (comment 13 Dec), all pages: cards share the content width in thirds;
+   the text-only testimonial drops from Quote L to Quote (style-guide styles), so video and text cards stay in proportion */
+@media (min-width:992px){
+  .cases-track{grid-auto-columns:calc((100% - 2 * 1.25rem) / 3)}
+  .cases-card-text .cases-quote.t-quote-l,.cases-card-text .cases-quote{font-size:1.25rem;font-weight:300;line-height:1.5;letter-spacing:-.01em}
+  .cases-card-text{padding:var(--s-6) var(--s-4) var(--s-6)}
+}
+
+/* ======================= Solution Advisor (13 Dec, v2) =======================
+   Band: an ink panel that spans exactly guide to guide (full bleed below 1200px), closed top and bottom by a
+   brand-gradient hairline. Background = DIMIYA dot field (canvas, js/advisor.js): dots take the brand gradient
+   by position and light up around the pointer; idle, a soft light drifts on its own. All colours are tokens. */
+.adv-band{position:relative;padding:0}
+.adv-band-in{position:relative;isolation:isolate;overflow:hidden;margin-inline:calc(-1 * var(--cpad,1.5rem));padding:var(--s-16) var(--cpad,1.5rem);background:var(--c-ink);color:var(--c-paper)}
+.adv-band-dots{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+.adv-band-in::selection{background:var(--c-white-16)}
+.adv-band-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s-12);align-items:center}
+.adv-band .section-head-content{gap:var(--s-5)}
+.adv-band .kicker{color:var(--c-paper)}
+.adv-band .kicker::before{left:calc(-1 * var(--cpad) - .5px);background:var(--grad-brand)}
+.adv-band-h{margin:0;color:var(--c-paper)}
+.adv-band-h .v2-head-mute{color:var(--c-navy-mute)}
+.adv-band-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.adv-band-opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:4.5rem;padding:var(--s-4) var(--s-5);border-radius:var(--r-button);background:var(--c-white-5);box-shadow:inset 0 0 0 1px var(--c-white-16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--c-paper);text-decoration:none;transition:background var(--dur-base,.3s),box-shadow var(--dur-base,.3s),transform var(--dur-base,.3s)}
+.adv-band-opt .t-body-m{color:inherit}
+.adv-band-opt .arrow-icon{width:.625rem;height:.625rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform var(--dur-base,.3s)}
+.adv-band-opt::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad-brand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--dur-base,.3s);pointer-events:none}
+.adv-band-opt:hover,.adv-band-opt:focus-visible{background:var(--c-white-10);transform:translateY(-2px);outline:0}
+.adv-band-opt:hover::after,.adv-band-opt:focus-visible::after{opacity:1}
+.adv-band-opt:hover .arrow-icon{transform:translateX(2px)}
+
+@media (max-width:1199px){.adv-band .kicker::before{display:none}}
+@media (max-width:991px){.adv-band-grid{grid-template-columns:1fr;gap:var(--s-10)}.adv-band-in{padding-block:var(--s-12)}}
+@media (max-width:767px){.adv-band-opts{grid-template-columns:1fr}}
+
+/* Advisor page */
+.adv-page{position:relative;isolation:isolate;overflow:hidden;padding:calc(var(--nav-h,4.5rem) + var(--s-10)) 0 var(--s-16);min-height:100svh}
+.adv-page-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42rem 26rem at 85% 10%,rgba(244,75,134,.10),transparent 70%),radial-gradient(36rem 24rem at 60% 90%,rgba(47,152,255,.10),transparent 70%),radial-gradient(28rem 20rem at 100% 60%,rgba(255,154,46,.08),transparent 70%)}
+.adv-app{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s-12);align-items:start}
+.adv-side{position:sticky;top:calc(var(--nav-h,4.5rem) + var(--s-8));display:flex;flex-direction:column;gap:var(--s-5)}
+.adv-title{margin:0}
+.adv-intro{margin:0;color:var(--c-slate);max-width:32rem}
+.adv-steps{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:.25rem;counter-reset:a}
+.adv-steps li{position:relative;display:flex;align-items:center;gap:.875rem;padding:.5rem 0;color:var(--c-muted)}
+.adv-steps li i{width:.625rem;height:.625rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-line-2);flex:none;transition:background .3s,box-shadow .3s}
+.adv-steps li.is-done{color:var(--c-slate)}
+.adv-steps li.is-done i{background:var(--c-ink);box-shadow:none}
+.adv-steps li.is-current{color:var(--c-ink)}
+.adv-steps li.is-current i{background:var(--grad-brand);box-shadow:0 0 0 .25rem rgba(217,69,181,.15)}
+.adv-talk{margin-top:var(--s-6);padding-top:var(--s-6);border-top:1px solid var(--c-line);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3)}
+.adv-talk p{margin:0;color:var(--c-slate)}
+.adv-card{position:relative;border-radius:var(--r-xl);background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 2rem 4rem -2.5rem rgba(4,3,45,.35);overflow:hidden}
+.adv-bar{height:3px;background:var(--c-line)}
+.adv-bar i{display:block;height:100%;background:var(--grad-brand);transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.adv-stage{padding:var(--s-10);min-height:30rem;display:flex;flex-direction:column}
+.adv-stage.is-in{animation:advIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes advIn{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
+.adv-k{display:block;color:var(--c-muted);margin-bottom:var(--s-3)}
+.adv-q{margin:0;outline:none}
+.adv-q.t-h3,.adv-stage h3.t-h3{font-size:1.5rem;font-weight:400;line-height:1.25;letter-spacing:-.02em}
+.adv-help{margin:var(--s-3) 0 0;color:var(--c-slate)}
+.adv-opts{display:grid;gap:.625rem;margin-top:var(--s-6)}
+.adv-opts.is-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adv-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:.875rem;padding:var(--s-4) var(--s-5);border-radius:var(--r-button);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);transition:box-shadow .2s,background .2s,transform .2s}
+.adv-opt:hover{box-shadow:inset 0 0 0 1px var(--c-line-2);background:var(--c-paper)}
+.adv-opt:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.adv-opt.is-on{background:var(--c-paper);box-shadow:inset 0 0 0 1.5px var(--c-ink)}
+.adv-opt span{display:flex;flex-direction:column;gap:.25rem}
+.adv-opt b{font-weight:500;color:var(--c-ink)}
+.adv-opt small{color:var(--c-slate)}
+.adv-check{flex:none;width:1.125rem;height:1.125rem;margin-top:.125rem;border-radius:.25rem;box-shadow:inset 0 0 0 1.5px var(--c-line-2);display:grid;place-items:center;transition:background .2s}
+.adv-opt.is-on .adv-check{background:var(--c-ink);box-shadow:none}
+.adv-opt.is-on .adv-check::after{content:"";width:.5rem;height:.28rem;border:solid var(--c-paper);border-width:0 0 1.5px 1.5px;transform:translateY(-1px) rotate(-45deg)}
+.adv-main{margin-top:.25rem;color:var(--svc-dark,var(--c-violet))}
+.adv-hint{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:var(--s-5);padding:.75rem var(--s-5);border-radius:var(--r-button);background:var(--c-surface);color:var(--c-ink)}
+.adv-hint .t-caption{color:var(--c-slate)}
+.adv-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-top:auto;padding-top:var(--s-8)}
+.adv-back{all:unset;cursor:pointer;color:var(--c-slate);font-size:.875rem}
+.adv-back:hover{color:var(--c-ink)}
+.adv-next[disabled]{opacity:.35;pointer-events:none}
+.adv-set{border:0;margin:var(--s-6) 0 0;padding:0}
+.adv-set legend{padding:0;margin-bottom:var(--s-3);color:var(--c-ink)}
+.adv-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.adv-chip{all:unset;cursor:pointer;padding:.5rem .875rem;border-radius:var(--r-button);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.875rem;color:var(--c-slate)}
+.adv-chip:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.adv-chip.is-on{background:var(--c-ink);color:var(--c-paper);box-shadow:none}
+.adv-chip:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.adv-note{display:grid;gap:.5rem;margin-top:var(--s-6)}
+.adv-note small{color:var(--c-muted);margin-left:.25rem}
+.adv-note textarea,.adv-form input{font:inherit;font-size:1rem;padding:.75rem .875rem;border:0;border-radius:var(--r-button);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-ink);resize:vertical}
+.adv-note textarea:focus,.adv-form input:focus{outline:2px solid var(--c-blue);outline-offset:0}
+/* results */
+
+.adv-app.is-result .adv-intro{display:none}
+.adv-res{display:flex;flex-direction:column;gap:var(--s-8)}
+.adv-sum{margin:var(--s-3) 0 0;color:var(--c-ink);max-width:44rem}
+.adv-recs{display:grid;gap:var(--s-4)}
+.adv-rec{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-6);border-radius:var(--r-lg);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.adv-rec.is-main{position:relative;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2),0 1.25rem 2.5rem -2rem rgba(4,3,45,.35);padding:var(--s-8)}
+.adv-rec.is-main::before{content:"";position:absolute;left:var(--s-8);right:var(--s-8);top:-1px;height:2px;background:var(--grad-brand)}
+.adv-rec h3{margin:0;color:var(--c-ink)}
+.adv-rec h3.t-h4{font-size:1.25rem;font-weight:400;line-height:1.35}
+.adv-type{color:var(--c-muted)}
+.adv-line{margin:0;color:var(--c-slate)}
+.adv-why,.adv-out{display:grid;gap:.5rem;padding-top:var(--s-4);border-top:1px solid var(--c-line)}
+.adv-why p{margin:0;color:var(--c-ink)}
+.adv-why .t-caption,.adv-out .t-caption,.adv-next-step .t-caption{color:var(--c-slate)}
+.adv-more{align-self:flex-start;margin-top:var(--s-2);color:var(--c-ink);text-decoration:none;font-weight:500}
+.adv-more:hover{text-decoration:underline}
+.adv-comps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
+.adv-comps:has(> :only-child){grid-template-columns:1fr}
+.adv-next-step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-6);align-items:center;padding:var(--s-6) var(--s-8);border-radius:var(--r-lg);background:var(--c-surface)}
+.adv-next-step h3{margin:.375rem 0 .25rem;font-size:1.25rem;font-weight:400}
+.adv-next-step p{margin:0;color:var(--c-slate)}
+.adv-actions{display:flex;flex-direction:column;align-items:stretch;gap:.5rem}
+.adv-wa{color:var(--c-slate);text-decoration:none;text-align:center}
+.adv-wa:hover{color:var(--c-ink)}
+.adv-res-foot{display:flex;gap:var(--s-6)}
+.adv-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4);margin-top:var(--s-6)}
+.adv-form label{display:grid;gap:.375rem}
+.adv-form label small{color:var(--c-muted)}
+.adv-form .adv-consent,.adv-form .adv-err,.adv-form .adv-foot{grid-column:1 / -1}
+.adv-consent{display:flex!important;align-items:flex-start;gap:.625rem;color:var(--c-slate)}
+.adv-consent input{margin-top:.25rem}
+.adv-err{margin:0;color:var(--c-red)}
+.adv-lead{display:grid;gap:0;margin:var(--s-6) 0 0;border-top:1px solid var(--c-line)}
+.adv-lead div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:var(--s-4);padding:var(--s-3) 0;border-bottom:1px solid var(--c-line)}
+.adv-lead dt{color:var(--c-slate)}.adv-lead dd{margin:0;color:var(--c-ink)}
+@media (max-width:991px){.adv-app{grid-template-columns:1fr;gap:var(--s-5)}.adv-side{display:contents}.adv-card{order:1}.adv-talk{order:2;margin-top:var(--s-4)}.adv-steps{display:flex;flex-wrap:wrap;gap:.25rem 1rem}}
+@media (max-width:767px){.adv-stage{padding:var(--s-6);min-height:0}.adv-opts.is-grid,.adv-comps,.adv-form{grid-template-columns:1fr}.adv-next-step{grid-template-columns:1fr;padding:var(--s-6)}.adv-lead div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.adv-stage.is-in{animation:none}.adv-bar i{transition:none}}
+
+/* Why DIMIYA on the homepage (13 Dec): same coin grid as the service pages (rules mirror v2-ms.css) */
+.ms-coin{display:block;width:5.5rem;height:5.5rem;margin:0 0 var(--s-6) -.5rem}
+.ms-why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--c-line)}
+.ms-why-item{padding:var(--s-8) var(--s-8) var(--s-10) 0;border-bottom:1px solid var(--c-line)}
+.ms-why-item:not(:nth-child(3n+1)){padding-left:var(--s-8);border-left:1px solid var(--c-line)}
+.ms-why-item .ms-coin{width:4.75rem;height:4.75rem;margin:0 0 var(--s-6) -.5rem}
+.ms-why-item h3{margin:0}
+.ms-why-item h3.t-h4{font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em}
+.ms-why-item p{margin:var(--s-3) 0 0;color:var(--c-slate);max-width:34ch}
+@media (min-width:768px){.ms-why-grid{margin-inline:calc(-1 * var(--cpad,0px))}.ms-why-item:nth-child(3n+1){padding-left:var(--cpad)}.ms-why-item:nth-child(3n){padding-right:var(--cpad)}}
+@media (max-width:991px){.ms-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-why-item,.ms-why-item:not(:nth-child(3n+1)){padding:var(--s-8) var(--s-6) var(--s-8) 0;border-left:0}.ms-why-item:nth-child(2n){padding-left:var(--s-6);border-left:1px solid var(--c-line)}}
+@media (min-width:768px) and (max-width:991px){.ms-why-item:nth-child(3n+1),.ms-why-item:nth-child(3n){padding-left:var(--s-6);padding-right:var(--s-6)}.ms-why-item:nth-child(2n+1){padding-left:var(--cpad)}.ms-why-item:nth-child(2n){padding-right:var(--cpad)}}
+@media (max-width:767px){.ms-why-grid{grid-template-columns:1fr}.ms-why-item:nth-child(2n){padding-left:0;border-left:0}}
+
+/* ======================= Closing CTA (13 Dec) — same family as the Solution Advisor band =======================
+   Ink panel exactly guide to guide (full bleed below 1200px), square corners, brand-gradient hairlines top and bottom,
+   DIMIYA dot field behind (js/advisor.js), the dot-matrix infinity mark on the right. Same height on every page.
+   It closes the page: no grey gap above it, and the footer follows directly below. */
+.cta-section{padding-block:0}
+.cta-section .cta{border-radius:0;margin-inline:calc(-1 * var(--cpad,1.5rem));padding:var(--s-20) var(--cpad,1.5rem);min-height:34rem;gap:var(--s-12);background:var(--c-ink)}
+.cta-section .cta::before,.cta-section .cta::after{display:none}
+.cta-section .cta > .base{position:relative;z-index:1}
+.cta-section .cta-dotmatrix{position:relative;z-index:1;margin:-5rem 0 -5rem 0}
+.cta-section + .footer,.cta-section ~ .footer{border-top:0}
+@media (max-width:991px){.cta-section .cta{min-height:0;padding:var(--s-12) var(--cpad,1.5rem) 0;gap:var(--s-8)}.cta-section .cta-dotmatrix{margin:0 calc(-1 * var(--cpad,1.5rem))}}
+.cta-section .adv-band-dots{-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 65%);mask-image:linear-gradient(90deg,transparent 25%,#000 65%)}
+@media (max-width:1199px){.cta-section .cta,.adv-band-in{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}}
+@media (max-width:991px){.cta-section .cta{padding-inline:calc(50vw - 50%)}.cta-section .adv-band-dots{-webkit-mask-image:linear-gradient(180deg,transparent 35%,#000 75%);mask-image:linear-gradient(180deg,transparent 35%,#000 75%)}}
+
+/* 13 Dec: tag pills carry no dots (all pages) */
+.ms-eng-list li::before{display:none}
+
+/* audit 14 Dec: keep the solutions diagram off the frame edges (nodes touched the box at both sides) */
+.solutions-diagram .solutions-diagram-svg{inset:7% 6%;width:auto;height:auto;max-height:none}
+.mmv2-ai .mmv2-grp{transform:translateX(-1rem)}
+
+/* ======================= Switcher (Style Guide → Switcher, 14 Dec): global class for any switcher ======================= */
+.dmy-switch{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem;border-radius:var(--r-button);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.dmy-switch .t-caption{padding:0 .5rem;color:var(--c-muted)}
+.dmy-switch button{all:unset;cursor:pointer;padding:.4rem .75rem;border-radius:calc(var(--r-button) - 2px);font-size:.875rem;color:var(--c-slate);white-space:nowrap}
+.dmy-switch button:hover{color:var(--c-ink)}
+.dmy-switch button.is-on{background:var(--c-paper);color:var(--c-ink);box-shadow:0 0 0 1px var(--c-line),0 .25rem .75rem -.5rem rgba(4,3,45,.25)}
+.dmy-switch button:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+
+/* ======================= Footer review options (14 Dec) ======================= */
+
+.page-end{transition:background-color .4s}
+
+/* ======================= Buttons (Style Guide, 14 Dec) =======================
+   1. Main buttons (primary, secondary, white, outline, small) carry no icons: text only.
+   2. Text link button: label + arrow in a small ink circle; on hover the circle stretches left into a full rounded button
+      behind the label and the label turns white. */
+.button:not(.button-text) > svg,.button:not(.button-text) .arrow-icon,.button:not(.button-text) .button-arrow{display:none}
+.button.button-text{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:.625rem;height:2rem;padding:0 0 0 0;color:var(--c-ink);font-weight:var(--fw-regular,400);transition:color .35s cubic-bezier(.22,.8,.24,1)}
+.button.button-text::before{content:"";position:absolute;z-index:-1;right:0;top:0;width:2rem;height:2rem;border-radius:999px;background:var(--c-ink);transition:width .5s cubic-bezier(.22,.8,.24,1)}
+.button.button-text .text-label{position:relative;transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.button.button-text .arrow-icon{flex:none;width:2rem;height:.625rem;padding:0;color:#fff;box-sizing:content-box}
+.button.button-text .arrow-icon .arrow-icon-line{opacity:0;transition:opacity .3s}
+.button.button-text .arrow-icon .arrow-icon-head{transition:transform .4s cubic-bezier(.22,.8,.24,1)}
+.button.button-text:hover,.button.button-text:focus-visible{color:#fff;background:none}
+.button.button-text:hover::before,.button.button-text:focus-visible::before{width:calc(100% + 1.75rem)}
+.button.button-text:hover .text-label,.button.button-text:focus-visible .text-label{transform:translateX(0)}
+.button.button-text:hover .arrow-icon .arrow-icon-line,.button.button-text:focus-visible .arrow-icon .arrow-icon-line{opacity:1}
+.button.button-text:hover .arrow-icon .arrow-icon-head,.button.button-text:focus-visible .arrow-icon .arrow-icon-head{transform:translateX(.1875rem)}
+@media (prefers-reduced-motion:reduce){.button.button-text,.button.button-text::before,.button.button-text *{transition:none}}
+
+/* ======================= Homepage solutions visual · review options (14 Dec) ======================= */
+
+.solutions-diagram{overflow:hidden}
+.solutions-diagram .sv{display:none;position:absolute;inset:0}
+.solutions-diagram .sv svg{position:static;inset:auto;width:auto;height:auto}
+.solutions-diagram:not([data-v="a"]) > .embed{display:none}
+.solutions-diagram[data-v="b"] .sv-prev{display:block}
+.sv-chk{display:inline-grid;place-items:center;flex:none;width:1.25rem;height:1.25rem;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff);color:color-mix(in srgb,var(--c) 75%,#04032D)}
+.solutions-diagram .sv-chk svg{width:.75rem;height:.75rem}
+/* B · product preview */
+.sv-prev{background:radial-gradient(70% 60% at 70% 75%,color-mix(in srgb,var(--sv-c,#F44B86) 12%,transparent),transparent 70%)}
+.sv-p{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(1rem) scale(.98);transition:opacity .5s,transform .7s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+.sv-p.is-on{opacity:1;transform:none}
+.sv-p::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 65% 70%,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%)}
+.sv-ui{position:relative;width:min(24rem,76%);padding:var(--s-5);border-radius:var(--r-lg);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line),0 2rem 3.5rem -2rem rgba(4,3,45,.35);font-size:.875rem;color:var(--c-ink)}
+.sv-ui-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--s-4)}
+.sv-ui-h b{font-weight:500;font-size:1rem}.sv-ui-h .t-caption{color:var(--c-muted)}
+.sv-chip{position:absolute;right:calc(12% - .5rem);bottom:22%;display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem .5rem .5rem;border-radius:var(--r-lg);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(4,3,45,.06),0 .75rem 1.75rem -1rem rgba(4,3,45,.35);font-size:.875rem;transform:translateY(.5rem);opacity:0;transition:opacity .5s .25s,transform .6s .25s cubic-bezier(.22,.8,.24,1)}
+.sv-p.is-on .sv-chip{opacity:1;transform:none}
+.sv-chip > span:last-child{display:grid;gap:.0625rem}.sv-chip .t-caption{color:color-mix(in srgb,var(--c) 70%,#04032D)}
+.sv-kan{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.sv-kan > div{display:grid;align-content:start;gap:.375rem;padding:.5rem;border-radius:var(--r-button);background:var(--c-surface)}
+.sv-kan .t-caption{color:var(--c-muted);font-size:.625rem}
+.sv-kan em{font-style:normal;padding:.375rem .5rem;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--c-line);font-size:.75rem}
+.sv-kan em.is-won{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 8%,#fff)}
+.sv-tl{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.sv-tl li{display:grid;grid-template-columns:4rem 1fr;align-items:baseline;padding-bottom:.5rem;border-bottom:1px solid var(--c-line)}
+.sv-tl li:last-child{border-bottom:0;padding-bottom:0}.sv-tl .t-caption{color:color-mix(in srgb,var(--c) 70%,#04032D);font-size:.625rem}
+.sv-rows{display:grid;gap:.625rem}
+.sv-rows > div{display:grid;grid-template-columns:6.5rem 1fr 3.5rem;align-items:center;gap:.75rem}
+.sv-rows i{height:6px;border-radius:3px;background:var(--c-surface);overflow:hidden}.sv-rows u{display:block;height:100%;background:var(--c);border-radius:3px}
+.sv-rows b{font-weight:500;text-align:right}
+.sv-kpi{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:var(--s-4)}
+.sv-kpi > div{display:grid;gap:.125rem;padding:.5rem .625rem;border-radius:var(--r-button);background:var(--c-surface)}.sv-kpi .t-caption{color:var(--c-muted);font-size:.625rem}.sv-kpi b{font-weight:400;font-size:1.25rem}
+.sv-bars{display:flex;align-items:flex-end;gap:.375rem;height:6rem}
+.sv-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 35%,#fff))}
+.sv-web{padding:0;overflow:hidden}
+.sv-web-bar{display:flex;align-items:center;gap:.3125rem;padding:.5rem .75rem;border-bottom:1px solid var(--c-line);background:var(--c-card)}
+.sv-web-bar i{width:.4375rem;height:.4375rem;border-radius:50%;background:var(--c-line-2)}.sv-web-bar span{margin-left:.5rem;font:.6875rem var(--font-mono);color:var(--c-muted)}
+.sv-web-hero{display:grid;gap:.25rem;margin:.75rem;padding:1rem;border-radius:var(--r-button);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 45%,#8463F5));color:#fff}
+.sv-web-hero b{font-weight:500;font-size:1rem}.sv-web-hero span{opacity:.85}
+.sv-web-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0 .75rem .75rem}
+.sv-web-grid i{height:3.5rem;border-radius:var(--r-button);background:var(--c-surface)}
+
+/* D · orbit */
+
+@keyframes svSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+@keyframes svDash{to{stroke-dashoffset:-20}}
+
+@media (max-width:767px){.sv-ui{width:88%}}
+
+.sv-ui{width:min(26rem,80%)}
+
+/* 14 Dec: on the dark Advisor and CTA panels the guide-line tag bar does not read, so it is hidden */
+.adv-band .kicker::before,.cta-section .kicker::before{display:none}
+
+/* Globe (14 Dec): the canvas gets a little more room than its column so the travelling arcs are never cut,
+   and the globe is drawn slightly smaller inside it (camera in visuals.js). Labels = the glass tag used on the solution heroes */
+#globeWrap{width:108%;max-width:45.9rem;margin-left:-4%;margin-right:-4%}
+@media (max-width:991px){#globeWrap{width:100%;max-width:42.5rem;margin-inline:auto}}
+.global-globe-label{gap:.5rem;padding:.4375rem .75rem .4375rem .625rem;border-radius:var(--r-lg);font-size:.875rem;font-weight:var(--fw-regular,400);letter-spacing:0;line-height:1.3;color:var(--c-ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(4,3,45,.06),0 .75rem 1.75rem -1rem rgba(4,3,45,.35)}
+.global-globe-label.is-active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(4,3,45,.08),0 1rem 2rem -1rem rgba(4,3,45,.45)}
+.global-globe-label :is(i,:where(.tag-i)){box-shadow:0 0 0 3px color-mix(in srgb,var(--rc) 20%,transparent)}
+
+/* Text button, round 2 (14 Dec, comment): light circle instead of ink, quiet hover.
+   On white: grey circle (--c-surface). On grey surfaces (mega-menu boxes, surface sections): white circle with a hairline.
+   Arrow always ink. Hover: the circle gains a soft shadow and grows a touch, the arrow grows its shaft and steps right;
+   the label stays where it is, no fill across the label. */
+.button.button-text{--bt-bg:var(--c-surface);--bt-ring:transparent;color:var(--c-ink)}
+.mm-adv .button.button-text,.mm-feat .button.button-text,[class*="surface"] .button.button-text{--bt-bg:var(--c-paper);--bt-ring:var(--c-line)}
+.button.button-text::before{background:var(--bt-bg);box-shadow:inset 0 0 0 1px var(--bt-ring);transition:transform .45s cubic-bezier(.22,.8,.24,1),box-shadow .45s}
+.button.button-text .arrow-icon{color:var(--c-ink)}
+.button.button-text:hover,.button.button-text:focus-visible{color:var(--c-ink)}
+.button.button-text:hover::before,.button.button-text:focus-visible::before{width:2rem;transform:scale(1.08);box-shadow:inset 0 0 0 1px var(--bt-ring),0 .375rem .875rem -.375rem rgba(4,3,45,.3)}
+
+/* Homepage solutions, round 2 (14 Dec, comment): option B fixed.
+   Section framed by a line at the top and bottom that meets the guides; only the selected row shows its text;
+   the preview fills the panel, and the whole panel takes the selected solution's colour. */
+.solutions-section{padding-block:0}
+.solutions-section > .container{padding-block:var(--s-24);border-block:1px solid var(--c-line)}
+@media (max-width:991px){.solutions-section > .container{padding-block:var(--s-16)}}
+.solutions-row .solutions-row-text{display:block;max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .5s cubic-bezier(.22,.8,.24,1),opacity .35s,margin-top .5s cubic-bezier(.22,.8,.24,1)}
+.solutions-row.is-highlighted .solutions-row-text{max-height:5em;opacity:1;margin-top:.375rem}
+.solutions-grid{align-items:stretch}
+.solutions-diagram{height:auto;min-height:34rem;aspect-ratio:auto;box-shadow:inset 0 0 0 1px var(--c-line)}
+.sv-prev{background:none}
+.sv-p::before{inset:0;background:
+  radial-gradient(70% 70% at 85% 90%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),
+  radial-gradient(60% 60% at 10% 0%,color-mix(in srgb,#8463F5 14%,transparent),transparent 70%),
+  linear-gradient(150deg,color-mix(in srgb,var(--c) 7%,#fff),color-mix(in srgb,var(--c) 20%,#fff))}
+.sv-p::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(4,3,45,.08) 1px,transparent 1.3px) 0 0/16px 16px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
+.sv-p > *{position:relative;z-index:1}
+.sv-ui{width:min(32rem,84%);padding:var(--s-6);font-size:.9375rem}
+.sv-ui-h b{font-size:1.125rem}
+.sv-kan em,.sv-tl li,.sv-rows > div{font-size:.875rem}
+.sv-bars{height:8rem}
+.sv-web-grid i{height:4.5rem}
+.sv-chip{right:calc(8% - .5rem);bottom:16%;z-index:2}
+.sv-p > .sv-chip{position:absolute}
+/* Solutions preview, round 3 (14 Dec): frame lines in the guide colour; no white flash between solutions
+   (the colour field of the outgoing solution stays until the new one has faded in on top); staged entrance;
+   a small KPI card adds depth. */
+.solutions-section > .container{border-color:rgba(96,92,150,.13)}
+.sv-p{opacity:1;transform:none;transition:none;z-index:1}
+.sv-p.is-on{z-index:2}
+.sv-p::before,.sv-p::after{display:none}
+.sv-bg{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .6s ease .55s;background:
+  radial-gradient(70% 70% at 85% 90%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),
+  radial-gradient(60% 60% at 10% 0%,color-mix(in srgb,#8463F5 14%,transparent),transparent 70%),
+  linear-gradient(150deg,color-mix(in srgb,var(--c) 7%,#fff),color-mix(in srgb,var(--c) 20%,#fff))}
+.sv-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(4,3,45,.08) 1px,transparent 1.3px) 0 0/16px 16px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
+.sv-p.is-on .sv-bg{opacity:1;transition-delay:0s}
+.sv-p > .sv-ui,.sv-p > .sv-chip{opacity:0;transition:opacity .25s,transform .25s}
+.sv-p > .sv-ui{transform:translateY(.75rem) scale(.985)}
+.sv-p.is-on > .sv-ui{opacity:1;transform:none;transition:opacity .5s .1s,transform .7s .1s cubic-bezier(.22,.8,.24,1)}
+.sv-p.is-on > .sv-chip{opacity:1;transform:none;transition:opacity .5s .35s,transform .6s .35s cubic-bezier(.22,.8,.24,1)}
+.sv-ui > *{transition:opacity .4s,transform .5s cubic-bezier(.22,.8,.24,1)}
+.sv-p:not(.is-on) .sv-ui > *{opacity:0;transform:translateY(.375rem)}
+.sv-p.is-on .sv-ui > :nth-child(2){transition-delay:.2s}.sv-p.is-on .sv-ui > :nth-child(3){transition-delay:.28s}
+
+.sv-p > .sv-ui{margin-top:2.5rem}
+@media (prefers-reduced-motion:reduce){.sv-p *,.sv-bg{transition:none!important}}
+
+/* Solutions panel background (14 Dec): the service-hero figure — homepage ribbon bundle cropped inside the panel,
+   recoloured per solution and morphing between palettes; white UI cards on top */
+
+.sv-p{background:none}
+.sv-bg{display:none}
+/* Homepage solutions, round 4 (14 Dec): built like the engagement-models block. The list and the panel sit between two
+   lines that run guide to guide; the panel is a surface field with a dot grid, separated by a vertical line, and holds
+   one rounded card (ribbons + preview) with equal margins on every side. More air before the Solution Advisor band. */
+.solutions-section > .container{border-block:0;padding-bottom:calc(var(--s-24) + var(--s-12))}
+@media (min-width:992px){
+  .solutions-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;margin-inline:calc(-1 * var(--cpad,2.25rem));border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
+  .solutions-list{padding:var(--s-12) var(--s-10) var(--s-12) var(--cpad,2.25rem)}
+  .solutions-diagram{border-radius:0;box-shadow:none;border-left:1px solid var(--c-line);min-height:36rem;
+    background:radial-gradient(circle,rgba(4,3,45,.09) 1px,transparent 1.3px) 0 0/16px 16px,var(--c-surface)}
+}
+.solutions-diagram .sv-prev{inset:var(--s-10);border-radius:var(--r-lg);overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px rgba(4,3,45,.05),0 2rem 4rem -2.5rem rgba(4,3,45,.4)}
+@media (max-width:991px){.solutions-diagram .sv-prev{inset:var(--s-5)}}
+
+.sv-chip{right:var(--s-6);bottom:var(--s-8)}
+.sv-ui{width:min(30rem,82%)}
+/* Solutions list fix (14 Dec): the open description always has the same height, so the list never changes height */
+.solutions-row .solutions-row-text{max-height:none;height:0;transition:height .5s cubic-bezier(.22,.8,.24,1),opacity .35s,margin-top .5s cubic-bezier(.22,.8,.24,1)}
+.solutions-row.is-highlighted .solutions-row-text{height:var(--sol-tx,3em);max-height:none}
+/* Panel options (14 Dec) */
+.solutions-diagram .sv-dots{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0}
+
+.solutions-diagram[data-bg="dots"]{background:var(--c-surface)}
+.solutions-diagram[data-bg="dots"] .sv-dots{display:block}
+
+.solutions-diagram[data-bg="dots"] .sv-prev{background:rgba(251,252,254,.7);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px rgba(4,3,45,.05),0 2rem 4rem -2.5rem rgba(4,3,45,.4)}
+.solutions-diagram[data-bg="dots"] .sv-p > .sv-ui{box-shadow:inset 0 0 0 1px var(--c-line),0 1.5rem 3rem -2rem rgba(4,3,45,.3)}
+/* Solutions panel, final (14 Dec): option D without the frame. The dot field fills the panel; each solution shows one larger,
+   self-contained UI card centred in it, its status as the card footer */
+.solutions-diagram[data-bg="dots"] .sv-prev{inset:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.solutions-diagram[data-bg="dots"] .sv-p{display:grid;place-items:center}
+.solutions-diagram[data-bg="dots"] .sv-p > .sv-ui{width:min(36rem,86%);margin:0;padding:var(--s-8);font-size:1rem;border-radius:var(--r-lg);background:var(--c-paper);
+  box-shadow:inset 0 0 0 1px var(--c-line),0 2.5rem 4rem -2.5rem rgba(4,3,45,.4)}
+.solutions-diagram[data-bg="dots"] .sv-ui-h{margin-bottom:var(--s-5)}
+.solutions-diagram[data-bg="dots"] .sv-ui-h b{font-size:1.25rem;font-weight:400}
+.solutions-diagram[data-bg="dots"] :is(.sv-kan em,.sv-tl li,.sv-rows > div){font-size:.9375rem}
+.solutions-diagram[data-bg="dots"] .sv-kan em{padding:.5rem .625rem}
+.solutions-diagram[data-bg="dots"] .sv-bars{height:9rem}
+.solutions-diagram[data-bg="dots"] .sv-kpi b{font-size:1.5rem}
+.solutions-diagram[data-bg="dots"] .sv-web{padding:0}
+.solutions-diagram[data-bg="dots"] .sv-web-grid i{height:5rem}
+.sv-foot{display:flex;align-items:center;gap:.625rem;margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px solid var(--c-line);font-size:.9375rem}
+.sv-foot > span:last-child{display:flex;align-items:baseline;gap:.625rem}
+.sv-foot .t-caption{color:color-mix(in srgb,var(--c) 70%,#04032D)}
+.sv-web .sv-foot{margin:0 var(--s-5) var(--s-5);padding-top:var(--s-4)}
+.sv-p:not(.is-on) .sv-ui > .sv-foot{opacity:0}
+.sv-p.is-on .sv-ui > .sv-foot{transition-delay:.36s}
+/* 14 Dec (comment): author name on insight cards is Body S, regular — everywhere these cards appear */
+.insights-card-author-name,b.insights-card-author-name{font-size:var(--fs-small);font-weight:var(--fw-regular,400)}
+/* 14 Dec (comment): .dmy-switch selected chip slides between items (same motion as the eco switcher) */
+.dmy-switch.has-ind{position:relative}
+.dmy-switch.has-ind button{position:relative;z-index:1;transition:color var(--dur-base)}
+.dmy-switch.has-ind button.is-on{background:transparent;box-shadow:none}
+.dmy-switch-ind{position:absolute;z-index:0;top:.25rem;bottom:.25rem;left:0;width:0;border-radius:calc(var(--r-button) - 2px);background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 .25rem .75rem -.5rem rgba(4,3,45,.25);pointer-events:none;transition:transform var(--dur-slow) var(--ease),width var(--dur-slow) var(--ease)}
+.dmy-switch:not(.is-ready) .dmy-switch-ind{transition:none}
+@media (prefers-reduced-motion:reduce){.dmy-switch-ind{transition:none}}
+
+/* Text button hover — final (14 Dec, option A · Grow chosen on the Contact page):
+   label + light circle with a chevron; on hover the circle grows a little (×1.08) and gets a hairline (line-2), no drop
+   shadow; the chevron becomes a full, centred arrow almost instantly (.08s) so there is no in-between frame.
+   Arrow stroke 1.2 (finer). Applies everywhere .button.button-text is used. */
+.button.button-text::before{transition:transform .3s cubic-bezier(.22,.8,.24,1),box-shadow .2s}
+.button.button-text:hover::before,.button.button-text:focus-visible::before{width:2rem;transform:scale(1.08);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.button.button-text .arrow-icon path{stroke-width:1.2}
+.button.button-text .arrow-icon .arrow-icon-line{transition:opacity .08s linear}
+.button.button-text .arrow-icon .arrow-icon-head{transition:transform .08s linear}
+.button.button-text:hover .arrow-icon .arrow-icon-line,.button.button-text:focus-visible .arrow-icon .arrow-icon-line{opacity:1}
+.button.button-text:hover .arrow-icon .arrow-icon-head,.button.button-text:focus-visible .arrow-icon .arrow-icon-head{transform:translateX(2.5px)}
+
+/* 14 Dec — Active line, one rule site-wide: every line that marks an active / hovered / selected item is 2px of the
+   brand gradient (var(--grad-brand)), never 1px or 3px, and stops short of the vertical lines around it. */
+.cases-card::before{height:2px}
+/* 14 Dec: active line has square ends everywhere (the rounded ends made these two look thicker) */.solutions-row::before,.global-region::after{border-radius:0}
+
+/* 14 Dec (user decision): Advisor band keeps the dot field, but only on the right side — the dots fade out before the
+   text so the heading stays readable; the gradient wave plays across the right half only. Applies on every page. */
+.adv-band .adv-band-dots{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 46%,#000 62%);mask-image:linear-gradient(90deg,transparent 0,transparent 46%,#000 62%)}
+@media (max-width:991px){.adv-band .adv-band-dots{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 45%,#000 70%);mask-image:linear-gradient(180deg,transparent 0,transparent 45%,#000 70%)}}
+/* 15 Dec (user rule): focused fields get an ink outline, not blue */
+.adv-note textarea:focus,.adv-form input:focus{outline:0;box-shadow:inset 0 0 0 1px var(--c-ink),var(--sh-hover)}
+/* 15 Dec: switcher items can be links (Insights topic chips) */
+.dmy-switch a{all:unset;cursor:pointer;padding:.4rem .75rem;border-radius:calc(var(--r-button) - 2px);font-size:.875rem;color:var(--c-slate);white-space:nowrap}
+.dmy-switch a:hover{color:var(--c-ink)}
+.dmy-switch a.is-on{background:var(--c-paper);color:var(--c-ink);box-shadow:0 0 0 1px var(--c-line),0 .25rem .75rem -.5rem rgba(4,3,45,.25)}
+.dmy-switch a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.dmy-switch.has-ind a{position:relative;z-index:1;transition:color var(--dur-base)}
+.dmy-switch.has-ind a.is-on{background:transparent;box-shadow:none}
+/* 15 Dec: globe centred on the region list; region dots grey like the Services menu, colour only on hover */
+#global .global-grid{align-items:center}
+.global-region .global-region-dot,.global-region.is-active .global-region-dot{opacity:1;background:var(--c-line-2);box-shadow:0 0 0 .1875rem transparent;transition:background-color var(--dur-fast) ease,box-shadow var(--dur-base) var(--ease)}
+.global-region:hover .global-region-dot,.global-region:focus-visible .global-region-dot{background:var(--rc);box-shadow:0 0 0 .1875rem color-mix(in srgb,var(--rc) 18%,transparent)}
+
+/* ======================= Footer review · light options (15 Dec) ======================= */
+.page-end[data-foot="le"] .footer{padding-block:var(--s-16) var(--s-10)}
+.page-end[data-foot="le"] .footer-grid{gap:var(--s-10)}
+.page-end[data-foot="le"] .footer .brand-logo svg{width:8rem;height:auto}
+.page-end[data-foot="le"] .footer-text{font-size:.875rem;line-height:1.5;max-width:20rem;margin-top:var(--s-4)}
+.page-end[data-foot="le"] .footer h4{margin:0 0 var(--s-4);font:500 .75rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.page-end[data-foot="le"] .footer-list{gap:var(--s-2)}
+.page-end[data-foot="le"] .footer-list > div{line-height:0}
+.page-end[data-foot="le"] .footer-link{font-size:.875rem;line-height:1.5;transition:color var(--dur-fast,.2s)}
+.page-end[data-foot="le"] .footer-contact{gap:var(--s-3)}
+.page-end[data-foot="le"] .footer-contact-text{font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.page-end[data-foot="le"] .footer-copy-button{height:1.75rem;font-size:.75rem}
+.page-end[data-foot="le"] .footer-socials{gap:var(--s-2);margin-top:var(--s-4)}
+.page-end[data-foot="le"] .footer-social-link{width:2rem;height:2rem}
+.page-end[data-foot="le"] .footer-social-link svg{width:1rem;height:1rem}
+.page-end[data-foot="le"] .footer-bottom{margin-top:var(--s-12);padding-top:var(--s-6)}
+.page-end[data-foot="le"] .footer-copyright{font-size:.875rem;line-height:1.5}
+@media (min-width:992px){.page-end[data-foot="le"] .footer-grid{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) minmax(0,1.3fr)}}
+
+/* shared light footer: ink heads, slate links, quiet hairlines */
+
+.page-end[data-foot="le"] .footer h4{color:var(--c-ink)}
+
+/* light CTA text (A, B); the 3D mark is off in every light option */
+
+.cta-fx{display:none}
+
+/* A · Grey + aurora: the whole page end sits on grey, a soft brand-gradient glow breathes on the right */
+
+@keyframes ctaFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-3rem,2rem) scale(1.08)}66%{transform:translate(2rem,-1.5rem) scale(.94)}}
+
+/* C · Gradient panel: the CTA is one bright brand-gradient block, the footer below is light grey */
+
+@media (prefers-reduced-motion:reduce){.cta-fx i,.cta-fx::after{animation:none!important}}
+
+/* D · Emboss (15 Dec): the CTA stands alone on white with the brand glow; the footer is its own grey block
+   and closes with the DIMIYA wordmark across the full width, pressed into the grey like an emboss */
+.foot-emboss{display:none}
+
+/* E · Dark CTA + white footer (15 Dec): the closing CTA is the same ink band as the Solution Advisor (dot field on the
+   right, no 3D mark); the footer is white across the full width and ends with the DIMIYA wordmark pressed into the page */
+.page-end[data-foot="le"]{background:var(--c-paper)}
+.page-end[data-foot="le"] .cta-dotmatrix,.page-end[data-foot="le"] .cta-fx{display:none}
+.page-end[data-foot="le"] .cta-section .adv-band-dots{-webkit-mask-image:linear-gradient(90deg,transparent 46%,#000 62%);mask-image:linear-gradient(90deg,transparent 46%,#000 62%)}
+.page-end[data-foot="le"] .footer{border-top:0;position:relative;color:var(--c-ink);padding-bottom:0}
+.page-end[data-foot="le"] .footer .brand-logo,.page-end[data-foot="le"] .footer h4{color:var(--c-ink)}
+.page-end[data-foot="le"] :is(.footer-text,.footer-link,.footer-contact-text,.footer-copyright){color:var(--c-slate)}
+.page-end[data-foot="le"] .footer-link:hover{color:var(--c-ink)}
+.page-end[data-foot="le"] .footer-bottom{border-color:var(--c-line)}
+.page-end[data-foot="le"] .footer-copy-button{background:var(--c-paper);color:var(--c-slate);box-shadow:inset 0 0 0 1px var(--c-line)}
+.page-end[data-foot="le"] .footer-copy-button:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.page-end[data-foot="le"] .footer-social-link{background:var(--c-paper);color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line)}
+.page-end[data-foot="le"] .footer-social-link:hover{background:var(--c-ink);color:#fff;box-shadow:none}
+.page-end[data-foot="le"] .foot-emboss{display:block;overflow:hidden;margin-top:var(--s-12);line-height:0}
+.page-end[data-foot="le"] .foot-emboss svg{display:block;width:100%;height:auto;fill:#EDEEF3;margin-bottom:-3.2%}
+@media (max-width:991px){.page-end[data-foot="le"] .foot-emboss{margin-top:var(--s-8)}.page-end[data-foot="le"] .cta-section .adv-band-dots{-webkit-mask-image:linear-gradient(180deg,transparent 35%,#000 75%);mask-image:linear-gradient(180deg,transparent 35%,#000 75%)}}
+.page-end[data-foot="le"] .foot-emboss svg{fill:#F0F1F4}
+/* ======================= CTA visual review on option E (15 Dec) ======================= */
+.page-end[data-foot="le"][data-cv] .cta-dotmatrix{display:block}
+.page-end[data-foot="le"][data-cv] .cta-dotmatrix > *{display:none}
+.page-end[data-foot="le"] .cta-section .cta{position:relative;overflow:hidden}
+/* A · Ribbons: the hero ribbon bundle in the brand gradient, bleeding off the right edge */
+.page-end[data-cv="a"] .cta-dotmatrix > .cta-rib{display:block;position:absolute;top:-10%;right:calc(-1 * var(--cpad,2.25rem) - 6%);width:125%;height:120%}
+.page-end[data-cv="a"] .cta-section .adv-band-dots{opacity:.55}
+/* B · Coin mark: bigger, with a brand glow behind it, tilting with the pointer */
+
+@keyframes ctaGlow{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(1)}50%{opacity:.45;transform:translate(-50%,-50%) scale(1.08)}}
+
+/* C · Dot mark: the dot grid draws the infinity mark; a light pulse runs along it, dots wake under the pointer */
+
+@media (max-width:991px){.page-end[data-foot="le"][data-cv] .cta-dotmatrix{min-height:18rem;margin-top:var(--s-4)}
+  }
+
+/* footer · Contact & Socials: Contact + Book a Consultation first, then a gap, then email, phone, socials */
+.footer-actions{margin-bottom:var(--s-6)}
+/* A · Ribbons v2: the ribbon fills the whole CTA band behind the content, composed to the right */
+.page-end[data-cv="a"] .cta-section .cta > .cta-rib{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page-end[data-cv="a"] .cta-section .cta > .base{z-index:2}
+.page-end[data-cv="a"] .cta-dotmatrix{visibility:hidden}
+.page-end[data-cv="a"] .cta-section .cta > .cta-rib{-webkit-mask-image:linear-gradient(90deg,transparent 24%,#000 46%);mask-image:linear-gradient(90deg,transparent 24%,#000 46%)}
+@media (max-width:991px){.page-end[data-cv="a"] .cta-section .cta > .cta-rib{-webkit-mask-image:linear-gradient(180deg,transparent 48%,#000 70%);mask-image:linear-gradient(180deg,transparent 48%,#000 70%)}
+  .page-end[data-cv="a"] .cta-dotmatrix{min-height:16rem}}
+
+/* 15 Dec (comment): mobile (≤991px) — the globe sits above the region tabs */
+@media (max-width:991px){#global .global-globe{order:-1}}
+
+/* Homepage Global section used the old 152px padding and a 40px head gap; every other section is 128px / 64px */
+@media (min-width:992px){#global.global-section{padding-block:var(--s-32)}}
+#global .section-head{margin-bottom:var(--s-16)}
+@media (max-width:767px){#global .section-head{margin-bottom:var(--s-12)}}
+/* Phones: the outcomes slider bled 4px past the screen edge (fallback 24px vs the 20px page padding) → sideways scroll */
+@media (max-width:767px){.ms-outb .ms-ob-track{margin-right:-1.25rem}}
+/* Phones: the article grid column took the width of its widest line → 2px sideways scroll on articles */
+@media (max-width:991px){.ut-post-grid{grid-template-columns:minmax(0,1fr)}.ut-post-grid > *{min-width:0}}
+/* Client Success logo placeholders used #1D1D1F (not in the palette) → ink */
+.cs2-wm{color:var(--c-ink)}
+
+/* 15 Dec (comments): Solutions on mobile (≤991px) — the illustration sits above the list, at a phone-friendly height;
+   below 480px the preview card fits the screen (it was ~50px wider than a 360px phone) */
+@media (max-width:991px){
+  .solutions-grid .solutions-diagram{order:-1;min-height:26rem}
+  .solutions-grid{gap:var(--s-10)}
+}
+@media (max-width:479px){
+  .solutions-grid .solutions-diagram{min-height:21rem}
+  .solutions-diagram .sv-prev{inset:var(--s-3)}
+  .solutions-diagram .sv-ui{width:calc(100% - 1.5rem);max-width:22rem;box-sizing:border-box;padding:var(--s-4)}
+  .sv-ui-h{gap:var(--s-3)}
+  .sv-kan{grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
+  .sv-kan > div{padding:.375rem;min-width:0}
+  .solutions-diagram .sv-kan em,.solutions-diagram[data-bg] .sv-kan em{padding:.3125rem .375rem;font-size:.6875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .solutions-diagram[data-bg] :is(.sv-tl li,.sv-rows > div){font-size:.8125rem}
+  .sv-ui-h .t-caption{white-space:nowrap}
+  .sv-tl li{grid-template-columns:3.25rem minmax(0,1fr)}
+  .sv-rows > div{grid-template-columns:5rem minmax(0,1fr) 2.75rem;gap:.5rem}
+  .sv-chip{right:var(--s-4);bottom:var(--s-4);max-width:calc(100% - 2rem)}
+  
+  .solutions-buttons .button{white-space:normal;text-align:center;justify-content:center;width:100%;box-sizing:border-box}
+}
+@media (max-width:359px){
+  .solutions-diagram .sv-ui{width:calc(100% - 1rem)}
+  .sv-kan > div{padding:.25rem}
+  .solutions-diagram .sv-kan em,.solutions-diagram[data-bg] .sv-kan em{padding:.25rem .3125rem;font-size:.625rem}
+  .sv-ui-h .t-caption{font-size:.5625rem}
+}
+
+/* A · H2: one size everywhere = the fitted section H2 (Advisor band, Solution Advisor, FAQ topics and featured titles were 36px) */
+h2.ut-feat-t,.ut-fsec-head h2{font-size:var(--fs-h2);font-weight:300;line-height:1.2;letter-spacing:-.02em}
+@media (min-width:992px){
+  .adv-band h2.text-heading-h2,.advA h2.t-h2,h2.ut-feat-t,.ut-fsec-head h2{font-size:var(--h2-fit)}
+}
+/* B · card titles (H4): 20px Regular everywhere — wide solution cards were 24px, Support rows were Medium */
+.section .pg-svc h3.t-h4,.section .pg-svc.is-wide h3.t-h4,.section .sup h3.t-h4{font-size:1.25rem;font-weight:400;line-height:1.35;letter-spacing:-.01em}
+/* D · icon buttons: one 34px square, radius 10 (slider arrows, modal buttons, card expand, share, socials, corner arrows) */
+html body .ms-ob-btn,html body .msm-btn,html body .ms-svc-expand,html body .ut-share-b,html body .services-card-arrow,html body .page-end .footer .footer-social-link{width:2.125rem!important;height:2.125rem!important;min-width:2.125rem;padding:0;border-radius:var(--r-md)!important}
+/* E · fields 44px with Regular text; the sort button and the filter switches are 44px too (items 36px inside) */
+.ct2-field input:not([type=hidden]):not([type=checkbox]):not([type=radio]){height:2.75rem;padding-block:0}
+.ct2-field input,.ct2-field textarea{font-weight:400}
+html body .ut-sort-btn{height:2.75rem}
+.dmy-switch:not(.ct-view-switch):not(.foot-rev) > a,.dmy-switch:not(.ct-view-switch):not(.foot-rev) > button{min-height:2.25rem;box-sizing:border-box;display:inline-flex;align-items:center}
+/* F · Copy buttons: the Contact pill everywhere — 32px, fully rounded */
+html body .footer-copy-button{height:2rem!important;padding:0 .875rem;border-radius:var(--r-pill)!important}
+/* G · radii: content cards 16 (engagement, outcomes, takeaways, article figures, client voice, city cards); checkbox 4 */
+html body :is(.eng-card,.ms-ob-card,.takeaways,figure.article-figure,figure.cs2-voice,.ct-city){border-radius:var(--r-xl)!important}
+.cs2-voice .tsx-video{border-radius:calc(var(--r-xl) - var(--s-3) + .25rem)}
+.ct2-box{border-radius:var(--r-xs)!important}
+/* H · one violet: kickers on Cybersecurity use violet-dark like Digital Platforms; the article page had a typo #5B33D6 */
+html body:has(.cy-hero) .kicker:not(.kicker-on-dark):not(.kicker-advisor),html body:has(.cy-hero) .ms-hero-kicker{color:#5B3FD6}
+:root:has(.ut-post-title):not(:has(.cs2-post)){--svc-dark:#5B3FD6}
+/* I · Contact "What happens next": standard head gap (64 / 48) */
+html body #next .section-head{margin-bottom:var(--s-16)}
+@media (max-width:767px){html body #next .section-head{margin-bottom:var(--s-12)}}

@@ -1,0 +1,207 @@
+
+/* Hero: buttons, then the client-logo grid (row 1 on the first screen) */
+.cs2-hero-b{margin-top:var(--s-8)}
+.cs2-hero{display:flex;flex-direction:column;padding-bottom:0}
+.cs2-hero > .container{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:var(--s-16,4rem)}
+.cs2-hero::before{display:none}
+/* DNA rule: the first screen shows ONE row of logos — the hero grows by exactly one row (≥992px) */
+@media (min-width:992px){.cs2-hero{min-height:calc(100svh + 3 * 7.25rem)}}
+
+/* Outcome: gradient value + label. Card = H4 size, featured / story = Stat (H2 size, lh 1) */
+.cs2-m{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.cs2-m b{font-size:1.25rem;font-weight:400;line-height:1.35;letter-spacing:-.01em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.cs2-m span{font-size:.875rem;line-height:1.3;color:var(--c-slate)}
+.cs2-m.is-big b{font-size:var(--fs-h2);font-weight:300;line-height:1;letter-spacing:-.02em}
+.cs2-out{display:flex;align-items:flex-end;gap:var(--s-8)}
+.cs2-out .cs2-m + .cs2-m{position:relative;padding-left:var(--s-8)}
+.cs2-out .cs2-m + .cs2-m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--c-line)}
+
+/* Story cards (Insights card + services line + outcome pinned to the bottom) */
+.cs2-svc{color:var(--c-muted)}
+.cs2-card .cs2-svc{display:block;margin:1.25rem 0 0;padding:0 .75rem}
+.cs2-card .insights-card-heading{margin-top:.5rem}
+.cs2-card .cs2-out{margin:auto .75rem 0;padding-top:var(--s-5);border-top:1px solid var(--c-line)}
+.cs2-card .cs2-x{margin-bottom:1.5rem;color:var(--c-slate)}
+
+/* Featured story */
+.cs2-feat .cs2-out.is-feat{margin-top:var(--s-4)}
+.cs2-feat-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);width:100%;margin-top:auto;padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.cs2-feat .ut-feat-body{gap:var(--s-4)}
+
+/* Empty state for filter combinations with no stories */
+.cs2-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s-4);padding:var(--s-16,4rem) 0;text-align:center;color:var(--c-slate)}
+.cs2-empty[hidden]{display:none}
+
+/* Where we deliver: stats row, then industries (coin grid with cell lines, guide to guide) and regions (dot map + list) */
+
+.cs2-block{margin-top:var(--s-16,4rem)}
+
+.cs2-inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(-1 * var(--cpad));border-top:1px solid var(--c-line)}
+.cs2-ind{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);padding:var(--s-8) var(--cpad);border-bottom:1px solid var(--c-line);border-right:1px solid var(--c-line);color:inherit;text-decoration:none;transition:background var(--dur-base)}
+.cs2-ind:nth-child(4n){border-right:0}
+.cs2-ind .ms-coin{width:3.5rem;height:3.5rem;margin:0 0 var(--s-4) -.25rem}
+.cs2-ind h3{margin:0;color:var(--c-ink)}
+.cs2-ind p{margin:0;color:var(--c-slate)}
+
+.cs2-ind.is-link::after{content:"";position:absolute;left:var(--cpad);right:var(--cpad);bottom:-1px;height:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-slow) var(--ease)}
+.cs2-ind.is-link:hover::after,.cs2-ind.is-link:focus-visible::after{transform:none}
+
+.cs2-ind.is-link:focus-visible{outline:none;background:var(--c-card)}
+
+.cs2-map-dots{fill:none;stroke:var(--c-line-2);stroke-width:.9;stroke-linecap:round}
+.cs2-pin{--pc:color-mix(in oklab,#FF9A2E calc(100% - var(--i) * 20%),#2F98FF)}
+
+@keyframes cs2Halo{0%{transform:scale(.5);opacity:.35}100%{transform:scale(1.9);opacity:0}}
+
+.cs2-reg{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s-4);flex:1 1 0;padding:var(--s-4) var(--cpad);border-bottom:1px solid var(--c-line);cursor:default;outline:none}
+.cs2-reg:last-child{border-bottom:0}
+.cs2-reg::after{content:"";position:absolute;left:var(--cpad);right:var(--cpad);bottom:-1px;z-index:1;height:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-slow) var(--ease)}
+.cs2-reg.is-on::after{transform:none}
+.cs2-reg:last-child::after{bottom:0}
+
+@media (max-width:991px){.cs2-inds{grid-template-columns:repeat(2,minmax(0,1fr))}.cs2-ind:nth-child(2n){border-right:0}.cs2-ind:nth-child(4n+1),.cs2-ind:nth-child(4n+3){border-right:1px solid var(--c-line)}
+  }
+@media (max-width:567px){.cs2-ind{padding:var(--s-6) var(--s-4)}.cs2-ind .ms-coin{width:2.75rem;height:2.75rem}.cs2-inds{margin:0}.cs2-reg{padding:var(--s-4) 0}.cs2-reg::after{left:0;right:0}}
+@media (max-width:767px){.cs2-out{gap:var(--s-5)}.cs2-out .cs2-m + .cs2-m{padding-left:var(--s-5)}}
+
+/* At a glance: facts row + results row, lines guide to guide */
+
+.cs2-post .ut-post-grid{margin-top:var(--s-12)}
+
+/* Migration waves: stages on a 2px gradient line */
+.ut-article .cs2-waves{padding:var(--s-8) var(--s-8) var(--s-6)}
+.cs2-waves-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--s-4);position:relative}
+.cs2-waves-l::before{content:"";position:absolute;left:.375rem;right:0;top:.375rem;height:2px;margin-top:-1px;background:var(--grad-brand)}
+.cs2-waves-l li{position:relative;display:flex;flex-direction:column;gap:.375rem;padding:0 !important;color:var(--c-ink) !important}
+.cs2-waves-l li::before{display:none}
+.cs2-wave-dot{width:.75rem;height:.75rem;margin-bottom:var(--s-3);border-radius:50%;background:var(--c-paper);box-shadow:inset 0 0 0 2px var(--dot,var(--c-blue))}
+.cs2-waves-l li:nth-child(1){--dot:#F7695F}.cs2-waves-l li:nth-child(2){--dot:#E64A9C}.cs2-waves-l li:nth-child(3){--dot:#A35BE6}.cs2-waves-l li:nth-child(4){--dot:#2F98FF}
+.cs2-waves-l .t-caption{color:var(--c-muted)}
+.cs2-waves-l b{font-weight:400;font-size:1rem;line-height:1.4;color:var(--c-ink)}
+.cs2-waves-l small{font-size:.875rem;line-height:1.3;color:var(--c-slate)}
+@media (max-width:567px){.cs2-waves-l{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s-6)}.cs2-waves-l::before{display:none}}
+
+/* Client voice card at the end of the story */
+.cs2-voice{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s-8);margin:var(--s-12) 0 0;padding:var(--s-3);border-radius:var(--r-lg);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.cs2-voice .tsx-video{height:100%;min-height:16rem;aspect-ratio:auto;border-radius:calc(var(--r-lg) - var(--s-3) + .25rem)}
+.cs2-voice-tx{display:flex;flex-direction:column;padding:var(--s-6) var(--s-6) var(--s-5) 0}
+.ut-article .cs2-voice-q{margin:var(--s-3) 0 var(--s-8);padding:0;border:0;font-size:1.5rem;font-weight:300;line-height:1.35;color:var(--c-ink)}
+.ut-article .cs2-voice-q::before{display:none}
+.cs2-voice-a{display:flex;align-items:center;gap:var(--s-3);margin-top:auto}
+.cs2-voice-a > span:last-child{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.cs2-voice-a b{font-weight:400;color:var(--c-ink);line-height:1.3}
+.cs2-voice-a .t-body-s{color:var(--c-slate);line-height:1.3}
+@media (max-width:767px){.cs2-voice{grid-template-columns:1fr}.cs2-voice .tsx-video{min-height:0;aspect-ratio:16/10}.cs2-voice-tx{padding:var(--s-3) var(--s-3) var(--s-4)}}
+
+@media (max-width:767px){
+  .cs2-filter{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .cs2-filter::-webkit-scrollbar{display:none}
+  .cs2-filter button{flex:0 0 auto}
+  .cs2-svcf{align-self:flex-start}
+  .cs2-feat-foot{flex-wrap:wrap}
+}
+
+/* Hero logo grid: 4 rows, a line between every row; placeholder wordmarks match the logo set */
+.cs2-logos .mshl-cell::after{content:"";position:absolute;left:0;right:-1px;bottom:0;height:1px;background:var(--line)}
+.cs2-logos .mshl-cell:nth-last-child(-n+5)::after{display:none}
+.cs2-wm{display:inline-flex;align-items:center;gap:.4rem;font-size:1.3rem;font-weight:500;letter-spacing:-.02em;color:#1d1d1f;transition:transform var(--dur-base) var(--ease)}
+.cs2-wm svg{width:1.4rem;height:1.4rem}
+@media (max-width:991px){.cs2-logos .mshl-cell:nth-last-child(-n+5)::after{display:block}.cs2-logos .mshl-cell:nth-last-child(-n+2)::after{display:none}.cs2-wm{font-size:1.05rem}}
+/* inner tag (Caption, slate, service-colour dot + soft pulsing halo) */
+
+.cs2-reg{padding-block:var(--s-3)}
+@media (max-width:767px){.cs2-logos .mshl-cell:nth-child(n+13){display:none}.cs2-logos .mshl-cell:nth-child(11)::after,.cs2-logos .mshl-cell:nth-child(12)::after{display:none}}
+/* 14 Dec: industries only (no regions block); the grid sits right under the stats row */
+.cs2-reach .cs2-block{margin-top:var(--s-12)}
+
+/* ---------- Client story, 14 Dec: hero results instead of byline/share; project details in three layouts (A/B/C) ---------- */
+.cs2-hres{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:var(--s-10) calc(-1 * var(--cpad)) calc(-1 * var(--s-6));border-top:1px solid var(--c-line)}
+.cs2-hres .cs2-m{gap:var(--s-3);padding:var(--s-8) var(--cpad);border-right:1px solid var(--c-line)}
+.cs2-hres .cs2-m:last-child{border-right:0}
+.cs2-story-hero{padding-bottom:var(--s-6)}
+.cs2-post .ut-cover{margin-top:0}
+
+.cs2-sdot{display:inline-block;flex:0 0 auto;width:.5rem;height:.5rem;border-radius:50%;background:var(--c)}
+
+/* B · Band: facts row + services row, guide to guide */
+.cs2-band{margin:var(--s-10) calc(-1 * var(--cpad)) 0;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
+.cs2-band-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.cs2-band-f > div{padding:var(--s-6) var(--cpad);border-right:1px solid var(--c-line)}
+.cs2-band-f > div:last-child{border-right:0}
+.cs2-band-f dt,.cs2-band-s > .t-caption{color:var(--c-muted)}
+.cs2-band-f dt{margin-bottom:var(--s-2)}
+.cs2-band-f dd{margin:0;color:var(--c-ink)}
+.cs2-band-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;border-top:1px solid var(--c-line)}
+.cs2-band-s > .t-caption{padding:var(--s-5) var(--cpad);align-self:stretch;display:flex;align-items:center;border-right:1px solid var(--c-line)}
+.cs2-band-s ul{list-style:none;margin:0;padding:var(--s-4) var(--cpad);display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cs2-chip{display:inline-flex;align-items:center;gap:.625rem;padding:.5rem .875rem;border-radius:var(--r-button);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.875rem;color:var(--c-ink);text-decoration:none;transition:box-shadow var(--dur-base)}
+.cs2-chip:hover{box-shadow:inset 0 0 0 1px var(--c-line-2)}
+
+/* Option switcher (review only) */
+
+@media (max-width:991px){
+  .cs2-hres,.cs2-band{margin-inline:0}
+  .cs2-hres{grid-template-columns:1fr}.cs2-hres .cs2-m{border-right:0;border-bottom:1px solid var(--c-line);padding:var(--s-5) 0}.cs2-hres .cs2-m:last-child{border-bottom:0}
+  .cs2-band-f{grid-template-columns:repeat(2,minmax(0,1fr))}.cs2-band-f > div{padding:var(--s-4) var(--s-4) var(--s-4) 0;border-bottom:1px solid var(--c-line)}.cs2-band-f > div:nth-child(2n){border-right:0;padding-left:var(--s-4)}.cs2-band-f > div:nth-last-child(-n+2){border-bottom:0}
+  .cs2-band-s{grid-template-columns:1fr}.cs2-band-s > .t-caption{border-right:0;padding:var(--s-4) 0 0}.cs2-band-s ul{padding:var(--s-3) 0 var(--s-4)}
+  
+  
+  
+}
+/* 14 Dec: option B chosen — more room between the project details band and the story */
+.cs2-post .ut-post-grid{margin-top:var(--s-20,5rem)}
+/* 14 Dec: services line on cards = max two services + "+N", always one line */
+.cs2-svc{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs2-feat-foot .cs2-svc{max-width:100%}
+.cs2-svc-more{display:inline-block;margin-left:.5rem;padding:.0625rem .375rem;border-radius:var(--r-xs,4px);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-slate)}
+/* 14 Dec: same title → text gap as Insights cards (10px) */
+.cs2-card .cs2-x{margin-top:.625rem}
+
+/* Client Success hero: the dot field stops at the logo grid */
+@media (min-width:992px){.cs2-hero .dmy-field{bottom:calc(4 * 7.25rem + 2px)}}
+
+/* 15 Dec: first screen = text + company numbers (like the homepage); logos move to their own "Our clients" section */
+@media (min-width:992px){.cs2-hero{min-height:100svh}.cs2-hero .dmy-field{bottom:var(--cs2-trust-h,7.5rem)}}
+.cs2-hero > .container{padding-bottom:var(--s-12)}
+.cs2-htrust{position:relative;z-index:1}
+.cs2-clients .cs2-logos{margin:0 calc(-1 * var(--cpad))}
+.cs2-clients .mshl-grid{border-top:1px solid var(--line,var(--c-line))}
+/* industries: bigger coin icons */
+.cs2-ind .ms-coin{width:4.5rem;height:4.5rem;margin:0 0 var(--s-5) -.375rem}
+@media (max-width:567px){.cs2-ind .ms-coin{width:3.5rem;height:3.5rem}}
+.cs2-clients .cs2-logos{margin:0}
+.cs2-ind .ms-coin{width:5.5rem;height:5.5rem;margin:-.5rem 0 var(--s-3) -.75rem}
+.cs2-htrust{padding-bottom:0}
+/* Industries = Why DIMIYA proportions */
+.cs2-ind{gap:0;padding:var(--s-8) var(--s-8) var(--s-10)}
+.cs2-ind:nth-child(4n+1){padding-left:var(--cpad)}
+.cs2-ind:nth-child(4n){padding-right:var(--cpad)}
+.cs2-ind .ms-coin{width:4.75rem;height:4.75rem;margin:0 0 var(--s-6) -.5rem}
+.cs2-ind h3.t-h4{font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em}
+.cs2-ind p{margin:var(--s-3) 0 0;max-width:34ch}
+@media (max-width:991px){.cs2-ind:nth-child(4n){padding-right:var(--s-8)}.cs2-ind:nth-child(2n+1){padding-left:var(--cpad)}.cs2-ind:nth-child(2n){padding-right:var(--cpad)}}
+@media (max-width:567px){.cs2-ind,.cs2-ind:nth-child(n){padding:var(--s-6) var(--s-4)}.cs2-ind .ms-coin{width:3.75rem;height:3.75rem;margin-bottom:var(--s-4)}}
+
+/* 15 Dec (comment): mobile — industries as a compact list (icon tile left, name + one line right).
+   Desktop/tablet grid unchanged. */
+@media (max-width:767px){
+  .cs2-inds{grid-template-columns:1fr;margin:0;border-top:1px solid var(--c-line)}
+  .cs2-ind,.cs2-ind:nth-child(n){display:grid;grid-template-columns:4.5rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--s-5);row-gap:.25rem;align-items:center;padding:var(--s-4) 0;border-right:0;border-bottom:1px solid var(--c-line)}
+  .cs2-ind .ms-coin{grid-row:1 / span 2;align-self:center;box-sizing:border-box;width:4.5rem;height:4.5rem;margin:0;padding:.625rem;border-radius:var(--r-lg);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+  .cs2-ind h3.t-h4{margin:0;align-self:end;font-size:1.0625rem;line-height:1.3;color:var(--c-ink)}
+  .cs2-ind p{margin:0;align-self:start;max-width:none;font-size:.9375rem;line-height:1.45;color:var(--c-slate)}
+}
+
+/* 15 Dec (comment): ≤991px the industry switcher becomes a dropdown; both dropdowns sit side by side in one row, small gap */
+.cs2-indf{display:none}
+@media (max-width:991px){
+  .cs2-list .ut-bar{flex-direction:row;align-items:center;justify-content:flex-start;gap:.5rem}
+  .cs2-list .cs2-filter{display:none}
+  .cs2-list .cs2-indf{display:block;min-width:0;flex:0 1 auto}
+  .cs2-list .cs2-svcf{align-self:auto;min-width:0;flex:0 1 auto}
+  .cs2-list .ut-bar .ut-sort-btn{min-height:2.75rem;max-width:100%}
+  .cs2-list .ut-bar .ut-sort-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs2-list .ut-bar .ut-sort-menu{left:0;right:auto;transform-origin:top left}
+  .cs2-list .ut-sort-menu{max-width:calc(100vw - 2.5rem)}
+  .cs2-list .ut-sort-menu li{min-height:2.75rem;box-sizing:border-box}
+}

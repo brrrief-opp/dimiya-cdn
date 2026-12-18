@@ -1,0 +1,79 @@
+/* DIMIYA Tech — design tokens (level 0, approved 2026-12-01)
+   Root is fluid on screens 768px and wider (15 → 20px); headings also scale with the viewport (clamp). */
+html{font-size:16px}
+/* Fluid root (4 Dec): everything in rem grows with the screen.
+   Phones 16px · tablets and small laptops 15px · 1440 → 16px · 1920 → 18px · 2400+ → 20px */
+@media (min-width:768px){html{font-size:clamp(15px,calc(10px + .4167vw),20px)}}
+:root{
+  /* Type scale */
+  --fs-caption:.75rem;      /* 12 */
+  --fs-small:.875rem;       /* 14 */
+  --fs-body:1rem;           /* 16 */
+  --fs-body-l:1.125rem;     /* 18 */
+  --fs-title:1.25rem;       /* 20 */
+  --fs-h4:1.5rem;           /* 24 */
+  --fs-h3:clamp(1.5rem,2.2vw,2rem);       /* 24 → 32 */
+  --fs-h2:clamp(1.75rem,2.5vw,2.625rem);  /* 28 → 42 */
+  --fs-h1:clamp(2.25rem,4.2vw,3.75rem);   /* 36 → 60 */
+  --fs-display:clamp(2.75rem,5.5vw,4.75rem); /* 44 → 76 */
+  --fw-light:300;--fw-regular:400;--fw-medium:500;
+  --lh-none:1;--lh-tight:1.1;--lh-heading:1.2;--lh-snug:1.3;--lh-body:1.5;--lh-relaxed:1.6;
+  --ls-display:-.03em;--ls-heading:-.02em;--ls-snug:-.01em;--ls-body:0;--ls-label:.08em;
+  --font-sans:"DM Sans",sans-serif;--font-mono:"DM Mono",monospace;
+
+  /* Colour — neutrals */
+  --c-ink:#04032d;--c-ink-2:#5F5D7C;--c-slate:#5F5D7C;--c-slate-2:#6E6C93;--c-muted:#6E6C93;
+  --c-line-2:#D7D5E6;--c-line:#EBEBF2;--c-surface:#F6F7FA;--c-paper:#FFFFFF;
+  /* Hover fill: nav bubble, menu items, icon tiles (review, 1 Dec) — synced from the style guide 9 Dec */
+  --c-hover:#F6F7FA;
+  /* Colour — dark sections */
+  --c-navy:#04032D;--c-navy-mute:#A9A6D9;
+  /* Colour — brand and accents */
+  --c-orange:#FF9500;--c-magenta:#EF0091;--c-blue:#0094FF;--c-violet:#7A4DFF;
+  --c-green:#12B886;--c-red:#D93D42;
+  /* Accent shades: dark = text on tint, tint = background */
+  --c-green-dark:#087D59;--c-green-tint:#E9F8F2;
+  --c-magenta-dark:#C8007A;
+  --c-violet-dark:#5B3FD6;
+  --c-blue-dark:#0A63D1;--c-blue-tint:#E6F3FF;
+  /* Pastel tints for icon tiles (no pink or lavender) */
+  --c-amber-tint:#FFF6DA;--c-amber-dark:#8A6500;
+  --c-orange-tint:#FFF3E3;--c-orange-dark:#A65F00;
+  --c-teal-tint:#E6F6F7;--c-teal-dark:#0E7C86;
+  --c-lime-tint:#EEF7E3;--c-lime-dark:#4E7A14;
+  /* Alpha steps */
+  --c-white-5:rgba(255,255,255,.05);--c-white-10:rgba(255,255,255,.1);--c-white-16:rgba(255,255,255,.16);--c-white-50:rgba(255,255,255,.5);--c-white-75:rgba(255,255,255,.75);
+  --c-ink-4:rgba(4,3,45,.04);--c-ink-8:rgba(4,3,45,.08);--c-ink-16:rgba(4,3,45,.16);--c-ink-45:rgba(4,3,45,.45);--c-ink-70:rgba(4,3,45,.7);
+  --grad-brand:linear-gradient(90deg in oklab,#FF9A2E 0%,#F44B86 30%,#D945B5 55%,#8463F5 78%,#2F98FF 100%); 
+  /* Radius — from the most frequent values on the home page */
+  --r-xs:.25rem;   /* 4  avatars, small marks */
+  --r-sm:.375rem;  /* 6  buttons, nav links, inputs */
+  --r-md:.625rem;  /* 10 cards, icon tiles (most frequent card radius on Home) */
+  --r-lg:.75rem;   /* 12 menu cards, media */
+  --r-xl:1rem;     /* 16 large cards */
+  --r-2xl:1.75rem; /* 28 CTA band, big panels */
+  --r-pill:999px;--r-circle:50%;
+
+  /* Spacing — 4px grid plus half-steps 6 and 10 for small elements */
+  --s-1:.25rem;--s-1h:.375rem;--s-2:.5rem;--s-2h:.625rem;--s-3:.75rem;--s-4:1rem;--s-5:1.25rem;--s-6:1.5rem;
+  --s-8:2rem;--s-10:2.5rem;--s-12:3rem;--s-16:4rem;--s-20:5rem;--s-24:6rem;--s-32:8rem;
+
+  /* Borders, shadows, glass */
+  --bd:inset 0 0 0 1px var(--c-line);
+  --bd-strong:inset 0 0 0 1px var(--c-line-2);
+  --bd-dark:inset 0 0 0 1px var(--c-white-10);
+  --sh-sm:0 1px 2px rgba(4,3,45,.06);
+  --sh-md:0 0 0 1px rgba(4,3,45,.05),0 .125rem .25rem rgba(4,3,45,.04),0 1rem 2rem -.75rem rgba(4,3,45,.22);
+  --sh-lg:0 3rem 6rem -3rem rgba(4,3,45,.4);
+  /* Hover elevation for cards (homepage review 9 Dec): small lift, soft short shadow — replaces the older 30px/60px hover shadows */
+  --sh-hover:0 1rem 2.5rem -1.75rem rgba(4,3,45,.18);
+  --sh-hover-dark:0 1rem 2.5rem -1.75rem rgba(0,0,0,.45);
+  --lift-hover:-.125rem;
+  --focus:0 0 0 4px rgba(0,148,255,.2);
+  --glass:saturate(1.6) blur(18px);
+
+  /* Motion */
+  --dur-fast:.2s;--dur-base:.3s;--dur-slow:.6s;--dur-reveal:.9s;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+body{font-size:var(--fs-body);line-height:var(--lh-body)}

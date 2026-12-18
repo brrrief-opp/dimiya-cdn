@@ -1,0 +1,270 @@
+/* v2 FAQ + Insights (14 Dec) — built on the v2 DNA: left-aligned compact hero (tag → Display H1 → lead), guide-to-guide lines,
+   the standard switcher, the shared FAQ accordion (.ms-q) and the homepage insight card. */
+.ut-hero{position:relative;isolation:isolate;overflow:hidden;padding:calc(var(--nav-h,4.5rem) + var(--s-20)) 0 var(--s-16);border-bottom:1px solid var(--c-line)}
+.ut-hero-dots{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(4,3,45,.1) 1px,transparent 1.3px) 0 0/16px 16px;
+  -webkit-mask-image:radial-gradient(60% 90% at 85% 0%,#000,transparent 75%);mask-image:radial-gradient(60% 90% at 85% 0%,#000,transparent 75%)}
+.ut-hero::after{content:"";position:absolute;z-index:-1;right:-10%;top:-30%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--svc) 10%,transparent),transparent);pointer-events:none}
+.ut-hero-in{max-width:52rem}
+.ut-title{margin:var(--s-5) 0 var(--s-5)}
+.ut-lead{margin:0;color:var(--c-slate);max-width:40rem}
+.ut-hero .container{position:relative}
+@media (min-width:1200px){.ut-hero{border-bottom:0}.ut-hero::before{content:"";position:absolute;left:calc(50% - var(--frame) / 2);right:calc(50% - var(--frame) / 2);bottom:0;height:1px;background:var(--c-line)}}
+/* search */
+.ut-search{display:flex;align-items:center;gap:.75rem;max-width:40rem;height:3.5rem;margin-top:var(--s-10);padding:0 .5rem 0 1rem;border-radius:var(--r-button);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2),0 1rem 2rem -1.5rem rgba(4,3,45,.25);transition:box-shadow .3s;cursor:text}
+.ut-search:focus-within{box-shadow:inset 0 0 0 1px var(--c-ink),0 0 0 4px color-mix(in srgb,var(--svc) 14%,transparent),0 1rem 2rem -1.5rem rgba(4,3,45,.25)}
+.ut-search-ic{display:grid;color:var(--c-slate)}.ut-search-ic svg{width:1.25rem;height:1.25rem}
+.ut-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:1rem;color:var(--c-ink)}
+.ut-search input::placeholder{color:var(--c-muted)}
+.ut-search input::-webkit-search-cancel-button{display:none}
+.ut-search-count{color:var(--c-muted);white-space:nowrap}
+
+/* FAQ body */
+.ut-faq{padding-top:var(--s-16)}
+.ut-faq-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:var(--s-16);align-items:start}
+.ut-side{position:sticky;top:calc(var(--nav-h,4.5rem) + var(--s-8));display:grid;gap:var(--s-8)}
+.ut-topics{display:grid}
+.ut-topics-h{display:flex;justify-content:space-between;padding-bottom:var(--s-3);border-bottom:1px solid var(--c-line);color:var(--c-muted)}
+.ut-topics-h .t-caption{color:var(--c-muted)}
+.ut-topic{position:relative;display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;align-items:baseline;gap:.5rem;padding:var(--s-4) 0;border-bottom:1px solid var(--c-line);color:var(--c-slate);text-decoration:none;transition:color .3s,opacity .3s}
+.ut-topic::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.ut-topic:hover,.ut-topic.is-active{color:var(--c-ink)}
+.ut-topic.is-active::after{transform:none}
+.ut-topic-c{color:var(--c-muted)}
+.ut-topic-t{font-size:var(--fs-title,1.25rem);line-height:1.35;letter-spacing:-.01em}
+.ut-topic.is-dim{opacity:.35}
+
+.ut-fsec{scroll-margin-top:7rem}
+.ut-fsec + .ut-fsec{margin-top:var(--s-16)}
+.ut-fsec-head{display:flex;align-items:baseline;gap:var(--s-4);margin-bottom:var(--s-4)}
+.ut-fsec-head .t-caption{color:var(--svc-dark)}
+.ut-fsec-head h2{margin:0;color:var(--c-ink)}
+.ut-q summary{grid-template-columns:3rem minmax(0,1fr) 1.5rem}
+.ut-q p{padding-left:calc(3rem + var(--s-4))}
+.ut-hl{background:color-mix(in srgb,var(--svc) 16%,transparent);color:inherit;border-radius:3px;padding:0 .1em}
+.ut-empty{padding:var(--s-8);border-radius:var(--r-lg);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.ut-empty p{margin:0;color:var(--c-slate)}
+@media (max-width:991px){.ut-faq-grid{grid-template-columns:1fr;gap:var(--s-10)}.ut-side{position:static}.ut-topics{display:none}.ut-hero{padding-top:calc(var(--nav-h,4.5rem) + var(--s-12))}}
+/* Insights: featured */
+.ut-feat-sec{padding-bottom:0}
+.ut-feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:var(--r-xl,1rem);overflow:hidden;background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);color:inherit;text-decoration:none;transition:box-shadow .4s,transform .4s}
+.ut-feat:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--c-line-2),0 1.5rem 3rem -2rem rgba(4,3,45,.35)}
+.ut-feat-img{position:relative;min-height:26rem;overflow:hidden}
+.ut-feat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.8,.24,1)}
+.ut-feat:hover .ut-feat-img img{transform:scale(1.05)}
+.ut-feat-img .insights-card-category{position:absolute;left:var(--s-5);top:var(--s-5)}
+.ut-feat-body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4);padding:var(--s-10)}
+.ut-feat-k{color:var(--svc-dark)}
+.ut-feat-t{margin:0;color:var(--c-ink)}
+.ut-feat-x{margin:0;color:var(--c-slate)}
+.ut-feat .insights-card-author{margin-top:auto;padding-top:var(--s-6)}
+
+@media (max-width:991px){.ut-feat{grid-template-columns:1fr}.ut-feat-img{min-height:15rem}.ut-feat-body{padding:var(--s-6)}}
+/* Insights: list */
+.ut-filter{margin:0 0 var(--s-8);flex-wrap:wrap}
+.ut-filter em{margin-left:.5rem;font:normal 500 .6875rem var(--font-mono);opacity:.6}
+.ut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-8) var(--s-6)}
+.ut-grid .insights-item[hidden]{display:none}
+.ut-grid .insights-card{display:flex;flex-direction:column;height:100%}
+@media (max-width:991px){.ut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ut-grid{grid-template-columns:1fr}.ut-filter{overflow-x:auto;flex-wrap:nowrap;max-width:100%}}
+/* hero background: only a soft dot field inside the frame, fading out (no tinted block) */
+.ut-hero::after{display:none}
+.ut-hero-dots{left:calc(50% - var(--frame,100vw) / 2);right:calc(50% - var(--frame,100vw) / 2);
+  -webkit-mask-image:radial-gradient(55% 120% at 100% 0%,#000,transparent 70%);mask-image:radial-gradient(55% 120% at 100% 0%,#000,transparent 70%)}
+.ut-grid .insights-card-author .insights-card-meta{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:991px){.ut-side{order:2}}
+
+/* ======================= Article page (14 Dec) ======================= */
+.ut-post-hero{padding-bottom:var(--s-12)}
+.ut-crumbs{display:flex;align-items:center;gap:.625rem;color:var(--c-muted)}
+.ut-crumbs a{color:var(--c-slate);text-decoration:none}.ut-crumbs a:hover{color:var(--c-ink)}
+.ut-crumbs span{color:var(--svc-dark)}.ut-crumbs i{font-style:normal;opacity:.5}
+.ut-post-title{margin:var(--s-6) 0 var(--s-5);max-width:48rem}
+@media (min-width:992px){.ut-post-title{font-size:var(--h2-fit,var(--fs-h2))}}
+.ut-byline{display:flex;align-items:center;justify-content:space-between;gap:var(--s-6);flex-wrap:wrap;margin-top:var(--s-10);padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.ut-byline .insights-card-author{margin:0;padding:0}
+.ut-share{display:flex;align-items:center;gap:.375rem}
+.ut-share .t-caption{margin-right:.375rem;color:var(--c-muted)}
+.ut-share-b{position:relative;display:grid;place-items:center;width:2.25rem;height:2.25rem;border:0;border-radius:var(--r-button);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-slate);cursor:pointer;transition:color .25s,box-shadow .25s}
+.ut-share-b:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ut-share-b svg{width:1rem;height:1rem}
+.ut-share-tip{position:absolute;bottom:calc(100% + .5rem);left:50%;transform:translate(-50%,.25rem);padding:.3125rem .5rem;border-radius:calc(var(--r-button) - 2px);background:var(--c-ink);color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ut-share-b.is-copied .ut-share-tip{opacity:1;transform:translate(-50%,0)}
+.ut-post{padding-top:var(--s-10)}
+.ut-cover{position:relative;margin:0 0 var(--s-16);border-radius:var(--r-xl,1rem);overflow:hidden;aspect-ratio:21/9;background:var(--c-surface)}
+.ut-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ut-cover .insights-card-category{position:absolute;left:var(--s-6);top:var(--s-6)}
+.ut-post-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:var(--s-16);align-items:start}
+.ut-toc{position:sticky;top:calc(var(--nav-h,4.5rem) + var(--s-8))}
+.ut-toc ol{list-style:none;margin:0;padding:0}
+.ut-toc .ut-topic{grid-template-columns:2.25rem minmax(0,1fr)}
+.ut-toc .ut-topic-t{font-size:1rem;line-height:1.4;letter-spacing:0}
+.ut-toc-bar{height:2px;margin-top:var(--s-5);border-radius:2px;background:var(--c-line);overflow:hidden}
+.ut-toc-bar i{display:block;height:100%;background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .15s linear}
+.ut-toc-pct{color:var(--c-muted)}
+/* article typography: Body L for reading, H3 for section heads, Quote for quotes (Style Guide sizes) */
+.ut-article{max-width:44rem;color:var(--c-ink);font-size:1.125rem;line-height:1.7}
+.ut-article > p{margin:0 0 var(--s-6);color:var(--c-slate)}
+.ut-article .article-lead{font-size:1.25rem;line-height:1.6;color:var(--c-ink)}
+.ut-article h2{scroll-margin-top:7rem;margin:var(--s-12) 0 var(--s-5);font-size:1.5rem;font-weight:400;line-height:1.25;letter-spacing:-.01em;color:var(--c-ink)}
+.ut-article ul{list-style:none;margin:0 0 var(--s-8);padding:0;display:grid;gap:var(--s-3)}
+.ut-article ul li{position:relative;padding-left:1.5rem;color:var(--c-slate)}
+.ut-article ul li::before{content:"";position:absolute;left:.25rem;top:.7em;width:.375rem;height:.375rem;border-radius:50%;background:var(--svc)}
+.ut-article strong{font-weight:500;color:var(--c-ink)}
+.ut-article .article-figure{margin:var(--s-10) 0;padding:var(--s-8);border-radius:var(--r-lg);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.ut-article .maturity{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4);align-items:end;height:15rem}
+.ut-article .maturity-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:.5rem}
+.ut-article .maturity-col span{font:500 .75rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted)}
+.ut-article .maturity-bar{border-radius:var(--r-button) var(--r-button) 2px 2px;background:var(--grad-brand);opacity:var(--o,1)}
+.ut-article .maturity-col b{font-weight:400;font-size:.9375rem;color:var(--c-ink)}
+.ut-article figcaption{margin-top:var(--s-5);font-size:.875rem;line-height:1.5;color:var(--c-slate)}
+.ut-article blockquote{position:relative;margin:var(--s-10) 0;padding:var(--s-8) 0 0;border-top:1px solid var(--c-line);font-size:1.25rem;font-weight:300;line-height:1.5;color:var(--c-ink)}
+.ut-article blockquote::before{content:"“";position:absolute;top:var(--s-4);left:0;font-size:2.25rem;line-height:1;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(-.25rem)}
+.ut-article blockquote{padding-top:calc(var(--s-8) + 1.5rem)}
+.ut-article blockquote cite{display:block;margin-top:var(--s-4);font:500 .75rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--c-muted)}
+.ut-article .takeaways{margin:var(--s-12) 0 0;padding:var(--s-8);border-radius:var(--r-lg);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.ut-article .takeaways-title{margin:0 0 var(--s-4);font:500 .75rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--svc-dark)}
+.ut-article .takeaways ul{margin:0}
+.ut-article .takeaways li{color:var(--c-ink)}
+.ut-author-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s-5);margin-top:var(--s-12);padding-top:var(--s-8);border-top:1px solid var(--c-line)}
+.ut-author-card .t-caption{display:block;color:var(--c-muted)}
+.ut-author-card b{display:block;margin:.25rem 0 .5rem;font-weight:500;font-size:1rem}
+.ut-author-card p{margin:0 0 var(--s-3);color:var(--c-slate)}
+.ut-related .ut-grid{margin-top:var(--s-2)}
+@media (max-width:991px){.ut-post-grid{grid-template-columns:1fr;gap:var(--s-8)}.ut-toc{position:static}.ut-toc ol,.ut-toc .ut-topics-h{display:none}.ut-toc-bar{display:none}.ut-cover{aspect-ratio:16/10;margin-bottom:var(--s-10)}.ut-article{font-size:1.0625rem}}
+.ut-post-title{font-size:var(--fs-h2)}
+@media (min-width:992px){.ut-post-title{font-size:var(--fs-h2)}}
+.ut-article blockquote{border-left:0;padding-left:0;margin-left:0}
+/* FAQ without numbering (14 Dec, comment) */
+.ut-faq .ut-topic{grid-template-columns:minmax(0,1fr) auto}
+.ut-q summary{grid-template-columns:minmax(0,1fr) 1.5rem}
+.ut-q p{padding-left:0}
+/* Topic lists, round 2 (14 Dec, comment): Body M names, no row lines; the selected item is marked by a 2px gradient line
+   on a hairline rail at the left, which slides to the selected topic on click and while scrolling */
+.ut-topics,.ut-toc ol{position:relative}
+.ut-topic{padding:.625rem 0 .625rem var(--s-5);border-bottom:0}
+.ut-topic::after{display:none}
+.ut-topic-t,.ut-toc .ut-topic-t{font-size:1rem;line-height:1.5;letter-spacing:0}
+.ut-topics-h{margin-bottom:var(--s-3)}
+
+.ut-rail-ind{position:absolute;left:-.5px;top:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#FF9A2E,#F44B86 40%,#8463F5 75%,#2F98FF);pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.24,1),height .5s cubic-bezier(.22,.8,.24,1)}
+@media (prefers-reduced-motion:reduce){.ut-rail-ind{transition:none}}
+/* reading progress on the menu's bottom edge (14 Dec, comment) */
+.ut-read{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;opacity:0;transition:opacity .4s}
+@media (min-width:1200px){.ut-read{left:calc(50% - var(--frame) / 2);right:calc(50% - var(--frame) / 2)}}
+.ut-read.is-on{opacity:1}
+.ut-read i{display:block;height:100%;background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%}
+@media (min-width:1200px){.ut-read{left:0;right:0}}
+
+/* 14 Dec: the active-topic marker sits on the left page guide (same place and width as section-tag bars); the extra rail is gone.
+   Below 1200px, where no guides are drawn, the marker is hidden and the active item is shown by its colour. */
+
+.ut-rail-ind{display:none}
+@media (min-width:1200px){.ut-rail-ind{display:block;left:calc(-1 * var(--cpad) - .5px);width:2px}}
+.ut-topic{padding-left:0}
+/* 14 Dec (comment): FAQ "Help centre" tag and the topic marker are blue; topic rows are shorter */
+.ut-hero:has(.ut-search) .kicker{--mark:var(--c-blue);color:var(--c-blue-dark)}
+.ut-hero:has(.ut-search) .kicker-dot{background:var(--c-blue)}
+.ut-rail-ind{background:var(--c-blue);border-radius:1px}
+.ut-topic{padding-top:.3125rem;padding-bottom:.3125rem}
+
+/* 14 Dec (comment): calmer search focus — no coloured halo; a 1px blue edge (the site's focus colour) and a soft neutral lift */
+.ut-search:focus-within{box-shadow:inset 0 0 0 1px var(--c-blue),var(--sh-hover)}
+.ut-search:focus-within .ut-search-ic{color:var(--c-ink)}
+/* 14 Dec (comment): featured card follows the small insight cards — the image is inset by the card padding (--s-3)
+   and rounded on every corner (--r-lg) */
+@media (min-width:992px){.ut-feat-img{margin:var(--s-3) 0 var(--s-3) var(--s-3);border-radius:var(--r-lg)}}
+@media (max-width:991px){.ut-feat-img{margin:var(--s-3) var(--s-3) 0;border-radius:var(--r-lg)}}
+.ut-feat-img{isolation:isolate}
+/* 14 Dec (comment): featured image keeps the small cards' 16:10 proportion */
+.ut-feat-img{min-height:0;aspect-ratio:16/10;align-self:start}
+@media (min-width:992px){.ut-feat-body{padding:var(--s-8) var(--s-10)}}
+/* 14 Dec (comment): the featured card sits as far below the hero line as it sits from the left guide */
+.ut-feat-sec{padding-top:var(--cpad,1.25rem)}
+@media (max-width:991px){.ut-feat-sec{padding-top:1.25rem}}
+/* 14 Dec (comment): featured card hover = the insight-card hover (same lift, --sh-hover shadow, timings and easing) */
+.ut-feat,.js-enabled .ut-feat.reveal{transition:box-shadow var(--dur-base),transform var(--dur-slow) var(--ease)}
+.ut-feat:hover{transform:translateY(var(--lift-hover));box-shadow:inset 0 0 0 1px var(--c-line-2),var(--sh-hover)}
+.ut-feat-img img{transition:transform var(--dur-slow) var(--ease)}
+@media (prefers-reduced-motion:reduce){.ut-feat:hover{transform:none}}
+/* 14 Dec (comment): sort dropdown on the right of the topic switcher. Same shell as the switcher
+   (surface, hairline, button radius, same height); menu = paper card with --sh-md, items in Body S. */
+.ut-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin:0 0 var(--s-8)}
+.ut-bar .ut-filter{margin:0}
+.ut-sort{position:relative;flex:none}
+.ut-sort-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:.5rem;height:calc(.875rem * 1.5 + .8rem + .5rem);padding:0 .875rem 0 .375rem;border-radius:var(--r-button);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);cursor:pointer;font-size:.875rem;color:var(--c-ink);white-space:nowrap;transition:box-shadow var(--dur-base)}
+.ut-sort-btn .t-caption{padding:0 .5rem;color:var(--c-muted)}
+.ut-sort-btn:hover{box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ut-sort-btn:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.ut-sort-chev{width:.625rem;height:.625rem;color:var(--c-slate);transition:transform var(--dur-base) var(--ease)}
+.ut-sort-btn[aria-expanded="true"] .ut-sort-chev{transform:rotate(180deg)}
+.ut-sort-menu{position:absolute;right:0;top:calc(100% + .375rem);z-index:20;min-width:100%;margin:0;padding:.25rem;list-style:none;border-radius:var(--r-lg);background:var(--c-paper);box-shadow:var(--sh-md);transform-origin:top right;animation:utSortIn var(--dur-base) var(--ease)}
+.ut-sort-menu li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .75rem;border-radius:calc(var(--r-lg) - .25rem);font-size:.875rem;color:var(--c-slate);cursor:pointer;white-space:nowrap;outline:0}
+.ut-sort-menu li svg{width:.75rem;height:.75rem;color:var(--c-blue);opacity:0}
+.ut-sort-menu li:hover,.ut-sort-menu li:focus-visible{background:var(--c-surface);color:var(--c-ink)}
+.ut-sort-menu li[aria-selected="true"]{color:var(--c-ink)}
+.ut-sort-menu li[aria-selected="true"] svg{opacity:1}
+@keyframes utSortIn{from{opacity:0;transform:translateY(-.25rem) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ut-sort-menu{animation:none}}
+@media (max-width:767px){.ut-bar{flex-direction:column;align-items:stretch}.ut-sort{align-self:flex-end}}
+.ut-sort-btn{padding:0 .875rem}
+/* 14 Dec (comment): 9 cards at a time; a centred pill "Load more insights" (secondary button, --r-pill) shows the next 9 */
+.ut-more{display:flex;justify-content:center;margin-top:var(--s-12)}
+.ut-more[hidden]{display:none}
+.ut-more-b{border-radius:var(--r-pill);gap:.625rem;padding-left:var(--s-6);padding-right:var(--s-5)}
+.ut-more-n{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .375rem;border-radius:var(--r-pill);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-slate);font-family:var(--font-mono);font-size:.6875rem;line-height:1}
+/* 14 Dec (comment, round 2): "Load more" is a full circle with a hairline ring; on hover the ring turns brand gradient */
+.ut-more-b{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:7.5rem;height:7.5rem;padding:0;border-radius:50%;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2);cursor:pointer;font-size:var(--fs-small);color:var(--c-ink);transition:transform var(--dur-slow) var(--ease),box-shadow var(--dur-base)}
+.ut-more-b::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:var(--grad-brand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--dur-base)}
+.ut-more-b:hover{transform:translateY(var(--lift-hover));box-shadow:inset 0 0 0 1px transparent,var(--sh-hover)}
+.ut-more-b:hover::before{opacity:1}
+.ut-more-b:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ut-more-b:hover{transform:none}}
+/* 14 Dec (comment): article page — Display H1 (style guide H1), byline row spans the full container so the share
+   buttons end on the right edge, cover in the card proportion 16:10, contents list without numbers, percentage or bar */
+.ut-post-hero .ut-hero-in{max-width:none}
+.ut-post-hero .ut-post-title{max-width:60rem;font-size:var(--fs-h1)}
+@media (min-width:992px){.ut-post-hero .ut-post-title{font-size:var(--fs-h1)}}
+.ut-post-hero .ut-lead{max-width:44rem}
+.ut-cover{aspect-ratio:16/10}
+.ut-toc .ut-topic{grid-template-columns:minmax(0,1fr)}
+/* 14 Dec (comment): the line above the byline runs guide to guide, like the hero's bottom line */
+.ut-byline{position:relative;border-top:0}
+.ut-byline::before{content:"";position:absolute;top:0;left:calc(-1 * var(--cpad,1.25rem));right:calc(-1 * var(--cpad,1.25rem));height:1px;background:var(--c-line)}
+@media (max-width:991px){.ut-byline::before{left:-1.25rem;right:-1.25rem}}
+/* 14 Dec (comment): byline row centred between its top line and the hero's bottom line */
+.ut-post-hero{padding-bottom:var(--s-6)}
+.ut-byline{padding-top:var(--s-6)}
+/* 14 Dec: hero dot field (Client Success, Insights, FAQ) — the Enterprise Solutions dot field across the first screen,
+   guide to guide, from the menu to the bottom of the hero; it fades out under the text. No cards or tags on top. */
+.dmy-field{display:none}
+@media (min-width:992px){
+  .dmy-field{display:block;position:absolute;z-index:0;left:calc(50% - var(--frame) / 2);right:calc(50% - var(--frame) / 2);top:var(--nav-h,4.5rem);bottom:0}
+  .dmy-field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .ut-hero:has(.dmy-field) .ut-hero-dots{display:none}
+  .ut-hero:has(.dmy-field) > .container{position:relative;z-index:1}
+}
+@media (min-width:992px){.ut-hero .dmy-field{bottom:1px}}
+/* 15 Dec (user rule): focused fields get an ink outline, not blue */
+.ut-search:focus-within{box-shadow:inset 0 0 0 1px var(--c-ink),var(--sh-hover)}
+
+/* 15 Dec: Insights category pages */
+.ut-cat-hero .ut-crumbs{margin-bottom:var(--s-6)}
+.ut-cat-svc{display:flex;align-items:center;justify-content:space-between;gap:var(--s-6);margin-top:var(--s-12);padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.ut-cat-svc p{margin:0;color:var(--c-slate)}
+a.ut-more-b{text-decoration:none;color:var(--c-ink)}
+a.ut-more-b[hidden]{display:none}
+@media (max-width:767px){.ut-cat-svc{flex-direction:column;align-items:flex-start}}
+.ut-more-b[hidden]{display:none}
+
+/* 15 Dec (comment): Insights on mobile (≤991px) — topics as a dropdown, both dropdowns side by side on the left */
+.ut-topicdd{display:none}
+@media (max-width:991px){
+  .ut-bar:has(.ut-topicdd){flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.5rem}
+  .ut-bar .ut-filter:has(+ .ut-topicdd){display:none}
+  .ut-bar .ut-topicdd{display:block}
+  .ut-bar:has(.ut-topicdd) .ut-sort{align-self:auto;min-width:0}
+  .ut-bar:has(.ut-topicdd) .ut-sort-btn{min-height:2.75rem}
+  .ut-bar:has(.ut-topicdd) .ut-sort-menu{left:0;right:auto;transform-origin:top left;max-width:calc(100vw - 2.5rem)}
+  .ut-bar:has(.ut-topicdd) .ut-sort-menu li{min-height:2.75rem;box-sizing:border-box}
+}

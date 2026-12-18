@@ -1,0 +1,271 @@
+/* v2 service pages (AI, Cloud, Resourcing) — built on v2-ms.css. Each page sets its service colour on :root:
+   --svc (dot, bars, markers), --svc-dark (text on white, AA), --svc-panel (hero panel). */
+body .kicker,body .kicker.kicker-on-dark,.ms-hero-kicker{color:var(--svc-dark);--mark:var(--svc)}
+body .kicker .kicker-dot,.ms-hero-kicker .kicker-dot{background:var(--svc)}
+.ms-hero-panel{background:var(--svc-panel)}
+.ms-bars i{background:color-mix(in srgb,var(--svc) 26%,transparent)}
+.ms-bars i.is-now{background:var(--svc)}
+.msm-eyebrow{color:var(--svc-dark)}
+.ms-eng-list li::before{background:var(--svc)}
+.ms-dot.is-svc{background:var(--svc);box-shadow:0 0 0 .15rem color-mix(in srgb,var(--svc) 20%,transparent)}
+.ms-g-meta{font:500 .75rem/1 var(--font-mono);color:var(--c-slate)}
+
+/* Service cards: one surface, coin icon, popup + silk hover + pointer depth (same component as Cybersecurity) */
+.pg-svc-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--s-5)}
+.pg-svc-grid[data-cols="3"]{--cols:3}.pg-svc-grid[data-cols="6"]{--cols:6}
+.pg-svc{display:flex;flex-direction:column;min-height:22rem;padding:var(--s-6)}
+.pg-svc .ms-svc-top{margin-bottom:var(--s-6)}
+.pg-svc .ms-tag .text-label{white-space:normal}
+.pg-svc h3.t-h4{margin:0;max-width:none;font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty}
+.pg-svc .ms-svc-sum{margin-top:var(--s-3);max-width:40ch;text-wrap:pretty}
+
+.pg-svc.is-wide{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:var(--s-8)}
+.pg-svc.is-wide .ms-svc-top,.pg-svc.is-wide h3,.pg-svc.is-wide .ms-svc-sum{grid-column:1}
+
+.pg-svc.is-wide h3.t-h4{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}
+.pg-svc .ms-svc-silk{height:55%}
+@media (max-width:1199px){.pg-svc-grid{--cols:2!important}.pg-svc-grid > *{grid-column:auto!important}}
+@media (max-width:767px){.pg-svc-grid{--cols:1!important}.pg-svc{min-height:0}.pg-svc.is-wide{display:flex}}
+
+/* Directory (areas of expertise): 4×2 grid between the page guides, role lists */
+.pg-dir{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-inline:calc(-1 * var(--cpad,0px));border-top:1px solid var(--c-line)}
+.pg-dir-cell{padding:var(--s-8) var(--s-6) var(--s-10);border-bottom:1px solid var(--c-line);border-left:1px solid var(--c-line)}
+.pg-dir-cell:nth-child(4n+1){border-left:0;padding-left:var(--cpad,2.25rem)}
+.pg-dir-cell:nth-child(4n){padding-right:var(--cpad,2.25rem)}
+.pg-dir-n{display:block;color:var(--c-muted);margin-bottom:var(--s-4)}
+.pg-dir-cell h3.t-h4{margin:0 0 var(--s-4);font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em;color:var(--c-ink)}
+.pg-dir-cell ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.pg-dir-cell li{position:relative;padding-left:1rem;color:var(--c-slate)}
+.pg-dir-cell li::before{content:"";position:absolute;left:0;top:.6em;width:.375rem;height:.375rem;border-radius:50%;background:var(--svc)}
+.pg-dir-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-6);margin-top:var(--s-8)}
+.pg-dir-foot p{margin:0;color:var(--c-slate)}
+@media (max-width:991px){.pg-dir{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0}.pg-dir-cell,.pg-dir-cell:nth-child(4n+1),.pg-dir-cell:nth-child(4n){padding:var(--s-6) var(--s-5);border-left:0}.pg-dir-cell:nth-child(2n){border-left:1px solid var(--c-line)}}
+@media (max-width:767px){.pg-dir{grid-template-columns:1fr}.pg-dir-cell:nth-child(2n){border-left:0}.pg-dir-foot{flex-direction:column;align-items:flex-start}}
+
+/* Chips grid (industries): 6×2 cells between the page guides */
+.pg-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-inline:calc(-1 * var(--cpad,0px));border-top:1px solid var(--c-line)}
+.pg-chip-cell{display:flex;align-items:center;gap:.75rem;min-height:6.5rem;padding:var(--s-5) var(--s-5);border-bottom:1px solid var(--c-line);border-left:1px solid var(--c-line)}
+.pg-chip-cell:nth-child(6n+1){border-left:0;padding-left:var(--cpad,2.25rem)}
+.pg-chip-cell i{flex:none;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--svc)}
+.pg-chip-cell span{color:var(--c-ink)}
+@media (max-width:991px){.pg-chips{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:0}.pg-chip-cell,.pg-chip-cell:nth-child(6n+1){border-left:0;padding-left:var(--s-5)}.pg-chip-cell:not(:nth-child(3n+1)){border-left:1px solid var(--c-line)}}
+@media (max-width:767px){.pg-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-chip-cell:not(:nth-child(3n+1)){border-left:0}.pg-chip-cell:nth-child(2n){border-left:1px solid var(--c-line)}}
+
+/* Integrations with a single row of five */
+.ms-int-grid.is-one-row .ms-int{border-bottom:1px solid var(--c-line)}
+/* Why: four in a row (as Cybersecurity) */
+@media (min-width:992px){
+  .ms-why-grid.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ms-why-grid.is-4 .ms-why-item{padding:var(--s-8) var(--s-6) var(--s-10);border-left:1px solid var(--c-line)}
+  .ms-why-grid.is-4 .ms-why-item:first-child{padding-left:var(--cpad);border-left:0}
+  .ms-why-grid.is-4 .ms-why-item:last-child{padding-right:var(--cpad)}
+}
+
+/* Service cards: light UI previews instead of 3D icons (comment 13 Dec, all service pages) */
+.pg-svc .ms-svc-sum{margin-bottom:var(--s-6)}
+.pg-svc .pg-vis.ms-vis-svc{height:7.5rem;margin:auto 0 0;padding:0}
+.pg-svc .pg-vis .ms-mini{left:-.25rem;right:auto;top:auto;bottom:0;width:calc(100% + .5rem);padding:.75rem .875rem}
+.pg-svc .pg-vis .ms-mrow{padding:.4375rem 0}
+.pg-svc .pg-vis .ms-mrow b{font-size:.875rem}
+.pg-svc .pg-vis .ms-mrow:has(.pg-prog) b{flex:none}
+.pg-prog{flex:1;height:.375rem;margin:0 .5rem 0 .25rem;border-radius:999px;background:var(--c-line);overflow:hidden}
+.pg-prog i{display:block;height:100%;border-radius:inherit;background:var(--svc)}
+.pg-svc.is-wide .pg-vis{grid-column:2;grid-row:1 / 4;align-self:end;width:20rem;margin:0}
+@media (max-width:767px){.pg-svc.is-wide .pg-vis{width:100%;margin-top:var(--s-6)}}
+.pg-svc.is-wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.pg-svc.is-wide .ms-svc-top{grid-column:1 / -1}
+.pg-svc.is-wide .pg-vis{grid-row:2 / 4;width:auto}
+
+/* Technology ecosystem: tag switcher over the 5-column logo grid (AI Services, wireframe) */
+.pg-eco-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 var(--s-6)}
+.pg-eco-tab{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .875rem;border-radius:var(--r-pill,999px);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.875rem;line-height:1.3;color:var(--c-slate);transition:background var(--dur-fast,.2s),color var(--dur-fast,.2s),box-shadow var(--dur-fast,.2s)}
+.pg-eco-tab:hover{color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.pg-eco-tab.is-active{background:var(--c-ink);color:var(--c-paper);box-shadow:none}
+.pg-eco-tab:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.pg-eco-n{font:500 .75rem/1 var(--font-mono);opacity:.6}
+.pg-eco-stack{display:grid}
+.pg-eco-stack > .pg-eco-panel{grid-area:1/1;transition:opacity var(--dur-base,.3s),transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+.pg-eco-stack > .pg-eco-panel[hidden]{display:grid;opacity:0;transform:translateY(.5rem);visibility:hidden;pointer-events:none}
+.pg-eco-empty{min-height:0}
+@media (prefers-reduced-motion:reduce){.pg-eco-stack > .pg-eco-panel{transition:none}}
+/* Ecosystem switcher v2 (comment 13 Dec): segmented control after the v1 Client Success / Insights switchers —
+   grey track, dark indicator that slides to the active tag, counts in mono */
+.pg-eco-bar{margin:0 0 var(--s-6);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pg-eco-bar::-webkit-scrollbar{display:none}
+.pg-eco-tabs{position:relative;display:inline-flex;flex-wrap:nowrap;gap:.25rem;margin:0;padding:.3125rem;border-radius:calc(var(--r-button,.375rem) + .3125rem);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.pg-eco-tab{position:relative;z-index:1;padding:.625rem 1rem;border-radius:var(--r-button,.375rem);background:transparent;box-shadow:none;font-size:1rem;line-height:1.3;color:var(--c-slate);white-space:nowrap;transition:color var(--dur-base,.3s)}
+.pg-eco-tab:hover{color:var(--c-ink);box-shadow:none}
+.pg-eco-tab.is-active{background:transparent;color:var(--c-paper)}
+.pg-eco-n{font:500 .75rem/1 var(--font-mono);opacity:.55}
+.pg-eco-ind{position:absolute;z-index:0;top:.3125rem;bottom:.3125rem;left:0;width:0;border-radius:var(--r-button,.375rem);background:var(--c-ink);box-shadow:0 .375rem 1rem -.5rem rgba(4,3,45,.5);transition:transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1),width var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+.pg-eco-tabs:not(.is-ready) .pg-eco-tab.is-active{background:var(--c-ink)}
+@media (prefers-reduced-motion:reduce){.pg-eco-ind{transition:none}}
+
+/* ---------- Process timeline, scroll-driven (AI delivery framework, comment 13 Dec): 3 layouts to compare ----------
+   JS sets --p (0→1 scroll progress) and .is-done / .is-current on the steps. */
+
+.pg-tl{--p:0;position:relative}
+.pg-tl-steps{list-style:none;margin:0;padding:0}
+.pg-tl-step h3.t-h4{margin:0;font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em;color:var(--c-ink)}
+.pg-tl-step p{margin:0;color:var(--c-slate)}
+.pg-tl-body{display:flex;flex-direction:column;gap:var(--s-3)}
+
+.pg-tl-node{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2);color:var(--c-muted);transition:background var(--dur-base,.3s),color var(--dur-base,.3s),box-shadow var(--dur-base,.3s),transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+.pg-tl-node b{font:500 .75rem/1 var(--font-mono)}
+.pg-tl-step.is-done .pg-tl-node{background:var(--c-ink);color:var(--c-paper);box-shadow:none}
+.pg-tl-step.is-current .pg-tl-node{transform:scale(1.12);box-shadow:0 0 0 .375rem color-mix(in srgb,var(--svc) 18%,transparent)}
+.pg-tl-rail{position:absolute;background:var(--c-line)}
+.pg-tl-rail i{position:absolute;inset:0;background:var(--grad-brand)}
+.pg-tl-step .pg-tl-body{transition:opacity var(--dur-slow,.6s),transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+
+/* A · Progress line — four columns between the page guides; the line fills with scroll, stages light up in turn */
+.pg-tl[data-v="a"] .pg-tl-pin{position:relative;margin-inline:calc(-1 * var(--cpad,0px));border-bottom:1px solid var(--c-line)}
+.pg-tl[data-v="a"] .pg-tl-rail{left:0;right:0;top:1.25rem;height:2px}
+.pg-tl[data-v="a"] .pg-tl-rail i{transform:scaleX(var(--p));transform-origin:left}
+.pg-tl[data-v="a"] .pg-tl-steps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.pg-tl[data-v="a"] .pg-tl-step{position:relative;padding:0 var(--s-6) var(--s-10);display:flex;flex-direction:column;gap:var(--s-6)}
+.pg-tl[data-v="a"] .pg-tl-step:first-child{padding-left:var(--cpad,2.25rem)}
+.pg-tl[data-v="a"] .pg-tl-step:last-child{padding-right:var(--cpad,2.25rem)}
+.pg-tl[data-v="a"] .pg-tl-step + .pg-tl-step{border-left:1px solid var(--c-line)}
+.pg-tl[data-v="a"] .pg-tl-node{position:relative;z-index:1}
+.pg-tl[data-v="a"] .pg-tl-step:not(.is-done) .pg-tl-body{opacity:.35}
+
+/* B · Pinned steps — the section pins while you scroll: stages listed on a vertical rail at the left,
+   the current stage shown large on a grey panel at the right */
+.pg-tl-label{display:none}
+
+/* C · Vertical — a rail runs down the left; each stage slides in as the line reaches it */
+
+@media (max-width:991px){
+  .pg-tl[data-v] {height:auto}
+  .pg-tl[data-v] .pg-tl-pin{position:relative;top:auto;height:auto;display:block;margin-inline:0;border:0;max-width:none}
+  .pg-tl[data-v] .pg-tl-rail{left:1.25rem;right:auto;top:1.25rem;bottom:1.25rem;width:2px;height:auto}
+  .pg-tl[data-v] .pg-tl-rail i{transform:scaleY(var(--p));transform-origin:top}
+  .pg-tl[data-v] .pg-tl-steps{display:grid;grid-template-columns:none;grid-template-rows:none;gap:var(--s-10);padding:0}
+  .pg-tl[data-v] .pg-tl-step,.pg-tl[data-v] .pg-tl-step:first-child,.pg-tl[data-v] .pg-tl-step:last-child{display:grid;grid-template-columns:2.5rem minmax(0,1fr);column-gap:var(--s-6);padding:0;border:0}
+  .pg-tl[data-v] .pg-tl-node{margin:0}
+  .pg-tl[data-v] .pg-tl-body{position:static;opacity:1!important;transform:none!important;background:none;border:0;padding:0;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){.pg-tl[data-v] .pg-tl-body{opacity:1!important;transform:none!important}}
+
+/* Process timeline — final: A · Progress line (comment 13 Dec). Scroll-linked and smooth: JS eases --p and gives each
+   stage its own 0→1 value (--s), so the line, the node fill and the text all follow the scroll continuously.
+   Nodes use a light version of the brand gradient: gradient ring at rest, gradient fill as the stage is reached. */
+.pg-tl[data-v="a"] .pg-tl-rail i{transform:scaleX(var(--p));transition:none}
+.pg-tl[data-v="a"] .pg-tl-step .pg-tl-body{opacity:calc(.28 + .72 * var(--s,0));transform:translateY(calc((1 - var(--s,0)) * .75rem));transition:none}
+.pg-tl[data-v="a"] .pg-tl-step:not(.is-done) .pg-tl-body{opacity:calc(.28 + .72 * var(--s,0))}
+.pg-tl[data-v="a"] .pg-tl-node{position:relative;isolation:isolate;border:1.5px solid transparent;background:linear-gradient(var(--c-paper),var(--c-paper)) padding-box,var(--grad-brand) border-box;box-shadow:none;color:var(--c-ink);transform:scale(calc(1 + .1 * var(--s,0) * (1 - var(--s,0)) * 4));transition:none}
+.pg-tl[data-v="a"] .pg-tl-node::before{content:"";position:absolute;inset:-1.5px;z-index:-1;border-radius:50%;background:var(--grad-brand);opacity:calc(var(--s,0) * .85)}
+.pg-tl[data-v="a"] .pg-tl-node::after{content:"";position:absolute;inset:-.5rem;z-index:-2;border-radius:50%;background:var(--grad-brand);filter:blur(10px);opacity:calc(var(--s,0) * (1 - var(--s,0)) * 1.4)}
+.pg-tl[data-v="a"] .pg-tl-node b{color:color-mix(in srgb,var(--c-paper) calc(var(--s,0) * 100%),var(--c-ink))}
+.pg-tl[data-v="a"] .pg-tl-step.is-done .pg-tl-node,.pg-tl[data-v="a"] .pg-tl-step.is-current .pg-tl-node{background:linear-gradient(var(--c-paper),var(--c-paper)) padding-box,var(--grad-brand) border-box;box-shadow:none}
+@media (max-width:991px){.pg-tl[data-v] .pg-tl-rail i{transform:scaleY(var(--p))}}
+@media (prefers-reduced-motion:reduce){.pg-tl[data-v="a"] .pg-tl-step{--s:1!important}.pg-tl[data-v="a"] .pg-tl-rail i{transform:none}}
+
+/* Hero without a strip underneath (Technology Resourcing): the first screen is the hero alone, full height,
+   the colour panel runs to the bottom of the screen; content centred like the homepage */
+.ms-hero.is-bare .hero-inner{padding-bottom:0}
+.ms-hero.is-bare .hero-content{padding-bottom:var(--s-8)}
+
+/* Timeline nodes v3 (13 Dec): active = paper circle with a brand-gradient ring and ink numbers; inactive = light grey
+   ring with faded numbers. The stage you are on gets a soft brand halo. Column dividers start at the rail (no lines
+   poking up above it); text fades only (no vertical shift, so headings stay aligned). */
+.pg-tl[data-v="a"] .pg-tl-node{--a:min(1,calc(var(--s,0) * 4));border:0;background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2);transform:scale(calc(1 + .08 * var(--s,0) * (1 - var(--s,0)) * 4))}
+.pg-tl[data-v="a"] .pg-tl-node::before{inset:0;z-index:1;padding:1.5px;background:var(--grad-brand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:var(--a)}
+.pg-tl[data-v="a"] .pg-tl-node::after{display:none}
+.pg-tl[data-v="a"] .pg-tl-node b{position:relative;z-index:2;color:var(--c-ink);opacity:calc(.4 + .6 * var(--a))}
+.pg-tl[data-v="a"] .pg-tl-step.is-done .pg-tl-node,.pg-tl[data-v="a"] .pg-tl-step.is-current .pg-tl-node{background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.pg-tl[data-v="a"] .pg-tl-step .pg-tl-body,.pg-tl[data-v="a"] .pg-tl-step:not(.is-done) .pg-tl-body{opacity:calc(.45 + .55 * var(--s,0));transform:none}
+.pg-tl[data-v="a"] .pg-tl-step + .pg-tl-step{border-left:0}
+.pg-tl[data-v="a"] .pg-tl-step + .pg-tl-step::before{content:"";position:absolute;left:0;top:1.25rem;bottom:0;width:1px;background:var(--c-line)}
+.pg-tl[data-v="a"] .pg-tl-rail{height:1px;top:calc(1.25rem - .5px)}
+.pg-tl[data-v="a"] .pg-tl-rail i{height:2px;top:-.5px}
+@media (max-width:991px){.pg-tl[data-v="a"] .pg-tl-step + .pg-tl-step::before{display:none}.pg-tl[data-v="a"] .pg-tl-rail{width:1px;height:auto}.pg-tl[data-v="a"] .pg-tl-rail i{height:auto;width:2px;left:-.5px;top:0}}
+/* 14 Dec: one switcher style everywhere (Style Guide → Switcher). Ecosystem tabs follow it: compact surface track with a hairline,
+   white selected chip with ink text, a hairline ring and a soft shadow; never a dark chip */
+.pg-eco-tabs{gap:.25rem;padding:.25rem;border-radius:var(--r-button,.375rem);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.pg-eco-tab{padding:.4rem .75rem;border-radius:calc(var(--r-button,.375rem) - 2px);font-size:.875rem;line-height:1.3;color:var(--c-slate)}
+.pg-eco-tab:hover{color:var(--c-ink)}
+.pg-eco-tab.is-active{color:var(--c-ink)}
+.pg-eco-ind{top:.25rem;bottom:.25rem;border-radius:calc(var(--r-button,.375rem) - 2px);background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line),0 .25rem .75rem -.5rem rgba(4,3,45,.25)}
+.pg-eco-tabs:not(.is-ready) .pg-eco-tab.is-active{background:var(--c-paper);box-shadow:0 0 0 1px var(--c-line)}
+.pg-eco-n{font-size:.6875rem;margin-left:.125rem}
+
+/* 14 Dec (user): solution-page H1 in two lines — the solution hero has no right-hand visual, so the text column
+   widens (≥992px) and the H1 is balanced; Display size unchanged. The lead keeps its reading width. */
+@media (min-width:992px){
+  .sol-hero .hero-content{max-width:none}
+  .sol-hero .hero-content h1{max-width:min(100%, 68rem);text-wrap:balance}
+  .sol-hero .hero-content h1 + p,.sol-hero .hero-content .ms-hero-lead{max-width:44rem}
+}
+
+/* ---------- Cross-sell section (sol-split) redesign, 14 Dec — options A/B/C for review ---------- */
+.spx .section-head{align-items:flex-end}
+
+.spx-v{display:none}
+.spx[data-v="a"] .spx-a{display:block}
+.spx-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-10);margin-top:var(--s-8)}
+.spx-foot p{max-width:44rem;margin:0;color:var(--c-slate)}
+.spx-foot .button-text{flex:0 0 auto}
+/* A · sync stage */
+.spx-stage{position:relative;margin:0 calc(-1 * var(--cpad));padding:var(--s-16,4rem) var(--cpad);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);overflow:hidden}
+.spx-field{position:absolute;inset:0}
+.spx-field canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spx-a-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(3rem,8rem) auto minmax(3rem,8rem) minmax(0,1fr);align-items:center}
+.spx-a-grid .sol-app.ms-glass.ms-mini{width:100%;max-width:24rem;justify-self:center;box-shadow:inset 0 0 0 1px var(--c-line),0 1.5rem 3rem -2rem rgba(4,3,45,.3)}
+.spx-wire{position:relative;height:2px;background:var(--c-line-2);overflow:hidden}
+.spx-wire i{position:absolute;top:0;left:-30%;width:30%;height:2px;background:var(--grad-brand);animation:spxFlow 2.4s linear infinite}
+.spx-wire i + i{animation-delay:1.2s}
+.spx-wire.is-rev i{animation-direction:reverse}
+@keyframes spxFlow{to{left:100%}}
+.spx-hub{display:grid;place-items:center;align-content:center;gap:.25rem;width:8.5rem;height:8.5rem;border-radius:50%;background:var(--c-paper);text-align:center;box-shadow:0 0 0 .375rem var(--c-paper),0 1.5rem 3rem -2rem rgba(4,3,45,.3);position:relative}
+.spx-hub::before{content:"";position:absolute;inset:0;border-radius:50%;padding:2px;background:var(--grad-brand);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.spx-hub .t-caption{color:var(--c-blue-dark)}
+.spx-hub b{font-weight:400;font-size:1rem;color:var(--c-ink)}
+
+/* C · record journey */
+
+@media (max-width:991px){
+  .spx .section-head{align-items:flex-start}
+  .spx-a-grid{grid-template-columns:1fr;justify-items:center;gap:0}.spx-wire{width:2px;height:2.5rem}.spx-wire i{left:0;width:2px;height:30%;top:-30%;animation-name:spxFlowV}
+  
+  
+  .spx-foot{flex-direction:column;align-items:flex-start;gap:var(--s-5)}
+  .spx-stage{margin:0;padding:var(--s-8) 0}
+}
+@keyframes spxFlowV{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.spx-wire i{animation:none}}
+
+/* ---------- How DIMIYA supports you (sup): option B · Rows ---------- */
+.sup .section-head{align-items:flex-end}
+.sup-n{color:var(--c-muted)}
+.sup-d{margin:0;color:var(--c-slate)}
+.sup-list{list-style:none;margin:0;padding:0;display:grid;gap:.375rem}
+.sup-list li{position:relative;padding-left:1rem;font-size:.875rem;line-height:1.4;color:var(--c-slate)}
+.sup-list li::before{content:"";position:absolute;left:0;top:.55em;width:.375rem;height:.375rem;border-radius:50%;background:var(--svc)}
+.sup-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s-6);margin-top:var(--s-8)}
+.sup-foot p{margin:0;color:var(--c-slate)}
+/* rows: number · title · description, gradient line on hover */
+.sup-b{display:grid;margin:0 calc(-1 * var(--cpad));border-top:1px solid var(--c-line)}
+.sup-row{position:relative;display:grid;grid-template-columns:4rem minmax(0,.9fr) minmax(0,1.3fr);align-items:start;gap:var(--s-6);padding:var(--s-8) var(--cpad);border-bottom:1px solid var(--c-line)}
+.sup-row::after{content:"";position:absolute;left:var(--cpad);right:var(--cpad);bottom:-1px;height:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-slow) var(--ease)}
+.sup-row:hover::after{transform:none}
+.sup-row .sup-n{padding-top:.3rem}
+.sup-row h3{margin:0;color:var(--c-ink)}
+.sup-row-r{display:flex;flex-direction:column;gap:var(--s-4)}
+.sup-row-r .sup-d{font-size:1rem}
+.sup-list.is-chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.sup-list.is-chips li{padding:.375rem .75rem;border-radius:var(--r-button);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-ink)}
+.sup-list.is-chips li::before{display:none}
+@media (max-width:991px){
+  .sup .section-head{align-items:flex-start}
+  .sup-b{margin:0}.sup-row{grid-template-columns:3rem 1fr;padding:var(--s-6) 0}.sup-row-r{grid-column:2}.sup-row::after{left:0;right:0}
+  .sup-foot{flex-direction:column;align-items:flex-start}
+}
+
+/* 15 Dec (comment): phones — in the wide solution cards the illustration collapsed to 0px and slid off to the right
+   (a later "width:auto" beat the mobile width). Up to 991px it takes the full card width under the text. */
+@media (max-width:991px){
+  .pg-svc.is-wide{display:flex;flex-direction:column}
+  .pg-svc.is-wide .pg-vis,.pg-svc.is-wide .pg-vis.ms-vis-svc{width:100%;align-self:stretch;margin-top:auto;padding-top:var(--s-6)}
+}

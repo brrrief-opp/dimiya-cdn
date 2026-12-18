@@ -1,0 +1,824 @@
+/* ===== v2 · Managed Services page (built on the v2 homepage DNA, see claude/website-dna.md) ===== */
+:root{--ms-green-1:#E9F8F2;--ms-green-2:#BFF0DC;--ms-green-3:#5FD3A8;--ms-teal:#6FD6E0;--ms-sky:#6CB8FF}
+
+/* ---------- Hero: homepage layout left, service-gradient panel right ---------- */
+.ms-hero .hero-inner{position:relative}
+.ms-hero .hero-content{position:relative;z-index:1;max-width:min(50rem,calc(60% - 3rem))}
+.ms-hero-kicker{--mark:var(--c-green);margin-bottom:var(--s-6)}
+.ms-hero-kicker .kicker-dot{background:var(--c-green)}
+.ms-hero-panel{position:absolute;z-index:0;top:var(--nav-h);bottom:0;right:0;width:40%;overflow:hidden;
+  background:linear-gradient(172deg,#EEFAF5 0%,#C6F1DF 26%,#8FE3C3 48%,#5FD3A8 66%,#55CBC4 82%,#7CC0FF 100%)}
+.ms-hero-panel::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 1px 0 0 rgba(4,3,45,.06)}
+
+@keyframes msDrift{from{transform:translate(-4%,-2%) scaleY(.96)}to{transform:translate(4%,2%) scaleY(1.05)}}
+
+/* glass: frosted white over the gradient */
+.ms-glass{position:absolute;border-radius:1rem;padding:.875rem 1rem;color:var(--c-ink);font-size:var(--fs-body-s,.875rem);line-height:1.35;
+  background:linear-gradient(140deg,rgba(255,255,255,.66),rgba(255,255,255,.34));
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.72),inset 0 1px 0 rgba(255,255,255,.95),0 1.5rem 3rem -1.25rem rgba(6,70,52,.38);
+  transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+.ms-hero-panel .ms-glass{animation:msFloat 8s ease-in-out infinite}
+.ms-hero-panel .ms-glass:nth-of-type(2){animation-delay:-2s}
+.ms-hero-panel .ms-glass:nth-of-type(3){animation-delay:-4s}
+.ms-hero-panel .ms-glass:nth-of-type(4){animation-delay:-6s}
+@keyframes msFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-.375rem)}}
+.ms-g-desk{left:8%;right:8%;top:11%}
+.ms-g-resp{left:8%;top:52%;width:50%}
+.ms-g-patch{right:8%;top:60%;width:46%}
+.ms-g-p1{left:8%;bottom:7%}
+
+.ms-g-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.5rem}
+.ms-g-title{font-weight:var(--fw-medium,500)}
+.ms-g-meta,.ms-g-label{font:500 .6875rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-slate)}
+.ms-g-label{display:block}
+.ms-g-num{display:block;margin-top:.25rem;font-size:1.5rem;font-weight:300;letter-spacing:-.02em;line-height:1.15}
+.ms-g-num em{font-style:normal;font-size:.75rem;font-weight:500;color:var(--c-green-dark);letter-spacing:0;margin-left:.25rem}
+.ms-live{display:inline-flex;align-items:center;gap:.4rem;font:500 .6875rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-green-dark)}
+.ms-dot{flex:none;display:inline-block;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--c-green);box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-green) 20%,transparent)}
+.ms-live .ms-dot{animation:msPulse 1.8s ease-in-out infinite}
+@keyframes msPulse{50%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--c-green) 0%,transparent)}}
+.ms-dot.is-blue{background:var(--c-blue);box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-blue) 20%,transparent)}
+.ms-dot.is-violet{background:var(--c-violet);box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-violet) 20%,transparent)}
+
+.ms-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .85rem;border-radius:.75rem;white-space:nowrap;font-weight:var(--fw-medium,500)}
+
+.ms-q-row{display:grid;grid-template-columns:1.75rem minmax(0,1fr) auto;align-items:center;gap:.625rem;padding:.5rem 0;border-top:1px solid rgba(4,3,45,.07)}
+.ms-q-av{width:1.75rem;height:1.75rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);font:500 .625rem var(--font-mono);color:var(--c-slate);box-shadow:inset 0 0 0 1px rgba(4,3,45,.06)}
+.ms-q-txt{display:grid;min-width:0}
+.ms-q-txt b{font-weight:var(--fw-medium,500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-q-txt span{font-size:.75rem;color:var(--c-slate)}
+.ms-pill{display:inline-block;padding:.22rem .45rem;border-radius:.375rem;font:500 .625rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:rgba(255,255,255,.7);color:var(--c-slate)}
+.ms-pill.is-ok{background:var(--c-green-tint);color:var(--c-green-dark)}
+.ms-pill.is-p1{background:#FBE7E8;color:var(--c-red)}
+.ms-pill.is-prog{background:var(--c-blue-tint);color:var(--c-blue-dark)}
+.ms-spark{display:block;width:100%;height:2.125rem;margin-top:.5rem}
+.ms-bars{display:flex;align-items:flex-end;gap:3px;height:2.25rem;margin-top:.5rem}
+.ms-bars i{flex:1;height:var(--h);border-radius:2px;background:color-mix(in srgb,var(--c-green-dark) 26%,transparent)}
+.ms-bars i.is-now{background:var(--c-green)}
+
+/* ---------- Shared card + visual stage ---------- */
+.ms-card{position:relative;border-radius:var(--r-xl);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);padding:var(--s-5) var(--s-5) var(--s-8)}
+.ms-card h3{margin:0;color:var(--c-ink)}
+.ms-card p{margin:var(--s-3) 0 0;color:var(--c-slate)}
+.ms-vis{position:relative;overflow:hidden;border-radius:var(--r-lg);display:grid;place-items:center;margin-bottom:var(--s-6)}
+.ms-vis::before{content:"";position:absolute;left:-20%;right:-20%;top:46%;height:42%;border-radius:50%;filter:blur(22px);opacity:.75;transform:rotate(-10deg);
+  background:linear-gradient(90deg,var(--ms-green-3),var(--ms-teal) 45%,var(--ms-sky));animation:msDrift 16s ease-in-out infinite alternate}
+
+.ms-vis .ms-glass{position:relative;width:86%}
+
+/* ---------- Outcomes ---------- */
+
+.ms-logo{width:1.5rem;height:1.5rem;border-radius:.4rem;display:grid;place-items:center;background:var(--b,var(--c-ink));color:#fff;font:500 .5625rem/1 var(--font-mono);letter-spacing:.02em}
+.ms-st{font:500 .625rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-green-dark)}
+
+/* ---------- Services (2 × 2) ---------- */
+.ms-svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5)}
+.ms-svc{padding:var(--s-8) var(--s-8) var(--s-8)}
+.ms-tag{margin-bottom:var(--s-5)}
+.ms-svc h3{max-width:30ch}
+
+.ms-vis-svc{height:21rem;margin:var(--s-8) 0 var(--s-6);
+  background:linear-gradient(165deg,color-mix(in oklab,var(--dot) 5%,#fff) 0%,color-mix(in oklab,var(--dot) 22%,#fff) 55%,color-mix(in oklab,var(--dot) 14%,#EAF2FF) 100%)}
+.ms-vis-svc::before{background:linear-gradient(90deg,color-mix(in oklab,var(--dot) 70%,#fff),var(--dot) 50%,color-mix(in oklab,var(--dot) 55%,#6CB8FF));opacity:.5}
+.ms-vis-svc .ms-glass{position:absolute;left:7%;right:7%;top:8%;width:auto}
+.ms-vis-svc .ms-chip{left:auto;right:7%;top:auto;bottom:7%}
+
+.ms-ring{flex:none;width:5.5rem;height:5.5rem}
+.ms-ring text{font:300 15px var(--font-sans);fill:var(--c-ink)}
+
+.ms-steps{list-style:none;margin:.25rem 0 .75rem;padding:0;display:grid;gap:.5rem}
+.ms-steps li{display:flex;align-items:center;gap:.6rem}
+.ms-steps li::before{content:"";flex:none;width:1.125rem;height:1.125rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-line-2);background:rgba(255,255,255,.6)}
+.ms-steps li.is-done::before{box-shadow:none;background:var(--c-green-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2 4.2 7.3 8 2.8' fill='none' stroke='%23087D59' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/.6rem no-repeat}
+.ms-steps li.is-now{font-weight:var(--fw-medium,500)}
+.ms-steps li.is-now::before{box-shadow:inset 0 0 0 4px var(--c-blue);background:#fff;animation:msPulseB 1.8s ease-in-out infinite}
+@keyframes msPulseB{50%{box-shadow:inset 0 0 0 4px var(--c-blue),0 0 0 .3rem color-mix(in srgb,var(--c-blue) 18%,transparent)}}
+
+/* ---------- Integrations ---------- */
+.ms-int-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--c-line);border-left:1px solid var(--c-line)}
+.ms-int{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-3);padding:var(--s-8) var(--s-3);border-right:1px solid var(--c-line);border-bottom:1px solid var(--c-line);text-align:center;color:var(--c-ink);text-decoration:none}
+.ms-int::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base,.4s) var(--ease,ease)}
+.ms-int:hover::after{transform:scaleX(1)}
+.ms-logo-lg{width:2.5rem;height:2.5rem;border-radius:.625rem;font-size:.75rem}
+
+/* ---------- Engagement models ---------- */
+
+.ms-coin{display:block;width:5.5rem;height:5.5rem;margin:0 0 var(--s-6) -.5rem}
+
+/* ---------- Why DIMIYA ---------- */
+.ms-why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--c-line)}
+.ms-why-item{padding:var(--s-8) var(--s-8) var(--s-10) 0;border-bottom:1px solid var(--c-line)}
+.ms-why-item:not(:nth-child(3n+1)){padding-left:var(--s-8);border-left:1px solid var(--c-line)}
+.ms-why-item .ms-coin{width:4.75rem;height:4.75rem;margin:0 0 var(--s-6) -.5rem}
+.ms-why-item h3{margin:0}
+.ms-why-item p{margin:var(--s-3) 0 0;color:var(--c-slate);max-width:34ch}
+
+/* ---------- FAQ ---------- */
+.ms-faq-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s-16);align-items:start}
+.ms-faq-head{position:sticky;top:calc(var(--nav-h) + var(--s-8));display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-5)}
+/* FAQ heading = standard H2 (same fitted size as every section heading) */
+@media (min-width:992px){.ms-faq-h{font-size:var(--h2-fit)}}
+.ms-faq-head .button{margin-top:var(--s-4)}
+.ms-faq-list{border-top:1px solid var(--c-line)}
+.ms-q{position:relative;border-bottom:1px solid var(--c-line)}
+.ms-q::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad-brand);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base,.4s) var(--ease,ease)}
+.ms-q:hover::after,.ms-q[open]::after{transform:scaleX(1)}
+.ms-q summary{display:grid;grid-template-columns:2.5rem minmax(0,1fr) 1.5rem;align-items:baseline;gap:var(--s-4);padding:var(--s-6) 0;cursor:pointer;list-style:none;color:var(--c-ink)}
+.ms-q summary::-webkit-details-marker{display:none}
+.ms-q summary .t-caption{color:var(--c-muted)}
+.ms-q summary i{position:relative;align-self:center;width:1rem;height:1rem;justify-self:end}
+.ms-q summary i::before,.ms-q summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--c-ink);transition:transform var(--dur-base,.4s) var(--ease,ease)}
+.ms-q summary i::after{transform:rotate(90deg)}
+.ms-q[open] summary i::after{transform:rotate(0)}
+.ms-q p{margin:0;padding:0 2.5rem var(--s-6) calc(2.5rem + var(--s-4));color:var(--c-slate)}
+.ms-q summary:focus-visible{outline:2px solid var(--c-blue);outline-offset:4px}
+
+/* ---------- Related capabilities (homepage service cards) ---------- */
+.ms-related .services-card,.ms-related .services-card-full-tablet{grid-column:span 4}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1199px){
+  .ms-int-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  
+}
+@media (max-width:991px){
+  .ms-hero{min-height:0}
+  .ms-hero .hero-inner{flex-direction:column;align-items:flex-start;padding-top:calc(var(--nav-h,4.5rem) + var(--s-12));padding-bottom:var(--s-12)}
+  .ms-hero .hero-content{max-width:none}
+  .ms-hero-panel{position:relative;top:auto;right:auto;bottom:auto;width:auto;align-self:stretch;height:28rem;margin:var(--s-12) calc(-1 * var(--cpad, 1.5rem)) 0}
+  
+  .ms-svc-grid{grid-template-columns:1fr}
+  .ms-why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ms-why-item,.ms-why-item:not(:nth-child(3n+1)){padding:var(--s-8) var(--s-6) var(--s-8) 0;border-left:0}
+  .ms-why-item:nth-child(2n){padding-left:var(--s-6);border-left:1px solid var(--c-line)}
+  .ms-faq-grid{grid-template-columns:1fr;gap:var(--s-10)}
+  .ms-faq-head{position:static}
+  .ms-related .services-card,.ms-related .services-card-full-tablet{grid-column:1 / -1}
+}
+@media (max-width:767px){
+  .ms-why-grid{grid-template-columns:1fr}
+  .ms-why-item:nth-child(2n){padding-left:0;border-left:0}
+  .ms-int-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ms-vis-svc{height:19rem}
+  .ms-hero-panel{height:32rem}
+  .ms-g-desk{top:6%;left:6%;right:6%}
+  .ms-g-resp{top:55%;left:6%;width:54%}
+  .ms-g-patch{top:62%;right:6%;width:50%}
+  .ms-g-p1{left:6%;bottom:5%}
+  .ms-q p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ms-hero-panel .ms-glass,.ms-vis::before,.ms-live .ms-dot,.ms-steps li.is-now::before{animation:none}
+}
+
+/* ---------- Client logos under the hero: 2 rows × 5, as in v1 (comment 12 Dec) ---------- */
+.mshl{position:relative;z-index:1;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);background:var(--c-paper)}
+.mshl-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-left:1px solid var(--c-line);margin-inline:calc(-1 * var(--cpad,0px))}
+.mshl-cell{position:relative;display:grid;place-items:center;height:7.25rem;border-right:1px solid var(--c-line);text-decoration:none;transition:background var(--dur-base,.4s)}
+.mshl-cell:nth-child(-n+5)::after{content:"";position:absolute;left:0;right:-1px;bottom:0;height:1px;background:var(--c-line)}
+.mshl-cell img{height:2.125rem;width:auto;max-width:66%;filter:grayscale(1) brightness(.15);opacity:.85;transition:opacity var(--dur-base,.4s),transform var(--dur-base,.4s) var(--ease,ease)}
+.mshl-up{position:absolute;top:.75rem;right:.75rem;color:var(--c-ink);transition:color var(--dur-fast,.2s),transform var(--dur-base,.4s) var(--ease,ease)}
+.mshl-up svg{width:.6875rem;height:.6875rem;display:block}
+.mshl-cell.is-link:hover{background:var(--c-surface)}
+.mshl-cell.is-link:hover .mshl-up{transform:translate(2px,-2px)}
+.mshl-cell.is-link:focus-visible{outline:2px solid var(--c-blue);outline-offset:-2px}
+.ms-hero .hero-inner{padding-bottom:0}
+@media (max-width:767px){
+  .mshl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mshl-cell{height:5.5rem;border-bottom:1px solid var(--c-line)}
+  .mshl-cell:nth-child(-n+5)::after{display:none}
+}
+
+/* Service pages: every main section tag takes the service colour (comment 12 Dec).
+   Text in green-dark (#087D59, AA on white); guide-line bar and dot in green. */
+body .kicker,body .kicker.kicker-on-dark{color:var(--c-green-dark);--mark:var(--c-green)}
+body .kicker .kicker-dot{background:var(--c-green)}
+
+/* UI cards like the homepage service visuals (comment 12 Dec): white, not frosted.
+   Main cards solid white; the small secondary cards and chips slightly translucent. */
+.ms-glass{background:rgba(255,255,255,.96);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1px 0 #fff,0 1.5rem 3.125rem -1.625rem rgba(4,3,45,.32),0 .125rem .375rem rgba(4,3,45,.05)}
+.ms-g-resp,.ms-g-patch,.ms-chip{background:rgba(255,255,255,.84)}
+.ms-q-row{border-top-color:var(--c-line)}
+.ms-q-av{background:var(--c-surface);box-shadow:none}
+
+.ms-pill{background:var(--c-surface)}
+.ms-steps li::before{background:#fff}
+
+/* Logo grid hover (comment 12 Dec): logo eases up and shrinks a touch, "Read the case" appears under it. */
+.mshl-cell img{transition:transform .5s cubic-bezier(.22,.8,.24,1),opacity .4s ease}
+.mshl-cell.is-link::before{content:"Read the case";position:absolute;left:0;right:0;top:50%;text-align:center;
+  font:500 var(--fs-caption)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-slate);
+  opacity:0;transform:translateY(1.35rem);transition:opacity .35s ease,transform .5s cubic-bezier(.22,.8,.24,1);pointer-events:none}
+.mshl-cell.is-link:hover img,.mshl-cell.is-link:focus-visible img{transform:translateY(-.55rem) scale(.9);opacity:1}
+.mshl-cell.is-link:hover::before,.mshl-cell.is-link:focus-visible::before{opacity:1;transform:translateY(.95rem)}
+@media (prefers-reduced-motion:reduce){.mshl-cell img,.mshl-cell.is-link::before{transition:opacity .2s}}
+
+/* Hero panel figure (comment 12 Dec): the homepage ribbon bundle, recoloured green, kept inside the panel */
+.ms-hero-panel{background:linear-gradient(172deg,#F4FCF8 0%,#E3F7EE 45%,#D6F1EE 75%,#D8EBFB 100%)}
+.ms-ribbons{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ms-hero-panel{background:#EAFBF3}
+
+/* ---------- Outcomes · variant B: grey band, white horizontal cards with a coin icon, slider ---------- */
+
+.ms-outb{background:var(--c-surface)}
+.ms-ob-nav{display:flex;gap:.5rem;flex:none}
+.ms-ob-btn{width:2.25rem;height:2.25rem;display:grid;place-items:center;border:0;border-radius:var(--r-button,.625rem);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-ink);cursor:pointer;transition:box-shadow var(--dur-fast,.2s),opacity var(--dur-fast,.2s)}
+.ms-ob-btn svg{width:.875rem;height:.875rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ms-ob-btn:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--c-line-2)}
+.ms-ob-btn:disabled{opacity:.4;cursor:default}
+.ms-ob-btn:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.ms-ob-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(26rem,calc((100% - 2 * var(--s-5)) / 2.6));column-gap:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+.ms-ob-track::-webkit-scrollbar{display:none}
+.ms-ob-track:focus-visible{outline:2px solid var(--c-blue);outline-offset:4px}
+.ms-ob-card{scroll-snap-align:start;display:grid;grid-template-columns:9.5rem minmax(0,1fr);min-height:9.5rem;border-radius:var(--r-lg);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);overflow:hidden}
+.ms-ob-ic{display:grid;place-items:center;background:linear-gradient(160deg,#F2FBF7 0%,#DDF5EA 60%,#D6ECF8 100%)}
+.ms-ob-ic .ms-coin{width:6rem;height:6rem;margin:0}
+.ms-ob-tx{display:flex;flex-direction:column;justify-content:center;gap:var(--s-2);padding:var(--s-5) var(--s-6)}
+.ms-ob-tx h3{margin:0;color:var(--c-ink)}
+.ms-ob-tx p{margin:0;color:var(--c-slate)}
+@media (max-width:767px){
+  .ms-ob-head{flex-direction:column;align-items:flex-start}
+  .ms-ob-track{grid-auto-columns:86%}
+  .ms-ob-card{grid-template-columns:6.5rem minmax(0,1fr)}
+  .ms-ob-ic .ms-coin{width:4.5rem;height:4.5rem}
+  
+}
+
+/* Outcomes options (12 Dec): grey or white band, standard or wide cards; icon squares neutral */
+.ms-outb[data-bg="white"]{background:var(--c-paper)}
+.ms-outb[data-bg="white"] .ms-ob-card{background:var(--c-card)}
+.ms-ob-ic{background:var(--c-surface)}
+
+/* Outcomes slider is clipped by the right guide line (frame edge), not by the content padding */
+.ms-ob-track{margin-right:calc(-1 * var(--cpad));padding-right:0}
+@media (max-width:991px){.ms-ob-track{margin-right:calc(-1 * var(--cpad, 1.5rem))}}
+
+/* Outcomes final (12 Dec): white band, standard cards with icon; the icon field is white like the section */
+.ms-outb[data-bg="white"] .ms-ob-ic{background:var(--c-paper)}
+.ms-ob-card{position:relative}
+.ms-ob-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--c-line);pointer-events:none}
+
+/* "White field" option (12 Dec): the icon field sits inside the card with a .875rem (14px) inset
+   top / left / bottom, and its radius follows the card's (card radius − inset). */
+.ms-outb[data-card="split"] .ms-ob-ic{margin:.875rem 0 .875rem .875rem;border-radius:max(.25rem,calc(var(--r-lg) - .875rem));background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line)}
+.ms-outb[data-card="split"] .ms-ob-card{grid-template-columns:10.375rem minmax(0,1fr)}
+/* revised: half the inset (7px), stronger radius (8px), no outline on the white field */
+.ms-outb[data-card="split"] .ms-ob-ic{margin:.4375rem 0 .4375rem .4375rem;border-radius:.5rem;box-shadow:none}
+.ms-outb[data-card="split"] .ms-ob-card{grid-template-columns:9.9375rem minmax(0,1fr)}
+/* icons +30% in the white-field cards (6rem → 7.8rem) */
+.ms-outb[data-card="split"] .ms-ob-ic .ms-coin{width:7.8rem;height:7.8rem}
+/* At the end of the slider the last card stops on the content edge (inside the guide line), like the left side */
+.ms-ob-track{padding-right:var(--cpad);scroll-padding-inline-end:var(--cpad)}
+.ms-ob-card:last-child{scroll-snap-align:end}
+
+/* Style-guide audit (13 Dec): card headings use the exact H3 / H4 styles */
+.ms-svc h3.t-h3{font-size:1.5rem;font-weight:var(--fw-regular,400);line-height:1.25;letter-spacing:-.02em}
+.ms-ob-tx h3.t-h4,.ms-why-item h3.t-h4{font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em}
+
+/* ---------- Services cards: clickable, open the service popup (v1 behaviour) ---------- */
+.ms-svc{cursor:pointer}
+.ms-svc:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px}
+.ms-svc-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-5)}
+.ms-svc-top .ms-tag{margin-bottom:0}
+/* v1 "expand" icon: tells the card opens a popup */
+.ms-svc-expand{flex:none;width:2.125rem;height:2.125rem;display:grid;place-items:center;border-radius:var(--r-button);background:var(--c-paper);color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-line);transition:background var(--dur-base,.4s),color var(--dur-base,.4s),box-shadow var(--dur-base,.4s)}
+.ms-svc-expand svg{width:.75rem;height:.75rem}
+.ms-svc:hover .ms-svc-expand,.ms-svc:focus-visible .ms-svc-expand{background:var(--c-ink);color:var(--c-paper);box-shadow:none}
+.ms-svc-sum{margin:var(--s-3) 0 0;color:var(--c-slate);max-width:44ch}
+/* softer stage behind the UI: near-white with a faint service tint */
+.ms-vis-svc{margin-bottom:0;background:linear-gradient(165deg,#fff 0%,color-mix(in oklab,var(--dot) 6%,#fff) 60%,color-mix(in oklab,var(--dot) 4%,var(--c-surface)) 100%)}
+.ms-vis-svc::before{opacity:.18;filter:blur(30px)}
+
+/* ---------- Service popup — v1 layout, v2 style-guide styles ---------- */
+html.msm-lock{overflow:hidden}
+.msm{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:var(--s-8);visibility:hidden;pointer-events:none;transition:visibility 0s linear .6s}
+.msm.is-open{visibility:visible;pointer-events:auto;transition:none}
+.msm-backdrop{position:absolute;inset:0;background:rgba(4,3,45,.48);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease}
+.msm.is-open .msm-backdrop{opacity:1}
+.msm-dialog{position:relative;width:min(60rem,100%);max-height:min(92vh,62rem);display:flex;flex-direction:column;border-radius:var(--r-xl);background:var(--c-paper);overflow:hidden;box-shadow:0 0 0 1px rgba(4,3,45,.06),0 3rem 6rem -2rem rgba(4,3,45,.45);opacity:0;transform:translateY(1.5rem) scale(.985);transition:opacity var(--dur-base,.3s),transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+.msm.is-open .msm-dialog{opacity:1;transform:none}
+.msm-dialog:focus{outline:none}
+.msm-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);padding:var(--s-4) var(--s-5) var(--s-4) var(--s-8);border-bottom:1px solid var(--c-line)}
+.msm .t-caption{font:500 var(--fs-caption)/1.5 var(--font-mono);letter-spacing:var(--ls-label,.08em);text-transform:uppercase}
+.msm-crumb{display:inline-flex;align-items:center;gap:.8125rem;color:var(--c-slate)}
+.msm-crumb i{width:.4375rem;height:.4375rem;border-radius:50%;background:var(--dot,var(--c-green));box-shadow:0 0 0 .25rem color-mix(in srgb,var(--dot,var(--c-green)) 15%,transparent)}
+.msm-tools{display:flex;align-items:center;gap:.375rem}
+.msm-count{color:var(--c-muted);margin-right:.375rem}
+.msm-btn{all:unset;box-sizing:border-box;cursor:pointer;width:2.25rem;height:2.25rem;border-radius:var(--r-button);display:grid;place-items:center;color:var(--c-ink);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);transition:background .2s,color .2s,box-shadow .2s}
+.msm-btn:hover{background:var(--c-ink);color:var(--c-paper);box-shadow:none}
+.msm-btn:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.msm-btn svg{width:.75rem;height:.75rem}
+.msm-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:var(--s-8)}
+.msm-body > section,.msm-swap > section{min-width:0}
+.msm-swap{transition:opacity var(--dur-fast,.2s),transform var(--dur-base,.3s) cubic-bezier(.2,.8,.2,1)}
+.msm-swap.is-swapping{opacity:0;transform:translateY(.5rem)}
+.msm-intro{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s-6);padding:var(--s-8);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.msm-intro::before{content:"";position:absolute;z-index:-1;left:-6rem;top:-8rem;width:24rem;height:20rem;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--dot,var(--c-green)) 14%,transparent),transparent)}
+.msm-intro-l{display:flex;flex-direction:column;gap:var(--s-4);align-items:flex-start}
+.msm-eyebrow{color:var(--c-green-dark)}
+.msm-title{margin:0;color:var(--c-ink);max-width:16ch}
+.msm-sum{margin:0;color:var(--c-slate);max-width:28rem}
+.msm-intro-l .button{margin-top:var(--s-2)}
+.msm-incl{align-self:start;padding:var(--s-5) var(--s-6);border-radius:var(--r-xl);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line)}
+.msm-h{margin:0 0 var(--s-4);color:var(--c-slate)}
+.msm-incl ul{margin:0;padding:0;list-style:none;display:grid;gap:.625rem}
+.msm-incl li{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:.625rem;align-items:start;color:var(--c-ink)}
+.msm-incl li i{width:1.25rem;height:1.25rem;margin-top:.0625rem;border-radius:50%;display:grid;place-items:center;background:var(--c-ink);color:var(--c-paper)}
+.msm-incl li i svg{width:.625rem;height:.625rem}
+.msm-media-ph{aspect-ratio:16/9;border-radius:var(--r-xl);display:grid;place-items:center;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-muted)}
+.msm-outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.msm-out{padding:var(--s-5);border-radius:var(--r-xl);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-line)}
+.msm-out h4{margin:0;font-weight:var(--fw-medium,500);color:var(--c-ink)}
+.msm-out p{margin:.375rem 0 0;color:var(--c-slate)}
+.msm-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--c-line);border-left:1px solid var(--c-line)}
+.msm-tags .ms-int{padding:var(--s-6) var(--s-3)}
+.msm-tags .ms-int::after{display:none}
+.msm-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-6);padding:var(--s-5) var(--s-8);border-top:1px solid var(--c-line);background:var(--c-surface)}
+.msm-foot h4{margin:0;font-weight:var(--fw-medium,500);color:var(--c-ink)}
+.msm-foot p{margin:.25rem 0 0;color:var(--c-slate)}
+.msm-foot .button{flex:none}
+.msm-foot .button svg.wa{width:1rem;height:1rem;margin-right:.5rem}
+@media (max-width:767px){
+  .msm{padding:0;place-items:end center}
+  .msm-dialog{max-height:94vh;border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .msm-head{padding:var(--s-4) var(--s-4) var(--s-4) var(--s-5)}
+  .msm-count{display:none}
+  .msm-body{padding:var(--s-5)}
+  .msm-intro{grid-template-columns:1fr;padding:var(--s-5)}
+  .msm-outs{grid-template-columns:1fr}
+  .msm-foot{padding:var(--s-4) var(--s-5);gap:var(--s-4)}
+  .msm-foot p{display:none}
+}
+@media (prefers-reduced-motion:reduce){.msm-dialog,.msm-backdrop,.msm-swap{transition:none}}
+.msm-body{display:grid;gap:var(--s-8)}
+.msm-body .msm-foot{border-top:0;border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--c-line)}
+.msm-foot h4.t-body-l{font-size:var(--fs-body-l,1.125rem);line-height:1.5}
+
+/* expand icon: the two diagonal arrows move apart on hover */
+.ms-svc-expand svg path{transition:transform var(--dur-base,.3s) cubic-bezier(.2,.8,.2,1)}
+.ms-svc:hover .ms-svc-expand .xa,.ms-svc:focus-visible .ms-svc-expand .xa{transform:translate(1.25px,-1.25px)}
+.ms-svc:hover .ms-svc-expand .xb,.ms-svc:focus-visible .ms-svc-expand .xb{transform:translate(-1.25px,1.25px)}
+.ms-svc-expand svg{overflow:visible}
+
+/* ---------- Services cards: one surface like the homepage service cards (comment 13 Dec) ----------
+   no inner visual frame; service colour appears across the whole card only on hover; homepage lift + shadow */
+.ms-svc{overflow:hidden;isolation:isolate;transition:transform var(--dur-slow,.6s) var(--ease,cubic-bezier(.2,.8,.2,1)),box-shadow var(--dur-slow,.6s)}
+.ms-svc:hover,.ms-svc:focus-visible{transform:translateY(var(--lift-hover,-.125rem));box-shadow:inset 0 0 0 1px var(--c-ink-16,rgba(4,3,45,.16)),var(--sh-hover,0 1rem 2.5rem -1.75rem rgba(4,3,45,.18))}
+.ms-svc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity var(--dur-slow,.6s) var(--ease,ease);
+  background:radial-gradient(120% 70% at 70% 100%,color-mix(in oklab,var(--dot) 16%,transparent) 0%,color-mix(in oklab,var(--dot) 6%,transparent) 45%,transparent 75%)}
+.ms-svc:hover::before,.ms-svc:focus-visible::before{opacity:1}
+.ms-vis-svc{background:none;border-radius:0;overflow:visible}
+.ms-vis-svc::before{display:none}
+@media (prefers-reduced-motion:reduce){.ms-svc:hover,.ms-svc:focus-visible{transform:none}}
+
+/* ---------- Services cards v3 (comment 13 Dec): minimal UI, lower cards, homepage-style silk waves on hover,
+   scroll parallax and pointer depth/tilt (small amounts) ---------- */
+.ms-dot.is-orange{background:var(--c-orange);box-shadow:0 0 0 .15rem color-mix(in srgb,var(--c-orange) 20%,transparent)}
+.ms-svc::before{display:none}
+.ms-svc{--cx:0;--cy:0}
+.ms-vis-svc{height:13.5rem;margin:var(--s-6) 0 0;perspective:50rem;overflow:visible}
+.ms-vis-svc .ms-glass{position:absolute;z-index:2}
+.ms-vis-svc .ms-mini{left:auto;right:4%;top:.5rem;width:min(20rem,72%);padding:.875rem 1rem}
+.ms-vis-svc .ms-chip{left:2%;right:auto;top:auto;bottom:.75rem;z-index:3}
+.ms-vis-svc [data-par]{transform:translate3d(calc(var(--cx) * var(--mx) * 1px),calc(var(--py,0) * 1px + var(--cy) * var(--mx) * 1px),0);transition:transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1);will-change:transform}
+.ms-vis-svc .ms-mini[data-par]{transform:translate3d(calc(var(--cx) * var(--mx) * 1px),calc(var(--py,0) * 1px + var(--cy) * var(--mx) * 1px),0) rotateY(calc(var(--cx) * 6deg)) rotateX(calc(var(--cy) * -5deg))}
+.ms-mini .ms-g-head{margin-bottom:.375rem}
+.ms-mrow{display:flex;align-items:center;gap:.625rem;padding:.5rem 0;border-top:1px solid var(--c-line)}
+.ms-mrow:first-of-type{border-top:0}
+.ms-mrow b{flex:1;min-width:0;font-weight:var(--fw-medium,500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-mfleet{display:flex;align-items:center;gap:1rem;padding:.25rem 0}
+.ms-mfleet .ms-ring{width:3.75rem;height:3.75rem;flex:none}
+.ms-mfleet b{display:grid;gap:.125rem;font-weight:var(--fw-medium,500)}
+.ms-mfleet b span{font-weight:400;font-size:.75rem;color:var(--c-slate)}
+.ms-mini .ms-steps{margin:.25rem 0 0}
+/* silk waves: whole-card layer, colour only on hover, keep animating while hovered */
+.ms-svc-silk{position:absolute;z-index:-1;left:-4%;right:-4%;bottom:-6%;height:68%;pointer-events:none;opacity:0;transition:opacity var(--dur-slow,.6s) ease;
+  transform:translate3d(calc(var(--cx) * -10px),calc(var(--py,0) * 1px + var(--cy) * -10px),0);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 38%,#000 100%)}
+.ms-svc-silk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ms-svc:hover .ms-svc-silk,.ms-svc:focus-visible .ms-svc-silk{opacity:1}
+@media (prefers-reduced-motion:reduce){.ms-vis-svc [data-par],.ms-vis-svc .ms-mini[data-par],.ms-svc-silk{transform:none}}
+@media (max-width:767px){.ms-vis-svc{height:12rem}.ms-vis-svc .ms-mini{width:84%}}
+
+/* ---------- Integrations (comment 13 Dec): v1 layout — 5 per row, 2 rows, lines run to the page guides
+   (same solution as the logo grid under the hero), no hover ---------- */
+.ms-int-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin-inline:calc(-1 * var(--cpad,0px));border-left:0;border-top:1px solid var(--c-line)}
+.ms-int{min-height:9rem;padding:var(--s-6) var(--s-3)}
+.ms-int:nth-child(5n){border-right:0}
+.ms-int-grid .ms-int::after{display:none}
+
+@media (max-width:991px){.ms-int-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:767px){.ms-int-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;border-left:1px solid var(--c-line)}.ms-int:nth-child(5n){border-right:1px solid var(--c-line)}}
+
+/* logo grid under the hero: lines belong to the grid (guide to guide), not to the full-width strip */
+.mshl{border-top:0;border-bottom:0}
+.mshl-grid{border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
+.mshl-cell:nth-child(-n+5)::after{right:0}
+/* Why DIMIYA: rows run out to the guides */
+@media (min-width:768px){
+  .ms-why-grid{margin-inline:calc(-1 * var(--cpad,0px))}
+  .ms-why-item:nth-child(3n+1){padding-left:var(--cpad)}
+  .ms-why-item:nth-child(3n){padding-right:var(--cpad)}
+}
+@media (min-width:768px) and (max-width:991px){
+  .ms-why-item:nth-child(3n+1),.ms-why-item:nth-child(3n){padding-left:var(--s-6);padding-right:var(--s-6)}
+  .ms-why-item:nth-child(2n+1){padding-left:var(--cpad)}
+  .ms-why-item:nth-child(2n){padding-right:var(--cpad)}
+}
+
+/* ---------- Engagement models v2 (13 Dec): left — auto-playing list on a vertical line; right — model content + 3D icon ---------- */
+.ms-eng{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);margin-inline:calc(-1 * var(--cpad,0px));border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line)}
+.ms-eng-l{padding:var(--s-12) var(--s-10) var(--s-12) var(--cpad,2.25rem)}
+.ms-eng-nav{position:relative;display:grid}
+.ms-eng-nav::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--c-line)}
+.ms-eng-tab{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;grid-template-columns:2.25rem minmax(0,1fr);column-gap:var(--s-2);padding:var(--s-5) 0 var(--s-5) var(--s-6)}
+.ms-eng-bar{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c-green);transform:scaleY(0);transform-origin:top}
+.ms-eng-n{color:var(--c-muted);padding-top:.375rem;transition:color var(--dur-base,.3s)}
+.ms-eng-t{color:var(--c-muted);transition:color var(--dur-base,.3s)}
+.ms-eng-t.t-h4{font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em}
+.ms-eng-tab:hover .ms-eng-t,.ms-eng-tab.is-active .ms-eng-t{color:var(--c-ink)}
+.ms-eng-tab.is-active .ms-eng-n{color:var(--c-green-dark)}
+.ms-eng-d{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+.ms-eng-d > span{overflow:hidden;min-height:0;color:var(--c-slate);opacity:0;transition:opacity var(--dur-base,.3s)}
+.ms-eng-tab.is-active .ms-eng-d{grid-template-rows:1fr}
+.ms-eng-tab.is-active .ms-eng-d > span{opacity:1;padding-top:var(--s-2)}
+.ms-eng-tab.is-active .ms-eng-bar{animation:msEngFill var(--eng-dur,7s) linear forwards;animation-play-state:paused}
+.ms-eng.is-playing .ms-eng-tab.is-active .ms-eng-bar{animation-play-state:running}
+.ms-eng.is-static .ms-eng-tab.is-active .ms-eng-bar{animation:none;transform:none}
+@keyframes msEngFill{to{transform:scaleY(1)}}
+.ms-eng-tab:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.ms-eng-r{display:grid;background:var(--c-surface);border-left:1px solid var(--c-line)}
+.ms-eng-panel{grid-area:1/1;padding:var(--s-12) var(--cpad,2.25rem) var(--s-12) var(--s-12);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-6);opacity:0;transform:translateY(.75rem);visibility:hidden;transition:opacity var(--dur-base,.3s),transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1),visibility 0s linear var(--dur-base,.3s)}
+.ms-eng-panel[hidden]{display:flex}
+.ms-eng-panel.is-active{opacity:1;transform:none;visibility:visible;transition-delay:.12s,.12s,0s}
+
+.ms-eng-panel h3{margin:0;color:var(--c-ink)}
+.ms-eng-panel h3.t-h3{font-size:1.5rem;font-weight:var(--fw-regular,400);line-height:1.25;letter-spacing:-.02em}
+.ms-eng-blocks{display:grid;gap:var(--s-5);width:100%;padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.ms-eng-blocks .t-caption{display:block;color:var(--c-slate);margin-bottom:var(--s-2)}
+.ms-eng-blocks p{margin:0;color:var(--c-ink);max-width:56ch}
+.ms-eng-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem var(--s-6)}
+.ms-eng-list li{display:flex;align-items:baseline;gap:.625rem;color:var(--c-ink)}
+.ms-eng-list li::before{content:"";flex:none;width:.375rem;height:.375rem;border-radius:50%;background:var(--c-green);transform:translateY(-.125rem)}
+.ms-eng-panel .button{margin-top:var(--s-2)}
+@media (max-width:991px){
+  .ms-eng{grid-template-columns:1fr;margin-inline:0}
+  .ms-eng-l{padding:var(--s-8) 0}
+  .ms-eng-r{border-left:0;border-top:1px solid var(--c-line);margin-inline:calc(-1 * var(--cpad,1.25rem))}
+  .ms-eng-panel{padding:var(--s-8) var(--cpad,1.25rem)}
+}
+@media (max-width:767px){.ms-eng-list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ms-eng-panel,.ms-eng-d,.ms-eng-d > span{transition:none}}
+/* engagement models — comment 13 Dec: active marker sits on the left page guide; a separate gradient line
+   under each item shows the auto-play progress; right side without icon/label, cleaner text layout */
+.ms-eng-l{position:relative}
+.ms-eng-nav::before{display:none}
+.ms-eng-tab{padding:var(--s-5) 0 var(--s-5) 0}
+.ms-eng-bar{left:calc(-1 * var(--cpad,2.25rem) - .5px);top:var(--s-3);bottom:var(--s-3);border-radius:1px;transform:scaleY(0);transform-origin:center;transition:transform var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1)}
+.ms-eng-tab.is-active .ms-eng-bar,.ms-eng.is-playing .ms-eng-tab.is-active .ms-eng-bar,.ms-eng.is-static .ms-eng-tab.is-active .ms-eng-bar{animation:none;transform:scaleY(1)}
+.ms-eng-prog{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--c-line);overflow:hidden}
+.ms-eng-prog::after{content:"";position:absolute;inset:0;background:var(--grad-brand);transform:scaleX(0);transform-origin:left}
+.ms-eng-tab.is-active .ms-eng-prog{height:2px;bottom:-.5px}
+.ms-eng-tab.is-active .ms-eng-prog::after{animation:msEngLine var(--eng-dur,7s) linear forwards;animation-play-state:paused}
+.ms-eng.is-playing .ms-eng-tab.is-active .ms-eng-prog::after{animation-play-state:running}
+.ms-eng.is-static .ms-eng-tab.is-active .ms-eng-prog::after{animation:none;transform:none}
+@keyframes msEngLine{to{transform:scaleX(1)}}
+@media (max-width:1199px){.ms-eng-bar{left:-.875rem}}
+/* right side */
+.ms-eng-panel{gap:var(--s-8);justify-content:center}
+
+.ms-eng-blocks{gap:var(--s-8);padding-top:0;border-top:0}
+.ms-eng-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-8);padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.ms-eng-blocks > div:last-child{padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.ms-eng-blocks p{color:var(--c-ink)}
+@media (max-width:767px){.ms-eng-pair{grid-template-columns:1fr;gap:var(--s-5)}}
+.ms-eng-bar{display:none}
+/* engagement models: "May include" as tags (13 Dec) */
+.ms-eng-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.ms-eng-list li{gap:.5rem;padding:.5rem .875rem;border-radius:var(--r-pill,999px);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);font-size:var(--fs-small,.875rem);line-height:1.3;align-items:center}
+.ms-eng-list li::before{width:.3125rem;height:.3125rem;transform:none}
+/* engagement models (comment 13 Dec): active number in the title colour; Best for and How DIMIYA works in separate rows */
+.ms-eng-tab.is-active .ms-eng-n{color:var(--c-ink)}
+.ms-eng-pair{grid-template-columns:1fr;gap:0;padding-top:0;border-top:0}
+.ms-eng-pair > div{padding-top:var(--s-6);border-top:1px solid var(--c-line)}
+.ms-eng-pair > div + div{margin-top:var(--s-6)}
+/* engagement models: an item picked by the user stops auto-play and shows the full gradient line (comment 13 Dec) */
+@keyframes msEngPick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ms-eng.is-manual .ms-eng-tab.is-active .ms-eng-prog::after{animation:msEngPick var(--dur-slow,.6s) cubic-bezier(.2,.8,.2,1) forwards;animation-play-state:running}
+/* engagement models — compact right panel (comment 13 Dec): no repeated subtitle (it is already under the active item),
+   label | text rows instead of stacked blocks, tighter spacing */
+.ms-eng-panel{padding:var(--s-10) var(--cpad,2.25rem) var(--s-10) var(--s-10);gap:var(--s-6);justify-content:flex-start}
+
+.ms-eng-blocks{gap:0;border-bottom:1px solid var(--c-line)}
+.ms-eng-pair{display:contents}
+.ms-eng-pair > div,.ms-eng-blocks > div:last-child{display:grid;grid-template-columns:10.5rem minmax(0,1fr);column-gap:var(--s-6);align-items:baseline;margin:0;padding:var(--s-4) 0;border-top:1px solid var(--c-line)}
+.ms-eng-pair > div + div{margin-top:0}
+.ms-eng-blocks .t-caption{margin:0}
+.ms-eng-blocks > div:last-child{align-items:start}
+.ms-eng-blocks > div:last-child .t-caption{padding-top:.5rem}
+.ms-eng-list li{padding:.375rem .75rem}
+@media (max-width:767px){.ms-eng-pair > div,.ms-eng-blocks > div:last-child{grid-template-columns:1fr;row-gap:var(--s-2)}}
+.ms-eng-pair > div,.ms-eng-blocks > div:last-child{grid-template-columns:8.5rem minmax(0,1fr)}
+.ms-eng-blocks p{max-width:none}
+/* engagement models (comment 13 Dec): no repeated title on the right; label above its text; panel height = tallest model,
+   button pinned to the bottom-left so it never moves between models */
+
+.ms-eng-panel{justify-content:flex-start;gap:0}
+.ms-eng-blocks{border-bottom:0}
+.ms-eng-pair > div,.ms-eng-blocks > div:last-child{grid-template-columns:1fr;row-gap:var(--s-3);padding:var(--s-5) 0}
+.ms-eng-pair > div:first-child{border-top:0;padding-top:0}
+.ms-eng-blocks > div:last-child .t-caption{padding-top:0}
+.ms-eng-panel .button{margin-top:auto}
+.ms-eng-blocks{margin-bottom:var(--s-8)}
+
+/* DNA rule (13 Dec): a first screen shows ONE row of client logos. When the hero logo grid has two rows,
+   the hero grows by exactly one row so the second row sits just below the fold and appears on scroll. */
+@media (min-width:992px){
+  .ms-hero:has(.mshl-cell:nth-child(6)){height:auto;min-height:calc(100svh + 7.25rem)}
+  .ms-hero:has(.mshl-cell:nth-child(6)) .hero-inner{flex:1 1 auto}
+}
+
+/* 13 Dec: tag pills carry no dots (all pages) */
+.ms-eng-list li::before{display:none}
+
+/* Service-card visuals (audit 14 Dec): panel and status chip read as one cluster anchored to the card's
+   bottom-right — the chip overlaps the panel's lower-left corner instead of floating in empty space, so every
+   card ends on the same baseline whatever the panel height. */
+.ms-svc:not(.pg-svc):has(> .ms-vis-svc){display:flex;flex-direction:column}
+.ms-svc:not(.pg-svc) > .ms-vis-svc{height:auto;min-height:0;display:flex;flex-direction:column;align-items:flex-end;margin-top:auto;padding:var(--s-8) 0 .25rem;--pw:min(21rem,78%)}
+.ms-svc:not(.pg-svc) > .ms-vis-svc .ms-mini{position:relative;left:auto;right:auto;top:auto;width:var(--pw)}
+.ms-svc:not(.pg-svc) > .ms-vis-svc .ms-chip{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:-1.25rem calc(var(--pw) - 2.5rem) 0 0}
+@media (max-width:767px){.ms-svc:not(.pg-svc) > .ms-vis-svc{--pw:100%}.ms-svc:not(.pg-svc) > .ms-vis-svc .ms-chip{align-self:flex-start;margin:-1.25rem 0 0 .75rem}}
+
+/* Light link cards (related capabilities) — shared with v2-page.css so pages that load only v2-ms.css render them too */
+.pg-svc-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--s-5)}
+.pg-svc-grid[data-cols="3"]{--cols:3}.pg-svc-grid[data-cols="6"]{--cols:6}
+.pg-svc{display:flex;flex-direction:column;min-height:22rem;padding:var(--s-6)}
+.pg-svc .ms-svc-top{margin-bottom:var(--s-6)}
+.pg-svc .ms-tag .text-label{white-space:normal}
+.pg-svc h3.t-h4{margin:0;max-width:none;font-size:1.25rem;font-weight:var(--fw-regular,400);line-height:1.35;letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty}
+.pg-svc .ms-svc-sum{margin-top:var(--s-3);max-width:40ch;text-wrap:pretty}
+
+.pg-svc.is-wide{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:var(--s-8)}
+.pg-svc.is-wide .ms-svc-top,.pg-svc.is-wide h3,.pg-svc.is-wide .ms-svc-sum{grid-column:1}
+
+.pg-svc.is-wide h3.t-h4{font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}
+.pg-svc .ms-svc-silk{height:55%}
+@media (max-width:1199px){.pg-svc-grid{--cols:2!important}.pg-svc-grid > *{grid-column:auto!important}}
+@media (max-width:767px){.pg-svc-grid{--cols:1!important}.pg-svc{min-height:0}.pg-svc.is-wide{display:flex}}
+.pg-svc .ms-svc-sum{margin-bottom:var(--s-6)}
+.pg-svc .pg-vis.ms-vis-svc{height:7.5rem;margin:auto 0 0;padding:0}
+.pg-svc .pg-vis .ms-mini{left:-.25rem;right:auto;top:auto;bottom:0;width:calc(100% + .5rem);padding:.75rem .875rem}
+.pg-svc .pg-vis .ms-mrow{padding:.4375rem 0}
+.pg-svc .pg-vis .ms-mrow b{font-size:.875rem}
+.pg-svc .pg-vis .ms-mrow:has(.pg-prog) b{flex:none}
+.pg-prog{flex:1;height:.375rem;margin:0 .5rem 0 .25rem;border-radius:999px;background:var(--c-line);overflow:hidden}
+.pg-prog i{display:block;height:100%;border-radius:inherit;background:var(--svc)}
+.pg-svc.is-wide .pg-vis{grid-column:2;grid-row:1 / 4;align-self:end;width:20rem;margin:0}
+@media (max-width:767px){.pg-svc.is-wide .pg-vis{width:100%;margin-top:var(--s-6)}}
+.pg-svc.is-wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.pg-svc.is-wide .ms-svc-top{grid-column:1 / -1}
+.pg-svc.is-wide .pg-vis{grid-row:2 / 4;width:auto}
+
+/* B · Schema: your side ↔ DIMIYA, linked by how the model works, branching into typical engagements */
+
+@keyframes esDot{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+
+/* C · Terminal: the content rendered as a session on a deep navy surface */
+
+@keyframes etBlink{50%{opacity:0}}
+
+/* ======================= Engagement models · option B (14 Dec): schema on a white card ======================= */
+.esb{display:none}
+
+.ms-eng:is([data-v="b1"],[data-v="b2"],[data-v="b3"]) .ms-eng-pair > div:last-child{display:none}
+.ms-eng:is([data-v="b2"],[data-v="b3"]) .ms-eng-blocks > div:last-child{display:none}
+.ms-eng:is([data-v="b1"],[data-v="b2"],[data-v="b3"]) .ms-eng-blocks{margin-top:var(--s-6)}
+.esb{position:relative;width:100%;padding:var(--s-6);border-radius:var(--r-lg);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line),0 1.5rem 3rem -2rem rgba(4,3,45,.28);overflow:hidden}
+
+.esb-node{position:relative;display:grid;align-content:center;gap:.375rem;padding:var(--s-4) var(--s-5);border-radius:var(--r-lg);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line)}
+.esb-node .t-caption{color:var(--c-muted)}
+.esb-node b{font-weight:400;font-size:1.125rem;line-height:1.3;color:var(--c-ink)}
+
+.esb-chk{display:inline-grid;place-items:center;flex:none;width:1.125rem;height:1.125rem;border-radius:50%;background:color-mix(in srgb,var(--svc,#F44B86) 14%,transparent);color:var(--svc-dark,var(--c-ink))}
+.esb-chk svg{width:.75rem;height:.75rem}
+/* B1 */
+
+@keyframes esbRun{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 2.5rem);opacity:0}}
+/* B2 */
+.esb2-grid{display:grid;grid-template-columns:minmax(0,1fr) 2rem 7.5rem 3.5rem minmax(0,1.25fr);grid-template-rows:auto auto;align-items:center;row-gap:var(--s-3)}
+.esb2-c1{grid-column:1;color:var(--c-muted)}.esb2-c3{grid-column:5;color:var(--c-muted)}
+.esb2-you{grid-column:1;grid-row:2}
+.esb2-in{grid-column:2;grid-row:2;position:relative;height:1px;background:var(--c-line-2)}
+.esb2-in i{position:absolute;top:-2px;left:0;width:5px;height:5px;border-radius:50%;background:var(--svc,#F44B86);animation:esbIn 1.8s linear infinite}
+@keyframes esbIn{from{left:0;opacity:0}20%,80%{opacity:1}to{left:calc(100% - 5px);opacity:0}}
+.esb2-hub{grid-column:3;grid-row:2;position:relative;display:grid;align-content:center;justify-items:center;gap:.25rem;aspect-ratio:1;padding:.75rem;border-radius:50%;text-align:center;background:linear-gradient(var(--c-paper),var(--c-paper)) padding-box,var(--grad-brand) border-box;border:1.5px solid transparent}
+.esb2-hub::before{content:"";position:absolute;inset:-.5rem;border-radius:50%;box-shadow:0 0 0 1px var(--c-line);animation:esbHalo 3s ease-in-out infinite}
+@keyframes esbHalo{0%,100%{transform:scale(.96);opacity:.4}50%{transform:scale(1.06);opacity:1}}
+.esb2-hub .t-caption{color:var(--svc-dark,var(--c-ink))}
+.esb2-hub b{font-weight:400;font-size:.9375rem;line-height:1.25;color:var(--c-ink)}
+.esb2-fan{grid-column:4;grid-row:2;width:100%;height:100%;overflow:visible}
+.esb2-fan path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+.esb2-base path{stroke:var(--c-line-2)}
+.esb2-flow path{stroke:var(--svc,#F44B86);stroke-width:2;stroke-dasharray:14 200;stroke-dashoffset:14;animation:esbFan 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.esb2-flow path:nth-child(2){animation-delay:.3s}.esb2-flow path:nth-child(3){animation-delay:.6s}
+@keyframes esbFan{to{stroke-dashoffset:-120}}
+.esb2-outs{grid-column:5;grid-row:2;list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:.5rem}
+.esb2-outs li{display:flex;align-items:center;gap:.5rem;padding:.5rem .75rem;border-radius:var(--r-button);background:var(--c-paper);box-shadow:inset 0 0 0 1px var(--c-line);font-size:.875rem;line-height:1.3;color:var(--c-ink)}
+.esb2-how{display:block;margin-top:var(--s-5);padding-top:var(--s-4);border-top:1px dashed var(--c-line);color:var(--c-slate)}
+/* B3 */
+
+@keyframes esbBlink{50%{opacity:.35}}
+
+/* the steps light up one after another when a model is opened */
+
+@keyframes esbStep{from{opacity:0;transform:translateY(.375rem)}}
+@media (max-width:767px){
+  
+  .esb2-grid{grid-template-columns:1fr}.esb2-c1,.esb2-c3,.esb2-in,.esb2-fan{display:none}.esb2-you,.esb2-hub,.esb2-outs{grid-column:1;grid-row:auto}.esb2-hub{width:7.5rem;justify-self:center}
+  
+}
+@media (prefers-reduced-motion:reduce){.esb2-in i,.esb2-hub::before,.esb2-flow{animation:none}.esb2-flow{display:none}.ms-eng .is-active .esb2-outs li{animation:none}}
+
+.esb2-hub b{font-size:.875rem}
+/* FAQ motion (14 Dec): the plus turns as it opens, the question number picks up the page colour */
+.ms-q summary i{transition:transform .6s cubic-bezier(.22,.8,.24,1)}
+.ms-q[open]:not(.is-closing) summary i{transform:rotate(180deg)}
+.ms-q.is-closing summary i::after{transform:rotate(90deg)}
+.ms-q summary .t-caption{transition:color .4s}
+.ms-q[open]:not(.is-closing) summary .t-caption{color:var(--svc-dark,var(--c-ink))}
+.ms-q.is-closing::after{transform:scaleX(0)}
+
+/* ======================= Engagement models · Hub card refinements (14 Dec, comment) ======================= */
+.ms-eng:is([data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2{display:block}
+.ms-eng:is([data-v="h1"],[data-v="h2"],[data-v="h3"]) .ms-eng-blocks > div:last-child{display:none}
+.ms-eng:is([data-v="h1"],[data-v="h2"],[data-v="h3"]) .is-active .esb2-outs li{animation:esbStep .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--k) * .12s)}
+/* balanced type inside the card: every label in the schema reads at one size, captions above */
+.ms-eng:is([data-v="b2"],[data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2-you b,
+.ms-eng:is([data-v="b2"],[data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2-hub b,
+.ms-eng:is([data-v="b2"],[data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2-outs li{font-size:.9375rem;line-height:1.3}
+.ms-eng:is([data-v="b2"],[data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2-you{padding:var(--s-4)}
+.ms-eng:is([data-v="b2"],[data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2-hub{width:8rem}
+.ms-eng:is([data-v="b2"],[data-v="h1"],[data-v="h2"],[data-v="h3"]) .esb2-grid{grid-template-columns:minmax(0,.9fr) 2rem 8rem 3.5rem minmax(0,1.25fr)}
+
+/* H3 · texts on the left, a vertical hub on the right */
+
+@keyframes esbInV{from{top:0;left:-2px;opacity:0}20%,80%{opacity:1}to{top:calc(100% - 5px);left:-2px;opacity:0}}
+
+@media (max-width:991px){
+  .ms-eng:is([data-v="h1"],[data-v="h2"]) .ms-eng-pair{grid-template-columns:1fr}}
+
+/* ======================= Engagement models · H2 one card, everything inside (14 Dec) ======================= */
+.eng-card{display:contents}
+.eng-bg{display:none}
+.ms-eng[data-v^="h2"] .esb2{display:block}
+.ms-eng[data-v^="h2"] .ms-eng-blocks > div:last-child{display:none}
+.ms-eng[data-v^="h2"] .is-active .esb2-outs li{animation:esbStep .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--k) * .12s)}
+.ms-eng[data-v^="h2"] :is(.esb2-you b,.esb2-hub b,.esb2-outs li){font-size:.9375rem;line-height:1.3}
+.ms-eng[data-v^="h2"] .esb2-you{padding:var(--s-4)}
+.ms-eng[data-v^="h2"] .esb2-hub{width:8rem}
+.ms-eng[data-v^="h2"] .esb2-grid{grid-template-columns:minmax(0,.9fr) 2rem 8rem 3.5rem minmax(0,1.25fr)}
+.ms-eng[data-v^="h2"] .esb2-how{display:none}
+.ms-eng[data-v^="h2"] .eng-card{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;border-radius:var(--r-lg);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line),0 1.5rem 3rem -2rem rgba(4,3,45,.3);overflow:hidden}
+.ms-eng[data-v^="h2"] .eng-card .esb2{border-radius:0;box-shadow:none;background:var(--c-paper);border-bottom:1px solid var(--c-line)}
+.ms-eng[data-v^="h2"] .eng-card .ms-eng-blocks{margin:0;padding:var(--s-6) var(--s-6) var(--s-5);border:0;background:none}
+.ms-eng[data-v^="h2"] .ms-eng-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-8)}
+.ms-eng[data-v^="h2"] .ms-eng-pair > div{display:grid;grid-template-columns:1fr;row-gap:var(--s-3);padding:0;border-top:0}
+.ms-eng[data-v^="h2"] .ms-eng-pair > div:last-child{display:grid}
+.ms-eng[data-v^="h2"] .ms-eng-blocks p{font-size:.9375rem}
+.ms-eng[data-v^="h2"] .eng-card > .button{align-self:flex-start;margin:var(--s-2) var(--s-6) var(--s-6)}
+.ms-eng[data-v^="h2"] .ms-eng-panel{justify-content:center}
+@media (max-width:767px){.ms-eng[data-v^="h2"] .ms-eng-pair{grid-template-columns:1fr;gap:var(--s-5)}}
+/* backgrounds behind the card: the card turns to frosted glass so the backdrop reads through */
+.ms-eng[data-v^="h2"] .ms-eng-r{position:relative;isolation:isolate;overflow:hidden}
+.ms-eng:is([data-v="h2g"],[data-v="h2d"],[data-v="h2o"]) .eng-bg{display:block;position:absolute;inset:0;z-index:0;pointer-events:none}
+.ms-eng:is([data-v="h2g"],[data-v="h2d"],[data-v="h2o"]) .eng-card{background:rgba(251,252,254,.72);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px rgba(4,3,45,.05),0 2rem 4rem -2.5rem rgba(4,3,45,.4)}
+.ms-eng:is([data-v="h2g"],[data-v="h2d"],[data-v="h2o"]) .eng-card .esb2{background:rgba(255,255,255,.7)}
+.ms-eng:is([data-v="h2g"],[data-v="h2d"],[data-v="h2o"]) .esb2-you,.ms-eng:is([data-v="h2g"],[data-v="h2d"],[data-v="h2o"]) .esb2-outs li{background:rgba(255,255,255,.9)}
+.eb-dots{display:none}
+/* Gradient: three soft colour fields drifting slowly */
+
+@keyframes ebDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(8%,-10%) scale(1.15)}}
+
+/* Orbit: a small 3D system of tilted rings around a glowing core, peeking from behind the card */
+
+@keyframes ebSpin{to{transform:rotate(360deg)}}
+@keyframes ebBreath{50%{scale:1.08}}
+
+.ms-eng[data-v^="h2"] .eng-card .ms-eng-blocks{box-shadow:none;border-radius:0;translate:none;background:none;width:auto}
+
+/* H2 · Dots refinements (14 Dec): How DIMIYA works first, Best for second; both start on one line; Body S text */
+.ms-eng[data-v^="h2"] .ms-eng-pair{align-items:start}
+.ms-eng[data-v^="h2"] .ms-eng-pair > div{align-content:start}
+.ms-eng[data-v^="h2"] .ms-eng-pair > div:last-child{order:-1}
+.ms-eng[data-v^="h2"] .ms-eng-blocks p{font-size:.875rem;line-height:1.5}
+/* H2 · equal cards (14 Dec): every model's card fills the same box with the same margin on all four sides */
+.ms-eng[data-v^="h2"] .ms-eng-panel{padding:var(--s-10);justify-content:stretch;align-items:stretch}
+.ms-eng[data-v^="h2"] .eng-card{flex:1 1 auto}
+.ms-eng[data-v^="h2"] .eng-card .ms-eng-blocks{flex:1 1 auto}
+.ms-eng[data-v^="h2"] .eng-card > .button{margin-top:auto}
+@media (max-width:991px){.ms-eng[data-v^="h2"] .ms-eng-panel{padding:var(--s-6) var(--cpad,1.25rem)}}
+.ms-eng[data-v^="h2"] .eng-card .esb2{min-height:16.25rem;display:flex;flex-direction:column;justify-content:center}
+.ms-eng[data-v^="h2"] .esb2-outs{grid-auto-rows:minmax(2.625rem,auto)}
+/* H2 · Dots round 2 (14 Dec): the four background behaviours share the dots look */
+.ms-eng[data-v^="h2-"] .eng-bg{display:block;position:absolute;inset:0;z-index:0;pointer-events:none}
+.ms-eng[data-v^="h2-"] .eb-dots{display:block;position:absolute;inset:0;width:100%;height:100%}
+.ms-eng[data-v^="h2-"] .eng-card{background:rgba(251,252,254,.66);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px rgba(4,3,45,.05),0 2rem 4rem -2.5rem rgba(4,3,45,.4)}
+.ms-eng[data-v^="h2-"] .eng-card .esb2{background:rgba(255,255,255,.7)}
+.ms-eng[data-v^="h2-"] :is(.esb2-you,.esb2-outs li){background:rgba(255,255,255,.9)}
+/* hub with four or more items: the list column gets the room, the hub gets a little smaller */
+.ms-eng[data-v^="h2"] .esb2.is-many .esb2-grid{grid-template-columns:minmax(0,.72fr) 1.5rem 7rem 2.75rem minmax(0,1.6fr)}
+.ms-eng[data-v^="h2"] .esb2.is-many .esb2-hub{width:7rem}
+.ms-eng[data-v^="h2"] .esb2.is-many .esb2-outs{gap:.375rem}
+.ms-eng[data-v^="h2"] .esb2.is-many .esb2-outs li{padding:.4375rem .75rem}
+/* 15 Dec (user): FAQ plus icon a touch smaller and thinner, on every page */
+.ms-q summary i{width:.8125rem;height:.8125rem}
+.ms-q summary i::before,.ms-q summary i::after{height:1.2px;margin-top:-.6px}
+/* Same hover for any logo that is not an <img> (wordmarks, inline svg) */
+.mshl-cell>:not(img):not(.mshl-up){transition:transform .5s cubic-bezier(.22,.8,.24,1),opacity .4s ease}
+.mshl-cell.is-link:hover>:not(img):not(.mshl-up),.mshl-cell.is-link:focus-visible>:not(img):not(.mshl-up){transform:translateY(-.55rem) scale(.9);opacity:1}
+@media (prefers-reduced-motion:reduce){.mshl-cell>:not(img):not(.mshl-up){transition:opacity .2s}}
+
+/* 15 Dec (comment): mobile — the outcomes head stacks in a column, so the heading block's flex-basis (40rem)
+   turned into a 640px-tall empty block. Let it take its natural height. */
+@media (max-width:767px){
+  .ms-ob-head > .section-head-content{flex:0 0 auto}
+  .ms-ob-head{gap:var(--s-6)}
+}
+
+/* 15 Dec (comment): Engagement models on mobile (≤991px) = accordion. The open model's card sits right under its row
+   (JS moves the panel), the side pane is not used, no auto-play. ≤767px the diagram reads top to bottom. */
+@media (max-width:991px){
+  .ms-eng.is-acc .ms-eng-r{display:none}
+  .ms-eng.is-acc .ms-eng-l{padding:var(--s-4) 0}
+  .ms-eng.is-acc .ms-eng-nav .ms-eng-panel{grid-area:auto;display:block;padding:var(--s-4) 0 var(--s-6)}
+  .ms-eng.is-acc .ms-eng-nav .ms-eng-panel[hidden]{display:none}
+  .ms-eng.is-acc .ms-eng-panel.is-active{animation:engAccIn .45s cubic-bezier(.22,.8,.24,1) both}
+  .ms-eng.is-acc .ms-eng-tab{min-height:3.5rem}
+  .ms-eng.is-acc .eng-card{box-shadow:inset 0 0 0 1px var(--c-line),0 1.25rem 2.5rem -2rem rgba(4,3,45,.3)}
+}
+@keyframes engAccIn{from{opacity:0;transform:translateY(.5rem)}}
+@media (max-width:991px) and (prefers-reduced-motion:reduce){.ms-eng.is-acc .ms-eng-panel.is-active{animation:none}}
+@media (max-width:767px){
+  .ms-eng[data-v^="h2"] .eng-card .esb2{min-height:0;padding:var(--s-5)}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-grid,.ms-eng[data-v^="h2"] .esb2.is-many .esb2-grid{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:0}
+  .ms-eng[data-v^="h2"] .esb2 :is(.esb2-c1,.esb2-c3){display:block;grid-column:1;justify-self:start;margin:0 0 var(--s-2)}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-c1{grid-row:1}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-you{grid-row:2;grid-column:1;justify-self:stretch;text-align:center}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-in{display:block;grid-row:3;grid-column:1;width:1px;height:1.5rem}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-in i{animation-name:esbInV}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-hub,.ms-eng[data-v^="h2"] .esb2.is-many .esb2-hub{grid-row:4;grid-column:1;width:7.5rem;justify-self:center}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-fan{display:none}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-c3{grid-row:5;margin-top:var(--s-5);position:relative;z-index:1;background:var(--c-paper);padding-right:.5rem}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-hub::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--s-5) + .75rem);background:var(--c-line-2)}
+  .ms-eng[data-v^="h2"] .esb2 .esb2-outs{grid-row:6;grid-column:1;justify-self:stretch;grid-auto-rows:auto}
+  .ms-eng[data-v^="h2"] .eng-card .ms-eng-blocks{padding:var(--s-5)}
+  .ms-eng[data-v^="h2"] .eng-card > .button{margin:0 var(--s-5) var(--s-5)}
+}
+/* 15 Dec: the hero visual bled 4px past the screen on phones (fallback 24px vs the real 20px container padding) */
+@media (max-width:991px){.ms-hero-panel{margin-inline:-1.875rem}}
+@media (max-width:767px){.ms-hero-panel{margin-inline:-1.25rem}}
+@media (max-width:991px){.ms-ob-track{margin-right:-1.875rem}}
+@media (max-width:767px){.ms-ob-track{margin-right:-1.25rem}}
+
+/* 15 Dec (comment): Outcomes on mobile (≤991px) — icon on top, text below; one card per slide with no peek;
+   standard pagination (dots + arrows) under the slider, the heading arrows are hidden */
+.ms-ob-ctrl{display:none}
+@media (max-width:991px){
+  .ms-ob-head .ms-ob-nav{display:none}
+  .ms-outb .ms-ob-track{grid-auto-columns:100%;column-gap:var(--s-4);margin-right:0;padding-right:0;scroll-padding-inline:0;scroll-snap-type:x mandatory}
+  .ms-outb .ms-ob-track .ms-ob-card:last-child{scroll-snap-align:start}
+  .ms-outb[data-card] .ms-ob-track .ms-ob-card{display:flex;flex-direction:column;min-height:0}
+  .ms-outb[data-card] .ms-ob-track .ms-ob-ic{margin:.4375rem .4375rem 0;height:10rem;border-radius:.5rem}
+  .ms-outb[data-card] .ms-ob-track .ms-ob-ic .ms-coin{width:6.5rem;height:6.5rem}
+  .ms-outb[data-card] .ms-ob-track .ms-ob-tx{justify-content:flex-start;padding:var(--s-5) var(--s-5) var(--s-6)}
+  .ms-ob-ctrl{display:flex;margin-top:var(--s-6)}
+  .ms-ob-ctrl .cases-dots button{position:relative;cursor:pointer}
+  .ms-ob-ctrl .cases-dots button::after{content:"";position:absolute;inset:-1rem -.25rem}
+  .ms-ob-ctrl .cases-arrow:active:not(.is-disabled){background:var(--c-surface)}
+}
+@media (min-width:768px) and (max-width:991px){
+  .ms-outb[data-card] .ms-ob-track .ms-ob-ic{height:12rem}
+  .ms-outb[data-card] .ms-ob-track .ms-ob-tx{padding:var(--s-6) var(--s-8) var(--s-8)}
+}
+
+/* 15 Dec (comments): on mobile (≤991px) the logo grid (hero / client logos) and the integrations grid run edge to edge,
+   with no line down the left and right sides — only the lines between cells stay */
+@media (max-width:991px){
+  .mshl-grid,.ms-int-grid{margin-inline:-1.875rem;border-left:0}
+  .mshl-cell:nth-child(5n),.ms-int:nth-child(5n){border-right:0}
+}
+@media (max-width:767px){
+  .mshl-grid,.ms-int-grid{margin-inline:-1.25rem;border-left:0}
+  .mshl-cell:nth-child(5n),.ms-int:nth-child(5n){border-right:1px solid var(--c-line)}
+  .mshl-cell:nth-child(2n),.ms-int:nth-child(2n){border-right:0}
+  .mshl-grid .mshl-cell:nth-last-child(-n+2){border-bottom:0}
+}
+/* 15 Dec (comment): Engagement models accordion — no doubled lines (the list's own bottom line sat on the section line) */
+@media (max-width:991px){
+  .ms-eng.is-acc{border-bottom:0}
+  .ms-eng.is-acc .ms-eng-l{padding-top:0}
+}
+@media (max-width:767px){.cs2-logos .mshl-cell::after{display:none}}
